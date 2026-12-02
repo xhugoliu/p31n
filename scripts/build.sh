@@ -34,11 +34,6 @@ if [[ ! -d .west ]]; then
 fi
 west update --narrow
 
-scroll_patch="$root/config/zmk-scroll-resolution.patch"
-if ! git -C "$workspace/zmk" apply --reverse --check "$scroll_patch" 2>/dev/null; then
-  git -C "$workspace/zmk" apply "$scroll_patch"
-fi
-
 export ZEPHYR_BASE="$workspace/zephyr"
 build_command=(
   west build -p always -s "$workspace/zmk/app" -d "$build"
