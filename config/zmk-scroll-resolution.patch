@@ -15,14 +15,14 @@ diff --git a/app/include/zmk/hid.h b/app/include/zmk/hid.h
      HID_PUSH,
      HID_FEATURE(ZMK_HID_MAIN_VAL_DATA | ZMK_HID_MAIN_VAL_VAR | ZMK_HID_MAIN_VAL_ABS),
  #endif // IS_ENABLED(CONFIG_ZMK_POINTING_SMOOTH_SCROLLING)
-+    // A logical span of 65535 across physical [-455, 455] gives 72 counts per unit.
++    // A logical span of 65535 across physical [-728, 728] gives 45 counts per unit.
      HID_USAGE(HID_USAGE_GD_WHEEL),
      HID_LOGICAL_MIN16(0x00, 0x80),
      HID_LOGICAL_MAX16(0xFF, 0x7F),
 -    HID_PHYSICAL_MIN8(0x00),
 -    HID_PHYSICAL_MAX8(0x00),
-+    HID_PHYSICAL_MIN16(0x39, 0xFE),
-+    HID_PHYSICAL_MAX16(0xC7, 0x01),
++    HID_PHYSICAL_MIN16(0x28, 0xFD),
++    HID_PHYSICAL_MAX16(0xD8, 0x02),
      HID_REPORT_SIZE(0x10),
      HID_REPORT_COUNT(0x01),
      HID_INPUT(ZMK_HID_MAIN_VAL_DATA | ZMK_HID_MAIN_VAL_VAR | ZMK_HID_MAIN_VAL_REL),
@@ -32,8 +32,8 @@ diff --git a/app/include/zmk/hid.h b/app/include/zmk/hid.h
      HID_LOGICAL_MAX16(0xFF, 0x7F),
 -    HID_PHYSICAL_MIN8(0x00),
 -    HID_PHYSICAL_MAX8(0x00),
-+    HID_PHYSICAL_MIN16(0x39, 0xFE),
-+    HID_PHYSICAL_MAX16(0xC7, 0x01),
++    HID_PHYSICAL_MIN16(0x28, 0xFD),
++    HID_PHYSICAL_MAX16(0xD8, 0x02),
      HID_REPORT_SIZE(0x10),
      HID_REPORT_COUNT(0x01),
      HID_INPUT(ZMK_HID_MAIN_VAL_DATA | ZMK_HID_MAIN_VAL_VAR | ZMK_HID_MAIN_VAL_REL),
