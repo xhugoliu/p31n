@@ -5,6 +5,8 @@
  */
 
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1200
+// At 16x resolution, 160 counts per second matches 10 wheel detents per second.
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 160
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
