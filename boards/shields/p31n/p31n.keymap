@@ -139,7 +139,7 @@
         fn2_layer {
             bindings = <
             &kp LALT     &kp LGUI      &kp LSHFT      &kp LCTRL      &kp LALT          &msc SCRL_UP   &kp PG_UP      &mmv MOVE_UP    &kp HOME      &msc SCRL_LEFT
-            &mkp MB5     &mkp MB4      &mkp MCLK      &mkp RCLK      &mkp LCLK         &kp LC(LS(TAB)) &mmv MOVE_LEFT &kp W           &mmv MOVE_RIGHT &kp LC(TAB)
+            &mkp MB5     &mkp MB4      &mkp MCLK      &mkp RCLK      &mkp LCLK         &kp LC(LS(TAB)) &mmv MOVE_LEFT &kp LG(W)       &mmv MOVE_RIGHT &kp LC(TAB)
             &mkp MB5     &mkp MB4      &mkp MCLK      &mkp RCLK      &mkp LCLK &tog 2  &msc SCRL_DOWN &kp PG_DN      &mmv MOVE_DOWN  &kp END       &msc SCRL_RIGHT
             >;
         };
