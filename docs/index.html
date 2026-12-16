@@ -213,7 +213,7 @@
     }
     .keycap.is-none.is-trigger {
       border-style: dashed;
-      color: var(--muted);
+      color: var(--primary);
     }
     .keycap.is-combo-hit {
       background: var(--primary);
@@ -411,14 +411,18 @@
         btn.className = keyClasses(key, isTrigger, isHit);
 
         const top = document.createElement('span');
-        const tapText = isCombos ? base : key.tap;
+        const tapText = isCombos
+          ? base
+          : (isTrigger && key.kind === 'none' ? '按住' : key.tap);
         top.className = 'k-top' + (tapText.length > 4 ? ' compact' : '');
         top.textContent = tapText;
         btn.appendChild(top);
 
         const subText = isCombos
           ? (isHit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : ''))
-          : (key.sub || (activeTab !== 'L0' ? (isTrigger ? `住·${base}` : base) : ''));
+          : (activeTab === 'L0'
+              ? (key.sub || '')
+              : (isTrigger && key.kind !== 'none' ? '按住' : (key.sub || '')));
 
         if (subText) {
           const sub = document.createElement('span');

@@ -566,7 +566,7 @@ def render_board_svg(
             if kind == "none":
                 bg = theme["trig_bg"] if is_trig else theme["none_bg"]
                 bd = theme["trig_border"] if is_trig else theme["none_border"]
-                fg = theme["muted"] if is_trig else theme["none_fg"]
+                fg = theme["layer_sub"] if is_trig else theme["none_fg"]
                 if is_trig:
                     stroke_dash = ' stroke-dasharray="4 3"'
             elif kind == "layer":
@@ -594,13 +594,13 @@ def render_board_svg(
             tap = key["tap"]
             if is_base:
                 sub = key["sub"]
+            elif is_trig and kind == "none":
+                tap = "按住"
+                sub = ""
+            elif is_trig:
+                sub = "按住"
             else:
-                if key["sub"]:
-                    sub = key["sub"]
-                elif is_trig:
-                    sub = f"住·{base_labels[k_idx]}"
-                else:
-                    sub = base_labels[k_idx]
+                sub = key["sub"]
 
             cx = kx + kw / 2
             tap_size = 12 if len(tap) >= 5 else (13 if len(tap) >= 4 else 14)
@@ -952,7 +952,7 @@ def render_interactive_html(data: dict) -> str:
     }}
     .keycap.is-none.is-trigger {{
       border-style: dashed;
-      color: var(--muted);
+      color: var(--primary);
     }}
     .keycap.is-combo-hit {{
       background: var(--primary);
@@ -1150,14 +1150,18 @@ def render_interactive_html(data: dict) -> str:
         btn.className = keyClasses(key, isTrigger, isHit);
 
         const top = document.createElement('span');
-        const tapText = isCombos ? base : key.tap;
+        const tapText = isCombos
+          ? base
+          : (isTrigger && key.kind === 'none' ? '按住' : key.tap);
         top.className = 'k-top' + (tapText.length > 4 ? ' compact' : '');
         top.textContent = tapText;
         btn.appendChild(top);
 
         const subText = isCombos
           ? (isHit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\\s+/g, '') : ''))
-          : (key.sub || (activeTab !== 'L0' ? (isTrigger ? `住·${{base}}` : base) : ''));
+          : (activeTab === 'L0'
+              ? (key.sub || '')
+              : (isTrigger && key.kind !== 'none' ? '按住' : (key.sub || '')));
 
         if (subText) {{
           const sub = document.createElement('span');
