@@ -19,7 +19,7 @@ LAYER_META = {
     "default_layer": {
         "short": "L0 默认",
         "title": "Layer 0 · 默认层（default_layer）",
-        "hint": "顶排长按修饰，底排长按切层",
+        "hint": "点底排层键可跳转对应层",
     },
     "fn1_layer": {
         "short": "L1 数字",
@@ -739,7 +739,7 @@ def render_interactive_html(data: dict) -> str:
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>X.Tips P31n 交互键位图谱</title>
   <style>
     :root {{
@@ -767,6 +767,8 @@ def render_interactive_html(data: dict) -> str:
       --none-bg: #fafbfc;
       --none-border: #e5e9ef;
       --none-fg: #9aa3ad;
+      --vw: 100vw;
+      --vh: 100dvh;
     }}
     @media (prefers-color-scheme: dark) {{
       :root:not([data-theme="light"]) {{
@@ -820,9 +822,13 @@ def render_interactive_html(data: dict) -> str:
       --none-border: #21262d;
       --none-fg: #484f58;
     }}
-    * {{ box-sizing: border-box; }}
-    body {{
+    * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
+    html, body {{
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -830,55 +836,94 @@ def render_interactive_html(data: dict) -> str:
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }}
+    .app-shell {{
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+    }}
     .wrap {{
+      width: 100%;
       max-width: 920px;
       margin: 0 auto;
-      padding: 24px 16px 32px;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }}
     header {{
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }}
+    .title-group {{ min-width: 0; }}
     h1 {{
       margin: 0;
       font-size: 18px;
       font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }}
     .subtitle {{
       color: var(--muted);
       font-size: 12px;
+      margin-top: 2px;
     }}
     .header-actions {{
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex: 0 0 auto;
     }}
-    .btn-ghost {{
+    .icon-btn {{
       appearance: none;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--fg);
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 12px;
+      border-radius: 8px;
       cursor: pointer;
       text-decoration: none;
+      touch-action: manipulation;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
     }}
-    .btn-ghost:hover {{ background: var(--surface-hover); }}
+    @media (hover: hover) {{
+      .icon-btn:hover {{
+        background: var(--surface-hover);
+        border-color: var(--primary);
+      }}
+    }}
+    .icon-btn:active {{ transform: translateY(1px); }}
+    .icon-btn.active {{
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }}
+    .icon-btn svg {{
+      width: 17px;
+      height: 17px;
+      display: block;
+    }}
     .tabs {{
       display: flex;
       align-items: center;
       gap: 6px;
       overflow-x: auto;
       white-space: nowrap;
-      padding-bottom: 12px;
+      padding-bottom: 11px;
       border-bottom: 1px solid var(--divider);
       margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }}
+    .tabs::-webkit-scrollbar {{ display: none; }}
     .tab {{
       appearance: none;
       border: 1px solid var(--border);
@@ -890,8 +935,11 @@ def render_interactive_html(data: dict) -> str:
       font-weight: 500;
       cursor: pointer;
       flex: 0 0 auto;
+      touch-action: manipulation;
     }}
-    .tab:hover {{ color: var(--fg); background: var(--surface-hover); }}
+    @media (hover: hover) {{
+      .tab:hover {{ color: var(--fg); background: var(--surface-hover); }}
+    }}
     .tab.active {{
       background: var(--primary);
       color: var(--primary-fg);
@@ -908,16 +956,37 @@ def render_interactive_html(data: dict) -> str:
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 4px 10px;
+      margin-bottom: 11px;
       font-size: 12px;
     }}
-    .meta-title {{ font-weight: 700; font-size: 14px; margin-right: 8px; }}
+    .meta-main {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+    }}
+    .meta-title {{ font-weight: 700; font-size: 14px; }}
     .meta-muted {{ color: var(--muted); }}
     .board-scroll {{
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
-      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }}
+    .board-scroll::-webkit-scrollbar {{
+      height: 5px;
+    }}
+    .board-scroll::-webkit-scrollbar-track {{
+      background: transparent;
+    }}
+    .board-scroll::-webkit-scrollbar-thumb {{
+      background: var(--border);
+      border-radius: 9999px;
     }}
     .kb-grid {{
       display: grid;
@@ -940,9 +1009,12 @@ def render_interactive_html(data: dict) -> str:
       gap: 2px;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       transition: border-color 120ms ease, background-color 120ms ease, transform 70ms ease;
     }}
-    .keycap:hover {{ border-color: var(--primary); }}
+    @media (hover: hover) {{
+      .keycap:hover {{ border-color: var(--primary); }}
+    }}
     .keycap:active {{ transform: translateY(1px); }}
     .keycap.is-none {{
       background: var(--none-bg);
@@ -973,9 +1045,11 @@ def render_interactive_html(data: dict) -> str:
       background: var(--surface);
       border-color: var(--combo-border);
     }}
-    .keycap.is-combo-peer:hover {{
-      border-color: var(--combo);
-      background: var(--combo-bg);
+    @media (hover: hover) {{
+      .keycap.is-combo-peer:hover {{
+        border-color: var(--combo);
+        background: var(--combo-bg);
+      }}
     }}
     .keycap.is-combo-hit {{
       background: var(--combo);
@@ -992,8 +1066,8 @@ def render_interactive_html(data: dict) -> str:
       display: none;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--divider);
     }}
     .combo-panel.show {{ display: flex; }}
@@ -1006,8 +1080,11 @@ def render_interactive_html(data: dict) -> str:
       padding: 5px 10px;
       font-size: 12px;
       cursor: pointer;
+      touch-action: manipulation;
     }}
-    .combo-pill:hover {{ border-color: var(--combo); }}
+    @media (hover: hover) {{
+      .combo-pill:hover {{ border-color: var(--combo); }}
+    }}
     .combo-pill.active {{
       background: var(--combo);
       border-color: var(--combo);
@@ -1015,59 +1092,197 @@ def render_interactive_html(data: dict) -> str:
       font-weight: 600;
     }}
     footer {{
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--divider);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }}
+    .portrait-tip {{
+      display: none;
+      margin-top: 6px;
       font-size: 12px;
       color: var(--muted);
     }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }}
+
+    /* Mobile portrait adaptation */
+    @media (max-width: 680px) {{
+      .wrap {{
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      }}
+      header {{ margin-bottom: 10px; }}
+      h1 {{ font-size: 16px; }}
+      .subtitle {{ display: none; }}
+      .icon-btn {{ width: 36px; height: 36px; }}
+      .tabs {{ padding-bottom: 9px; margin-bottom: 9px; }}
+      .tab {{ padding: 6px 10px; }}
+      .meta {{ margin-bottom: 9px; }}
+      .meta-title {{ font-size: 13px; }}
+      #layer-hint {{ display: none; }}
+      .kb-grid {{
+        grid-template-columns: repeat(5, minmax(46px, 1fr)) minmax(66px, 1.5fr) repeat(5, minmax(46px, 1fr));
+        gap: 4px;
+        min-width: 556px;
+      }}
+      .keycap {{ height: 50px; border-radius: 7px; padding: 2px; }}
+      .k-top {{ font-size: 13px; }}
+      .k-top.compact {{ font-size: 11px; }}
+      .k-sub {{ font-size: 11px; }}
+      .portrait-tip {{ display: block; }}
+      .combo-pill {{ padding: 6px 10px; }}
+    }}
+
+    /* Physical mobile landscape adaptation */
+    @media (orientation: landscape) and (max-height: 480px) and (max-width: 960px) {{
+      .wrap {{
+        max-width: none;
+        padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      }}
+      header {{ margin-bottom: 6px; }}
+      h1 {{ font-size: 15px; }}
+      .subtitle {{ display: none; }}
+      .icon-btn {{ width: 30px; height: 30px; }}
+      .tabs {{ gap: 4px; padding-bottom: 6px; margin-bottom: 6px; }}
+      .tab {{ padding: 4px 7px; font-size: 11.5px; }}
+      .meta {{ margin-bottom: 6px; }}
+      .meta-title {{ font-size: 13px; }}
+      #layer-hint {{ display: none; }}
+      .board-scroll {{ overflow-x: visible; padding-bottom: 0; }}
+      .kb-grid {{
+        grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        min-width: 0;
+        width: 100%;
+      }}
+      .keycap {{ height: 46px; border-radius: 7px; padding: 2px; }}
+      .k-top {{ font-size: 13px; }}
+      .k-top.compact {{ font-size: 11px; }}
+      .k-sub {{ font-size: 11px; }}
+      .portrait-tip {{ display: none; }}
+      .combo-panel {{ margin-top: 6px; padding-top: 6px; gap: 4px; }}
+      .combo-pill {{ padding: 3px 7px; font-size: 11.5px; }}
+      footer {{ margin-top: 6px; padding-top: 6px; }}
+    }}
+
+    /* Manual landscape mode (compact theater; rotates 90deg automatically on portrait viewports) */
+    :root[data-landscape="true"] body {{
+      overflow: hidden;
+    }}
+    :root[data-landscape="true"] .app-shell {{
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      z-index: 20;
+    }}
+    :root[data-landscape="true"][data-rotate="true"] .app-shell {{
+      inset: auto;
+      top: 0;
+      left: 0;
+      width: var(--vh);
+      max-width: none;
+      height: var(--vw);
+      transform: translateX(var(--vw)) rotate(90deg);
+      transform-origin: top left;
+    }}
+    :root[data-landscape="true"] .wrap {{
+      max-width: 980px;
+      padding: 10px 16px 12px;
+    }}
+    :root[data-landscape="true"][data-rotate="true"] .wrap {{
+      max-width: none;
+      padding: max(8px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-top));
+    }}
+    :root[data-landscape="true"] header {{ margin-bottom: 6px; }}
+    :root[data-landscape="true"] h1 {{ font-size: 15px; }}
+    :root[data-landscape="true"] .subtitle {{ display: none; }}
+    :root[data-landscape="true"] .icon-btn {{ width: 30px; height: 30px; }}
+    :root[data-landscape="true"] .tabs {{ gap: 4px; padding-bottom: 6px; margin-bottom: 6px; }}
+    :root[data-landscape="true"] .tab {{ padding: 4px 7px; font-size: 11.5px; }}
+    :root[data-landscape="true"] .meta {{ margin-bottom: 6px; }}
+    :root[data-landscape="true"] .meta-title {{ font-size: 13px; }}
+    :root[data-landscape="true"] #layer-hint {{ display: none; }}
+    :root[data-landscape="true"] .board-scroll {{ overflow-x: visible; padding-bottom: 0; }}
+    :root[data-landscape="true"] .kb-grid {{
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      min-width: 0;
+      width: 100%;
+    }}
+    :root[data-landscape="true"] .keycap {{ height: 46px; border-radius: 7px; padding: 2px; }}
+    :root[data-landscape="true"] .k-top {{ font-size: 13px; }}
+    :root[data-landscape="true"] .k-top.compact {{ font-size: 11px; }}
+    :root[data-landscape="true"] .k-sub {{ font-size: 11px; }}
+    :root[data-landscape="true"] .portrait-tip {{ display: none; }}
+    :root[data-landscape="true"] .combo-panel {{ margin-top: 6px; padding-top: 6px; gap: 4px; }}
+    :root[data-landscape="true"] .combo-pill {{ padding: 3px 7px; font-size: 11.5px; }}
+    :root[data-landscape="true"] footer {{ margin-top: 6px; padding-top: 6px; }}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>X.Tips P31n 键位图谱</h1>
-        <div class="subtitle">由 <span class="mono">boards/shields/p31n/p31n.keymap</span> 自动生成 · 支持快捷键 <span class="mono">0–8</span> 切层、<span class="mono">C</span> 看并击</div>
-      </div>
-      <div class="header-actions">
-        <button id="theme-toggle" type="button" class="btn-ghost">切换主题</button>
-        <a class="btn-ghost" href="https://github.com/xhugoliu/p31n/blob/main/boards/shields/p31n/p31n.keymap" target="_blank" rel="noreferrer">查看源码</a>
-      </div>
-    </header>
+  <div class="app-shell">
+    <div class="wrap">
+      <header>
+        <div class="title-group">
+          <h1>X.Tips P31n 键位图谱</h1>
+          <div class="subtitle">由 <span class="mono">boards/shields/p31n/p31n.keymap</span> 自动生成 · 支持快捷键 <span class="mono">0–8</span> 切层、<span class="mono">C</span> 看并击</div>
+        </div>
+        <div class="header-actions">
+          <button id="rotate-toggle" type="button" class="icon-btn" aria-label="切换横屏模式" aria-pressed="false" title="切换横屏模式"></button>
+          <button id="theme-toggle" type="button" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"></button>
+          <a class="icon-btn" href="https://github.com/xhugoliu/p31n/blob/main/boards/shields/p31n/p31n.keymap" target="_blank" rel="noreferrer" aria-label="查看 p31n.keymap 源码" title="查看源码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+              <line x1="14" y1="4" x2="10" y2="20" />
+            </svg>
+          </a>
+        </div>
+      </header>
 
-    <div id="tabs" class="tabs"></div>
+      <div id="tabs" class="tabs"></div>
 
-    <div class="meta">
-      <div>
-        <span id="layer-title" class="meta-title"></span>
-        <span id="layer-trigger" class="meta-muted"></span>
+      <div class="meta">
+        <div class="meta-main">
+          <span id="layer-title" class="meta-title"></span>
+          <span id="layer-trigger" class="meta-muted"></span>
+        </div>
+        <div id="layer-hint" class="meta-muted"></div>
       </div>
-      <div id="layer-hint" class="meta-muted"></div>
+
+      <div class="board-scroll">
+        <div id="keyboard" class="kb-grid"></div>
+      </div>
+      <div class="portrait-tip">左右滑动浏览完整键位，或点右上角横屏图标整屏查看。</div>
+
+      <div id="combo-panel" class="combo-panel"></div>
+
+      <footer>
+        <div id="inspector">点击或悬停按键查看 ZMK 绑定；在默认层点击底排层键可直接跳转对应层。</div>
+        <div id="timing" class="mono"></div>
+      </footer>
     </div>
-
-    <div class="board-scroll">
-      <div id="keyboard" class="kb-grid"></div>
-    </div>
-
-    <div id="combo-panel" class="combo-panel"></div>
-
-    <footer>
-      <div id="inspector">悬停或点击按键查看 ZMK 绑定；在默认层点击底排层键可直接跳转对应层。</div>
-      <div id="timing" class="mono"></div>
-    </footer>
   </div>
 
   <script>
     const DATA = {payload};
     let activeTab = 'L0';
     let activeComboId = DATA.combos[0] ? DATA.combos[0].id : '';
+    let landscapeMode = false;
+
+    const ICONS = {{
+      sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+      moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>',
+      landscape: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2.2"/><line x1="18.5" y1="10.5" x2="18.5" y2="13.5"/></svg>',
+      portrait: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>'
+    }};
 
     const tabsEl = document.getElementById('tabs');
     const kbEl = document.getElementById('keyboard');
@@ -1078,22 +1293,75 @@ def render_interactive_html(data: dict) -> str:
     const inspectorEl = document.getElementById('inspector');
     const timingEl = document.getElementById('timing');
     const themeToggle = document.getElementById('theme-toggle');
+    const rotateToggle = document.getElementById('rotate-toggle');
+    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 
     timingEl.textContent = `MT/LT ${{DATA.tappingTermMs}}ms · Combo ${{DATA.comboTimeoutMs}}ms`;
 
-    themeToggle.addEventListener('click', () => {{
-      const root = document.documentElement;
-      const cur = root.getAttribute('data-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (!cur) {{
-        root.setAttribute('data-theme', prefersDark ? 'light' : 'dark');
-      }} else {{
-        root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    function isDarkTheme() {{
+      const cur = document.documentElement.getAttribute('data-theme');
+      return cur ? cur === 'dark' : darkMq.matches;
+    }}
+
+    function syncThemeIcon() {{
+      const dark = isDarkTheme();
+      themeToggle.innerHTML = dark ? ICONS.sun : ICONS.moon;
+      const label = dark ? '切换到浅色主题' : '切换到深色主题';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+    }}
+
+    try {{
+      const saved = localStorage.getItem('p31n-theme');
+      if (saved === 'light' || saved === 'dark') {{
+        document.documentElement.setAttribute('data-theme', saved);
       }}
+    }} catch (_err) {{}}
+    syncThemeIcon();
+
+    themeToggle.addEventListener('click', () => {{
+      const next = isDarkTheme() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {{ localStorage.setItem('p31n-theme', next); }} catch (_err) {{}}
+      syncThemeIcon();
     }});
+    darkMq.addEventListener('change', syncThemeIcon);
+
+    function syncViewportAndRotate() {{
+      const root = document.documentElement;
+      const vw = Math.round(window.visualViewport ? window.visualViewport.width : window.innerWidth);
+      const vh = Math.round(window.visualViewport ? window.visualViewport.height : window.innerHeight);
+      root.style.setProperty('--vw', vw + 'px');
+      root.style.setProperty('--vh', vh + 'px');
+
+      const shouldRotate = landscapeMode && vh > vw;
+      root.setAttribute('data-landscape', landscapeMode ? 'true' : 'false');
+      root.setAttribute('data-rotate', shouldRotate ? 'true' : 'false');
+      rotateToggle.classList.toggle('active', landscapeMode);
+      rotateToggle.setAttribute('aria-pressed', landscapeMode ? 'true' : 'false');
+      rotateToggle.innerHTML = landscapeMode ? ICONS.portrait : ICONS.landscape;
+      const label = landscapeMode ? '退出横屏模式' : '切换横屏模式';
+      rotateToggle.setAttribute('aria-label', label);
+      rotateToggle.setAttribute('title', label);
+    }}
+
+    rotateToggle.addEventListener('click', () => {{
+      landscapeMode = !landscapeMode;
+      syncViewportAndRotate();
+    }});
+    window.addEventListener('resize', syncViewportAndRotate);
+    if (window.visualViewport) {{
+      window.visualViewport.addEventListener('resize', syncViewportAndRotate);
+    }}
+    syncViewportAndRotate();
 
     document.addEventListener('keydown', (e) => {{
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && landscapeMode) {{
+        landscapeMode = false;
+        syncViewportAndRotate();
+        return;
+      }}
       if (e.key >= '0' && e.key <= '8') {{
         const id = 'L' + e.key;
         if (DATA.layers.some(l => l.id === id)) {{
@@ -1116,17 +1384,23 @@ def render_interactive_html(data: dict) -> str:
         {{ id: 'COMBOS', label: `并击 (${{DATA.combos.length}})` }}
       ];
       tabsEl.innerHTML = '';
+      let activeBtn = null;
       items.forEach(item => {{
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = item.label;
-        btn.className = 'tab' + (item.id === 'COMBOS' ? ' is-combo' : '') + (item.id === activeTab ? ' active' : '');
+        const isActive = item.id === activeTab;
+        btn.className = 'tab' + (item.id === 'COMBOS' ? ' is-combo' : '') + (isActive ? ' active' : '');
         btn.addEventListener('click', () => {{
           activeTab = item.id;
           render();
         }});
+        if (isActive) activeBtn = btn;
         tabsEl.appendChild(btn);
       }});
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {{
+        activeBtn.scrollIntoView({{ inline: 'nearest', block: 'nearest' }});
+      }}
     }}
 
     function keyClasses(key, isTrigger, isComboHit, isCombos, hasCombo) {{
@@ -1289,7 +1563,7 @@ def render_interactive_html(data: dict) -> str:
         comboPanelEl.classList.remove('show');
         renderKeyboard();
         setInspector(activeTab === 'L0'
-          ? '悬停按键查看 ZMK 绑定；点击底排层键可直接跳转对应层。'
+          ? '点击或悬停按键查看 ZMK 绑定；点击底排层键可直接跳转对应层。'
           : `${{layer.title}} · 蓝色边框为当前层按住触发键，中键可锁定/解锁。`);
       }}
     }}
