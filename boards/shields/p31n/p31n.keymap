@@ -124,7 +124,7 @@
             bindings = <
             &mt LALT Q   &mt LGUI W    &mt LSHFT E    &mt LCTRL R    &mt LC(LALT) T    &mt RC(RALT) Y &mt RCTRL U    &mt RSHFT I     &mt RGUI O    &mt RALT P
             &mt LALT A   &mt LGUI S    &mt LSHFT D    &mt LCTRL F    &mt LC(LALT) G    &mt RC(RALT) H &mt RCTRL J    &mt RSHFT K     &mt RGUI L    &mt RALT SEMI
-            &lt 2 Z      &lt 7 X       &lt 1 C        &lt 5 V        &lt 2 B    &mo 8        &lt 3 N       &lt 6 M       &lt 4 COMMA     &lt 7 DOT    &lt 3 SLASH
+            &lt 2 Z      &lt 7 X       &kp C          &lt 1 V        &lt 5 B    &mo 8        &lt 6 N       &lt 4 M       &kp COMMA     &lt 7 DOT    &lt 3 SLASH
             >;
         };
 
@@ -138,9 +138,9 @@
 
         fn2_layer {
             bindings = <
-            &kp LALT     &kp LGUI      &kp LSHFT      &kp LCTRL      &kp LC(LALT)      &msc SCRL_UP   &kp PG_UP      &mmv MOVE_UP    &kp HOME      &msc SCRL_LEFT
-            &mkp MB5     &mkp MB4      &mkp MCLK      &mkp RCLK      &mkp LCLK         &kp LC(LS(TAB)) &mmv MOVE_LEFT &kp LG(W)       &mmv MOVE_RIGHT &kp LC(TAB)
-            &mkp MB5     &mkp MB4      &mkp MCLK      &mkp RCLK      &mkp LCLK &tog 2  &msc SCRL_DOWN &kp PG_DN      &mmv MOVE_DOWN  &kp END       &msc SCRL_RIGHT
+            &kp LALT     &kp LGUI      &kp LSHFT      &kp LCTRL      &kp LC(LALT)      &msc SCRL_UP   &none          &mmv MOVE_UP    &none         &msc SCRL_LEFT
+            &none        &none         &none          &mkp MB5       &mkp MB4          &none          &mmv MOVE_LEFT &none           &mmv MOVE_RIGHT &none
+            &none        &none         &mkp MCLK      &mkp RCLK      &mkp LCLK &tog 2  &msc SCRL_DOWN &none          &mmv MOVE_DOWN  &none         &msc SCRL_RIGHT
             >;
         };
 
@@ -155,8 +155,8 @@
         fn4_layer {
             bindings = <
             &kp F1       &kp F2        &kp F3         &kp F4         &kp F5            &kp RC(RALT)   &kp RCTRL      &kp RSHFT       &kp RGUI      &kp RALT
-            &kp F6       &kp F7        &kp F8         &kp F9         &kp F10           &kp LG(F16)    &kp LG(F17)    &kp LG(F18)     &kp LG(F19)   &kp LG(F20)
-            &kp F11      &kp F12       &kp F13        &kp F14        &kp F15   &tog 4  &kp LG(F21)    &kp LG(F22)    &none          &kp LG(F23)   &kp LG(F24)
+            &kp F6       &kp F7        &kp F8         &kp F9         &kp F10           &kp F16        &kp F17        &kp F18         &kp F19       &kp F20
+            &kp F11      &kp F12       &kp F13        &kp F14        &kp F15   &tog 4  &kp F21        &kp F22        &none           &kp F23       &kp F24
             >;
         };
 
@@ -164,7 +164,7 @@
             bindings = <
             &kp LALT &kp LGUI &kp LSHFT &kp LCTRL &kp LC(LALT) &none &kp BSPC &kp ENTER &kp DEL &none
             &kp LALT &kp LGUI &kp LSHFT &kp LCTRL &kp LC(LALT) &none &kp LBKT &kp RBKT &kp BSLH &none
-            &none &none &none &none &none &tog 5 &none &kp BSPC &kp ENTER &kp DEL &none
+            &none &none &none &none &none &tog 5 &kp SPACE &kp BSPC &kp ENTER &kp DEL &none
             >;
         };
 
@@ -172,7 +172,7 @@
             bindings = <
             &none &kp ESC   &kp GRAVE &kp TAB   &none &kp RC(RALT) &kp RCTRL &kp RSHFT &kp RGUI &kp RALT
             &none &kp SQT   &kp MINUS &kp EQUAL &none &kp RC(RALT) &kp RCTRL &kp RSHFT &kp RGUI &kp RALT
-            &none &kp ESC   &kp GRAVE &kp TAB   &none &tog 6 &none &none &none &none &none
+            &none &kp ESC   &kp GRAVE &kp TAB   &kp SPACE &tog 6 &none &none &none &none &none
             >;
         };
 
