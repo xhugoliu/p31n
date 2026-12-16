@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X.Tips P31n 交互键位图谱</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --surface-hover: #eef2f6;
+      --border: #d0d7de;
+      --divider: #e5e9ef;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --primary: #0969da;
+      --primary-fg: #ffffff;
+      --layer-bg: #ddf4ff;
+      --layer-border: #54aeff;
+      --sys-bg: #fff8c5;
+      --sys-border: #d4a72c;
+      --macro-bg: #fbefff;
+      --macro-border: #c297ff;
+      --trig-bg: #eef6ff;
+      --none-bg: #fafbfc;
+      --none-border: #e5e9ef;
+      --none-fg: #9aa3ad;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --surface-hover: #1f2630;
+        --border: #30363d;
+        --divider: #21262d;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --primary: #388bfd;
+        --primary-fg: #ffffff;
+        --layer-bg: #12263f;
+        --layer-border: #388bfd;
+        --sys-bg: #2b2210;
+        --sys-border: #9e6a03;
+        --macro-bg: #261a36;
+        --macro-border: #8957e5;
+        --trig-bg: #132238;
+        --none-bg: #0d1117;
+        --none-border: #21262d;
+        --none-fg: #484f58;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1f2630;
+      --border: #30363d;
+      --divider: #21262d;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --primary: #388bfd;
+      --primary-fg: #ffffff;
+      --layer-bg: #12263f;
+      --layer-border: #388bfd;
+      --sys-bg: #2b2210;
+      --sys-border: #9e6a03;
+      --macro-bg: #261a36;
+      --macro-border: #8957e5;
+      --trig-bg: #132238;
+      --none-bg: #0d1117;
+      --none-border: #21262d;
+      --none-fg: #484f58;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 32px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { background: var(--surface-hover); }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 12px;
+    }
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .tab:hover { color: var(--fg); background: var(--surface-hover); }
+    .tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .meta-title { font-weight: 700; font-size: 14px; margin-right: 8px; }
+    .meta-muted { color: var(--muted); }
+    .board-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(60px, 1fr)) minmax(88px, 1.5fr) repeat(5, minmax(60px, 1fr));
+      gap: 7px;
+      min-width: 720px;
+    }
+    .keycap {
+      appearance: none;
+      height: 58px;
+      border-radius: 9px;
+      border: 1.2px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 120ms ease, background-color 120ms ease, transform 70ms ease;
+    }
+    .keycap:hover { border-color: var(--primary); }
+    .keycap:active { transform: translateY(1px); }
+    .keycap.is-none {
+      background: var(--none-bg);
+      border-color: var(--none-border);
+      color: var(--none-fg);
+    }
+    .keycap.is-layer {
+      background: var(--layer-bg);
+      border-color: var(--layer-border);
+    }
+    .keycap.is-sys {
+      background: var(--sys-bg);
+      border-color: var(--sys-border);
+    }
+    .keycap.is-macro {
+      background: var(--macro-bg);
+      border-color: var(--macro-border);
+    }
+    .keycap.is-trigger {
+      background: var(--trig-bg);
+      border-color: var(--primary);
+    }
+    .keycap.is-none.is-trigger {
+      border-style: dashed;
+      color: var(--muted);
+    }
+    .keycap.is-combo-hit {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .k-top { font-size: 14px; font-weight: 600; line-height: 1.15; }
+    .k-top.compact { font-size: 12px; }
+    .k-sub { font-size: 12px; color: var(--muted); line-height: 1.1; }
+    .keycap.is-layer .k-sub.accent,
+    .keycap.is-trigger .k-sub.accent { color: var(--primary); font-weight: 600; }
+    .keycap.is-combo-hit .k-sub { color: var(--primary-fg); opacity: 0.92; }
+    .combo-panel {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .combo-panel.show { display: flex; }
+    .combo-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .combo-pill:hover { border-color: var(--primary); }
+    .combo-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>X.Tips P31n 键位图谱</h1>
+        <div class="subtitle">由 <span class="mono">boards/shields/p31n/p31n.keymap</span> 自动生成 · 支持快捷键 <span class="mono">0–8</span> 切层、<span class="mono">C</span> 看并击</div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="btn-ghost">切换主题</button>
+        <a class="btn-ghost" href="https://github.com/xhugoliu/p31n/blob/main/boards/shields/p31n/p31n.keymap" target="_blank" rel="noreferrer">查看源码</a>
+      </div>
+    </header>
+
+    <div id="tabs" class="tabs"></div>
+
+    <div class="meta">
+      <div>
+        <span id="layer-title" class="meta-title"></span>
+        <span id="layer-trigger" class="meta-muted"></span>
+      </div>
+      <div id="layer-hint" class="meta-muted"></div>
+    </div>
+
+    <div class="board-scroll">
+      <div id="keyboard" class="kb-grid"></div>
+    </div>
+
+    <div id="combo-panel" class="combo-panel"></div>
+
+    <footer>
+      <div id="inspector">悬停或点击按键查看 ZMK 绑定；在默认层点击底排层键可直接跳转对应层。</div>
+      <div id="timing" class="mono"></div>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"tappingTermMs":175,"comboTimeoutMs":50,"moveVal":1200,"baseLabels":["Q","W","E","R","T","Y","U","I","O","P","A","S","D","F","G","H","J","K","L",";","Z","X","C","V","B","中","N","M",",",".","/"],"layers":[{"id":"L0","index":0,"name":"default_layer","short":"L0 默认","title":"Layer 0 · 默认层（default_layer）","trigger":"主字母层 · 顶/中排长按修饰，底排长按切层","hint":"顶/中排长按修饰，底排长按切层","triggers":[],"keys":[{"tap":"Q","sub":"L⌥","kind":"mod","code":"&mt LALT Q"},{"tap":"W","sub":"L⌘","kind":"mod","code":"&mt LGUI W"},{"tap":"E","sub":"L⇧","kind":"mod","code":"&mt LSHFT E"},{"tap":"R","sub":"L⌃","kind":"mod","code":"&mt LCTRL R"},{"tap":"T","sub":"L⌃⌥","kind":"mod","code":"&mt LC(LALT) T"},{"tap":"Y","sub":"R⌃⌥","kind":"mod","code":"&mt RC(RALT) Y"},{"tap":"U","sub":"R⌃","kind":"mod","code":"&mt RCTRL U"},{"tap":"I","sub":"R⇧","kind":"mod","code":"&mt RSHFT I"},{"tap":"O","sub":"R⌘","kind":"mod","code":"&mt RGUI O"},{"tap":"P","sub":"R⌥","kind":"mod","code":"&mt RALT P"},{"tap":"A","sub":"L⌥","kind":"mod","code":"&mt LALT A"},{"tap":"S","sub":"L⌘","kind":"mod","code":"&mt LGUI S"},{"tap":"D","sub":"L⇧","kind":"mod","code":"&mt LSHFT D"},{"tap":"F","sub":"L⌃","kind":"mod","code":"&mt LCTRL F"},{"tap":"G","sub":"L⌃⌥","kind":"mod","code":"&mt LC(LALT) G"},{"tap":"H","sub":"R⌃⌥","kind":"mod","code":"&mt RC(RALT) H"},{"tap":"J","sub":"R⌃","kind":"mod","code":"&mt RCTRL J"},{"tap":"K","sub":"R⇧","kind":"mod","code":"&mt RSHFT K"},{"tap":"L","sub":"R⌘","kind":"mod","code":"&mt RGUI L"},{"tap":";","sub":"R⌥","kind":"mod","code":"&mt RALT SEMI"},{"tap":"Z","sub":"L2","kind":"layer","jump":"L2","code":"&lt 2 Z"},{"tap":"X","sub":"L7","kind":"layer","jump":"L7","code":"&lt 7 X"},{"tap":"C","sub":"","kind":"act","code":"&kp C"},{"tap":"V","sub":"L1","kind":"layer","jump":"L1","code":"&lt 1 V"},{"tap":"B","sub":"L5","kind":"layer","jump":"L5","code":"&lt 5 B"},{"tap":"mo L8","sub":"系统","kind":"layer","jump":"L8","code":"&mo 8"},{"tap":"N","sub":"L6","kind":"layer","jump":"L6","code":"&lt 6 N"},{"tap":"M","sub":"L4","kind":"layer","jump":"L4","code":"&lt 4 M"},{"tap":",","sub":"","kind":"act","code":"&kp COMMA"},{"tap":".","sub":"L7","kind":"layer","jump":"L7","code":"&lt 7 DOT"},{"tap":"/","sub":"L3","kind":"layer","jump":"L3","code":"&lt 3 SLASH"}]},{"id":"L1","index":1,"name":"fn1_layer","short":"L1 数字","title":"Layer 1 · 数字小键盘（fn1_layer）","trigger":"按住 V 进入 · 中键 tog 1 锁定/解锁","hint":"右手 3×3 数字小键盘 + 四则运算","triggers":[23],"keys":[{"tap":"L⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"L⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"L⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"L⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"L⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"KP+","sub":"","kind":"act","code":"&kp KP_PLUS"},{"tap":"7","sub":"","kind":"act","code":"&kp N7"},{"tap":"8","sub":"","kind":"act","code":"&kp N8"},{"tap":"9","sub":"","kind":"act","code":"&kp N9"},{"tap":"KP*","sub":"","kind":"act","code":"&kp KP_ASTERISK"},{"tap":"L⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"L⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"L⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"L⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"L⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"KP-","sub":"","kind":"act","code":"&kp KP_MINUS"},{"tap":"4","sub":"","kind":"act","code":"&kp N4"},{"tap":"5","sub":"","kind":"act","code":"&kp N5"},{"tap":"6","sub":"","kind":"act","code":"&kp N6"},{"tap":"KP/","sub":"","kind":"act","code":"&kp KP_SLASH"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"tog 1","sub":"锁定","kind":"layer","code":"&tog 1"},{"tap":"0","sub":"","kind":"act","code":"&kp N0"},{"tap":"1","sub":"","kind":"act","code":"&kp N1"},{"tap":"2","sub":"","kind":"act","code":"&kp N2"},{"tap":"3","sub":"","kind":"act","code":"&kp N3"},{"tap":"KP.","sub":"","kind":"act","code":"&kp KP_DOT"}]},{"id":"L2","index":2,"name":"fn2_layer","short":"L2 鼠标","title":"Layer 2 · 鼠标与滚轮（fn2_layer）","trigger":"按住 Z 进入 · 中键 tog 2 锁定/解锁","hint":"光标速度 1200 · 左手 B/V/C/G/F 对应左/右/中/4/5 · 右手光标与四向滚轮","triggers":[20],"keys":[{"tap":"L⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"L⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"L⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"L⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"L⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"滚轮↑","sub":"","kind":"act","code":"&msc SCRL_UP"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"鼠↑","sub":"","kind":"act","code":"&mmv MOVE_UP"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"滚轮←","sub":"","kind":"act","code":"&msc SCRL_LEFT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"MB5","sub":"","kind":"act","code":"&mkp MB5"},{"tap":"MB4","sub":"","kind":"act","code":"&mkp MB4"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"鼠←","sub":"","kind":"act","code":"&mmv MOVE_LEFT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"鼠→","sub":"","kind":"act","code":"&mmv MOVE_RIGHT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"中键","sub":"","kind":"act","code":"&mkp MCLK"},{"tap":"右键","sub":"","kind":"act","code":"&mkp RCLK"},{"tap":"左键","sub":"","kind":"act","code":"&mkp LCLK"},{"tap":"tog 2","sub":"锁定","kind":"layer","code":"&tog 2"},{"tap":"滚轮↓","sub":"","kind":"act","code":"&msc SCRL_DOWN"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"鼠↓","sub":"","kind":"act","code":"&mmv MOVE_DOWN"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"滚轮→","sub":"","kind":"act","code":"&msc SCRL_RIGHT"}]},{"id":"L3","index":3,"name":"fn3_layer","short":"L3 方向","title":"Layer 3 · 方向与导航（fn3_layer）","trigger":"按住 / 进入 · 中键 tog 3 锁定/解锁","hint":"左手十字方向 + 翻页 / 右手修饰键","triggers":[30],"keys":[{"tap":"Home","sub":"","kind":"act","code":"&kp HOME"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"↑","sub":"","kind":"act","code":"&kp UP"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"PgUp","sub":"","kind":"act","code":"&kp PG_UP"},{"tap":"R⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"R⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"R⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"R⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"R⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"←","sub":"","kind":"act","code":"&kp LEFT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"→","sub":"","kind":"act","code":"&kp RIGHT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"R⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"R⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"R⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"R⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"R⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"End","sub":"","kind":"act","code":"&kp END"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"↓","sub":"","kind":"act","code":"&kp DOWN"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"PgDn","sub":"","kind":"act","code":"&kp PG_DN"},{"tap":"tog 3","sub":"锁定","kind":"layer","code":"&tog 3"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"}]},{"id":"L4","index":4,"name":"fn4_layer","short":"L4 功能键","title":"Layer 4 · 功能键 F1–F24（fn4_layer）","trigger":"按住 M 进入 · 中键 tog 4 锁定/解锁","hint":"HKRO 保证 F13–F24 可用","triggers":[27],"keys":[{"tap":"F1","sub":"","kind":"act","code":"&kp F1"},{"tap":"F2","sub":"","kind":"act","code":"&kp F2"},{"tap":"F3","sub":"","kind":"act","code":"&kp F3"},{"tap":"F4","sub":"","kind":"act","code":"&kp F4"},{"tap":"F5","sub":"","kind":"act","code":"&kp F5"},{"tap":"R⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"R⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"R⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"R⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"R⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"F6","sub":"","kind":"act","code":"&kp F6"},{"tap":"F7","sub":"","kind":"act","code":"&kp F7"},{"tap":"F8","sub":"","kind":"act","code":"&kp F8"},{"tap":"F9","sub":"","kind":"act","code":"&kp F9"},{"tap":"F10","sub":"","kind":"act","code":"&kp F10"},{"tap":"F16","sub":"","kind":"act","code":"&kp F16"},{"tap":"F17","sub":"","kind":"act","code":"&kp F17"},{"tap":"F18","sub":"","kind":"act","code":"&kp F18"},{"tap":"F19","sub":"","kind":"act","code":"&kp F19"},{"tap":"F20","sub":"","kind":"act","code":"&kp F20"},{"tap":"F11","sub":"","kind":"act","code":"&kp F11"},{"tap":"F12","sub":"","kind":"act","code":"&kp F12"},{"tap":"F13","sub":"","kind":"act","code":"&kp F13"},{"tap":"F14","sub":"","kind":"act","code":"&kp F14"},{"tap":"F15","sub":"","kind":"act","code":"&kp F15"},{"tap":"tog 4","sub":"锁定","kind":"layer","code":"&tog 4"},{"tap":"F21","sub":"","kind":"act","code":"&kp F21"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"F22","sub":"","kind":"act","code":"&kp F22"},{"tap":"F23","sub":"","kind":"act","code":"&kp F23"},{"tap":"F24","sub":"","kind":"act","code":"&kp F24"}]},{"id":"L5","index":5,"name":"fn5_layer","short":"L5 编辑右","title":"Layer 5 · 右手编辑与括号（fn5_layer）","trigger":"按住 B 进入 · 中键 tog 5 锁定/解锁","hint":"顶/底排 Bksp/Enter/Del，中排 [ ] \\，N 位空格","triggers":[24],"keys":[{"tap":"L⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"L⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"L⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"L⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"L⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"Bksp","sub":"","kind":"act","code":"&kp BSPC"},{"tap":"Enter","sub":"","kind":"act","code":"&kp ENTER"},{"tap":"Del","sub":"","kind":"act","code":"&kp DEL"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"L⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"L⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"L⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"L⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"L⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"[","sub":"","kind":"act","code":"&kp LBKT"},{"tap":"]","sub":"","kind":"act","code":"&kp RBKT"},{"tap":"\\","sub":"","kind":"act","code":"&kp BSLH"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"tog 5","sub":"锁定","kind":"layer","code":"&tog 5"},{"tap":"Space","sub":"","kind":"act","code":"&kp SPACE"},{"tap":"Bksp","sub":"","kind":"act","code":"&kp BSPC"},{"tap":"Enter","sub":"","kind":"act","code":"&kp ENTER"},{"tap":"Del","sub":"","kind":"act","code":"&kp DEL"},{"tap":"—","sub":"","kind":"none","code":"&none"}]},{"id":"L6","index":6,"name":"fn6_layer","short":"L6 编辑左","title":"Layer 6 · 左手编辑与符号（fn6_layer）","trigger":"按住 N 进入 · 中键 tog 6 锁定/解锁","hint":"顶/底排 Esc/`/Tab，中排 ' - =，B 位空格","triggers":[26],"keys":[{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"Esc","sub":"","kind":"act","code":"&kp ESC"},{"tap":"`","sub":"","kind":"act","code":"&kp GRAVE"},{"tap":"Tab","sub":"","kind":"act","code":"&kp TAB"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"R⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"R⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"R⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"R⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"R⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"'","sub":"","kind":"act","code":"&kp SQT"},{"tap":"-","sub":"","kind":"act","code":"&kp MINUS"},{"tap":"=","sub":"","kind":"act","code":"&kp EQUAL"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"R⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"R⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"R⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"R⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"R⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"Esc","sub":"","kind":"act","code":"&kp ESC"},{"tap":"`","sub":"","kind":"act","code":"&kp GRAVE"},{"tap":"Tab","sub":"","kind":"act","code":"&kp TAB"},{"tap":"Space","sub":"","kind":"act","code":"&kp SPACE"},{"tap":"tog 6","sub":"锁定","kind":"layer","code":"&tog 6"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"}]},{"id":"L7","index":7,"name":"fn7_layer","short":"L7 媒体/宏","title":"Layer 7 · 媒体、亮度与宏（fn7_layer）","trigger":"按住 X 或 . 进入 · 中键 tog 7 锁定/解锁","hint":"m1–m5 公开版为占位文本，个人版由私有宏覆盖","triggers":[21,29],"keys":[{"tap":"m1","sub":"","kind":"macro","code":"&m1（公开版：PLACEHOLDER1，个人版由私有宏覆盖）"},{"tap":"m2","sub":"","kind":"macro","code":"&m2（公开版：PLACEHOLDER2，个人版由私有宏覆盖）"},{"tap":"m3","sub":"","kind":"macro","code":"&m3（公开版：PLACEHOLDER3，个人版由私有宏覆盖）"},{"tap":"m4","sub":"","kind":"macro","code":"&m4（公开版：PLACEHOLDER4，个人版由私有宏覆盖）"},{"tap":"m5","sub":"","kind":"macro","code":"&m5（公开版：PLACEHOLDER5，个人版由私有宏覆盖）"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"快退","sub":"","kind":"act","code":"&kp C_REWIND"},{"tap":"播/停","sub":"","kind":"act","code":"&kp C_PP"},{"tap":"快进","sub":"","kind":"act","code":"&kp C_FF"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"亮-","sub":"","kind":"act","code":"&kp C_BRI_DN"},{"tap":"PrtSc","sub":"","kind":"act","code":"&kp PSCRN"},{"tap":"亮+","sub":"","kind":"act","code":"&kp C_BRI_UP"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"音-","sub":"","kind":"act","code":"&kp C_VOL_DN"},{"tap":"静音","sub":"","kind":"act","code":"&kp C_MUTE"},{"tap":"音+","sub":"","kind":"act","code":"&kp C_VOL_UP"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"tog 7","sub":"锁定","kind":"layer","code":"&tog 7"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"}]},{"id":"L8","index":8,"name":"fn8_layer","short":"L8 系统","title":"Layer 8 · 系统与蓝牙（fn8_layer）","trigger":"按住 中键 1.5u 进入","hint":"按住中键再按 O 进入 Bootloader","triggers":[25],"keys":[{"tap":"BT 0","sub":"","kind":"sys","code":"&bt BT_SEL 0"},{"tap":"BT 1","sub":"","kind":"sys","code":"&bt BT_SEL 1"},{"tap":"BT 2","sub":"","kind":"sys","code":"&bt BT_SEL 2"},{"tap":"BT 3","sub":"","kind":"sys","code":"&bt BT_SEL 3"},{"tap":"BT 4","sub":"","kind":"sys","code":"&bt BT_SEL 4"},{"tap":"BLE","sub":"","kind":"sys","code":"&out OUT_BLE"},{"tap":"USB","sub":"","kind":"sys","code":"&out OUT_USB"},{"tap":"BT清","sub":"","kind":"sys","code":"&bt BT_CLR"},{"tap":"Boot","sub":"","kind":"sys","code":"&bootloader"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"},{"tap":"—","sub":"","kind":"none","code":"&none"}]}],"combos":[{"id":"combo_bn","keys":[24,26],"pair":"B + N","short":"Space","label":"Space","code":"&kp SPACE","layers":[0]},{"id":"combo_ty","keys":[4,5],"pair":"T + Y","short":"()","label":"( ) 光标中置","code":"&m6 → LS(N9) LS(N0) LEFT","layers":[0]},{"id":"combo_ru","keys":[3,6],"pair":"R + U","short":"⌘;","label":"⌘ ;","code":"&kp LG(SEMI)","layers":[0]},{"id":"combo_ei","keys":[2,7],"pair":"E + I","short":"⌃Spc","label":"⌃ Space","code":"&kp LC(SPACE)","layers":[0]},{"id":"combo_wo","keys":[1,8],"pair":"W + O","short":"⌘Spc","label":"⌘ Space","code":"&kp LG(SPACE)","layers":[0]},{"id":"combo_qp","keys":[0,9],"pair":"Q + P","short":"m10","label":"宏 m10","code":"&m10（公开版：⌘Space → ⌘4）","layers":[0]},{"id":"combo_gh_quotes","keys":[14,15],"pair":"G + H","short":"\"\"","label":"\"\" 光标中置","code":"&quote_pair → LS(SQT) LS(SQT) LEFT","layers":[0]},{"id":"combo_fj_screenshot","keys":[13,16],"pair":"F + J","short":"区域截","label":"区域截图","code":"&screenshot_region → ⌘⇧4","layers":[0]},{"id":"combo_dk_screenshot","keys":[12,17],"pair":"D + K","short":"窗口截","label":"窗口截图","code":"&screenshot_window → ⌘⇧4 + Space","layers":[0]},{"id":"combo_sl_screenshot","keys":[11,18],"pair":"S + L","short":"截屏栏","label":"截屏工具栏","code":"&screenshot_toolbar → ⌘⇧5","layers":[0]},{"id":"combo_a_semicolon_mission_control","keys":[10,19],"pair":"A + ;","short":"调度","label":"调度中心","code":"&kp LC(UP)","layers":[0]}]};
+    let activeTab = 'L0';
+    let activeComboId = DATA.combos[0] ? DATA.combos[0].id : '';
+
+    const tabsEl = document.getElementById('tabs');
+    const kbEl = document.getElementById('keyboard');
+    const titleEl = document.getElementById('layer-title');
+    const triggerEl = document.getElementById('layer-trigger');
+    const hintEl = document.getElementById('layer-hint');
+    const comboPanelEl = document.getElementById('combo-panel');
+    const inspectorEl = document.getElementById('inspector');
+    const timingEl = document.getElementById('timing');
+    const themeToggle = document.getElementById('theme-toggle');
+
+    timingEl.textContent = `MT/LT ${DATA.tappingTermMs}ms · Combo ${DATA.comboTimeoutMs}ms`;
+
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const cur = root.getAttribute('data-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (!cur) {
+        root.setAttribute('data-theme', prefersDark ? 'light' : 'dark');
+      } else {
+        root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key >= '0' && e.key <= '8') {
+        const id = 'L' + e.key;
+        if (DATA.layers.some(l => l.id === id)) {
+          activeTab = id;
+          render();
+        }
+      } else if (e.key === 'c' || e.key === 'C') {
+        activeTab = 'COMBOS';
+        render();
+      }
+    });
+
+    function setInspector(text) {
+      inspectorEl.textContent = text;
+    }
+
+    function renderTabs() {
+      const items = [
+        ...DATA.layers.map(l => ({ id: l.id, label: l.short })),
+        { id: 'COMBOS', label: `并击 (${DATA.combos.length})` }
+      ];
+      tabsEl.innerHTML = '';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.label;
+        btn.className = 'tab' + (item.id === activeTab ? ' active' : '');
+        btn.addEventListener('click', () => {
+          activeTab = item.id;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function keyClasses(key, isTrigger, isComboHit) {
+      const cls = ['keycap'];
+      if (isComboHit) {
+        cls.push('is-combo-hit');
+        return cls.join(' ');
+      }
+      if (key.kind === 'none') cls.push('is-none');
+      else if (key.kind === 'layer') cls.push('is-layer');
+      else if (key.kind === 'sys') cls.push('is-sys');
+      else if (key.kind === 'macro') cls.push('is-macro');
+      if (isTrigger) cls.push('is-trigger');
+      return cls.join(' ');
+    }
+
+    function renderKeyboard() {
+      kbEl.innerHTML = '';
+      const isCombos = activeTab === 'COMBOS';
+      const layer = isCombos ? DATA.layers[0] : DATA.layers.find(l => l.id === activeTab);
+      const selectedCombo = DATA.combos.find(c => c.id === activeComboId);
+      const hitSet = new Set(isCombos && selectedCombo ? selectedCombo.keys : []);
+
+      const slots = [
+        0, 1, 2, 3, 4, null, 5, 6, 7, 8, 9,
+        10, 11, 12, 13, 14, null, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+      ];
+
+      slots.forEach(idx => {
+        if (idx === null) {
+          kbEl.appendChild(document.createElement('div'));
+          return;
+        }
+        const key = layer.keys[idx];
+        const base = DATA.baseLabels[idx];
+        const isTrigger = !isCombos && layer.triggers.includes(idx);
+        const isHit = hitSet.has(idx);
+        const comboOfKey = isCombos ? DATA.combos.find(c => c.keys.includes(idx)) : null;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = String(idx);
+        btn.className = keyClasses(key, isTrigger, isHit);
+
+        const top = document.createElement('span');
+        const tapText = isCombos ? base : key.tap;
+        top.className = 'k-top' + (tapText.length > 4 ? ' compact' : '');
+        top.textContent = tapText;
+        btn.appendChild(top);
+
+        const subText = isCombos
+          ? (isHit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : ''))
+          : (key.sub || (activeTab !== 'L0' ? (isTrigger ? `住·${base}` : base) : ''));
+
+        if (subText) {
+          const sub = document.createElement('span');
+          const accent = (!isCombos && ((activeTab === 'L0' && key.kind === 'layer') || isTrigger));
+          sub.className = 'k-sub' + (accent ? ' accent' : '');
+          sub.textContent = subText;
+          btn.appendChild(sub);
+        }
+
+        btn.addEventListener('mouseenter', () => {
+          if (isCombos) {
+            if (comboOfKey) {
+              activeComboId = comboOfKey.id;
+              renderCombos();
+              highlightCombos();
+              setInspector(`${comboOfKey.pair} → ${comboOfKey.label} (${comboOfKey.code})`);
+            } else {
+              setInspector(`键位 #${idx} [${base}] 无并击绑定`);
+            }
+          } else {
+            const trigNote = isTrigger ? ' · 当前层按住触发键' : '';
+            setInspector(`#${idx} [${base}] → ${key.code}${trigNote}`);
+          }
+        });
+
+        btn.addEventListener('click', () => {
+          if (isCombos) {
+            if (comboOfKey) {
+              activeComboId = comboOfKey.id;
+              render();
+            }
+            return;
+          }
+          if (activeTab === 'L0' && key.jump) {
+            activeTab = key.jump;
+            render();
+          } else {
+            const trigNote = isTrigger ? ' · 当前层按住触发键' : '';
+            setInspector(`#${idx} [${base}] → ${key.code}${trigNote}`);
+          }
+        });
+
+        kbEl.appendChild(btn);
+      });
+    }
+
+    function highlightCombos() {
+      const selectedCombo = DATA.combos.find(c => c.id === activeComboId);
+      const hitSet = new Set(selectedCombo ? selectedCombo.keys : []);
+      kbEl.querySelectorAll('button[data-idx]').forEach(btn => {
+        const idx = Number(btn.dataset.idx);
+        const hit = hitSet.has(idx);
+        const key = DATA.layers[0].keys[idx];
+        btn.className = keyClasses(key, false, hit);
+        const spans = btn.querySelectorAll('span');
+        if (spans[1]) {
+          const comboOfKey = DATA.combos.find(c => c.keys.includes(idx));
+          spans[1].textContent = hit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : '');
+        }
+      });
+    }
+
+    function renderCombos() {
+      comboPanelEl.innerHTML = '';
+      DATA.combos.forEach(c => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'combo-pill' + (c.id === activeComboId ? ' active' : '');
+        pill.textContent = `${c.pair} · ${c.label}`;
+        const activate = () => {
+          activeComboId = c.id;
+          renderCombos();
+          highlightCombos();
+          setInspector(`${c.pair} → ${c.label} (${c.code})`);
+        };
+        pill.addEventListener('mouseenter', activate);
+        pill.addEventListener('click', activate);
+        comboPanelEl.appendChild(pill);
+      });
+    }
+
+    function render() {
+      renderTabs();
+      if (activeTab === 'COMBOS') {
+        titleEl.textContent = `对称并击 · Combos（${DATA.combos.length} 组，仅 L0 生效）`;
+        triggerEl.textContent = `${DATA.comboTimeoutMs}ms 内同时按下左右对称键触发`;
+        hintEl.textContent = '悬停或点击下方标签高亮物理键位';
+        comboPanelEl.classList.add('show');
+        renderKeyboard();
+        renderCombos();
+        const c = DATA.combos.find(x => x.id === activeComboId);
+        if (c) setInspector(`${c.pair} → ${c.label} (${c.code})`);
+      } else {
+        const layer = DATA.layers.find(l => l.id === activeTab);
+        titleEl.textContent = layer.title;
+        triggerEl.textContent = layer.trigger;
+        hintEl.textContent = layer.hint;
+        comboPanelEl.classList.remove('show');
+        renderKeyboard();
+        setInspector(activeTab === 'L0'
+          ? '悬停按键查看 ZMK 绑定；点击底排层键可直接跳转对应层。'
+          : `${layer.title} · 蓝色边框为当前层按住触发键，中键可锁定/解锁。`);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

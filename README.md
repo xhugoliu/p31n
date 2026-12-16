@@ -2,9 +2,30 @@
 
 X.Tips P31n 的独立固件仓库。键位迁自 [ZMK-Keyboard 的 `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a)，硬件定义来自 [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n)。
 
-- 改键位和并击组合时编辑 [p31n.keymap](boards/shields/p31n/p31n.keymap)。
+- 改键位和并击组合时编辑 [p31n.keymap](boards/shields/p31n/p31n.keymap)，随后运行 `python3 scripts/render_keymap.py` 同步更新键位图谱。
 - 改固件选项时编辑 [p31n.conf](boards/shields/p31n/p31n.conf)。当前支持 USB、蓝牙、鼠标层和 ZMK Studio。
 - [West 清单](config/west.yml)固定 ZMK、Zephyr 和 P31n 构建所需模块的提交。工作流固定 ZMK 的构建容器，构建时自动拉取依赖。
+
+## 键位图谱
+
+GitHub 的 README 不支持内联运行交互脚本，因此这里直接展示明暗自适应的静态矢量图；交互版位于 [docs/index.html](docs/index.html)（本地直接用浏览器打开，或在仓库 **Settings → Pages** 启用 `main` 分支 `/docs` 目录后通过 GitHub Pages 在线查看，支持切层、并击高亮与 ZMK 绑定速查）。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-overview-dark.svg">
+  <img alt="P31n 默认层与对称并击键位图谱" src="docs/keymap-overview-light.svg">
+</picture>
+
+<details>
+<summary>展开查看 L1–L8 各层键位</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-layers-dark.svg">
+  <img alt="P31n L1-L8 各层键位图谱" src="docs/keymap-layers-light.svg">
+</picture>
+
+</details>
+
+修改 [p31n.keymap](boards/shields/p31n/p31n.keymap) 后运行 `python3 scripts/render_keymap.py` 即可重新生成 `docs/` 下的矢量图与交互页面（`--check` 可检查是否同步）。
 
 ## 蓝牙遥测
 
