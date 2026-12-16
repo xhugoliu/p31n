@@ -2,7 +2,7 @@
   <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }</style>
   <rect x="0.5" y="0.5" width="859" height="429" rx="12" fill="#0d1117" stroke="#30363d" />
   <text x="32" y="30" font-size="15" font-weight="700" fill="#e6edf3">Layer 0 · 默认层（default_layer）</text>
-  <text x="32" y="48" font-size="12" fill="#8b949e">主字母层 · 顶/中排长按修饰，底排长按切层</text>
+  <text x="32" y="48" font-size="12" fill="#8b949e">主字母层 · 顶排长按修饰，底排长按切层</text>
   <text x="828" y="30" text-anchor="end" font-size="12" class="mono" fill="#8b949e">MT/LT 175ms · Combo 50ms</text>
   <rect x="32" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="64.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">Q</text>
@@ -35,35 +35,25 @@
   <text x="796.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">P</text>
   <text x="796.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌥</text>
   <rect x="32" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="64.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">A</text>
-  <text x="64.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌥</text>
+  <text x="64.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">A</text>
   <rect x="102" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="134.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">S</text>
-  <text x="134.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌘</text>
+  <text x="134.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">S</text>
   <rect x="172" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="204.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">D</text>
-  <text x="204.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⇧</text>
+  <text x="204.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">D</text>
   <rect x="242" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="274.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">F</text>
-  <text x="274.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌃</text>
+  <text x="274.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">F</text>
   <rect x="312" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="344.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">G</text>
-  <text x="344.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌃⌥</text>
+  <text x="344.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">G</text>
   <rect x="484" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="516.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">H</text>
-  <text x="516.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌃⌥</text>
+  <text x="516.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">H</text>
   <rect x="554" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="586.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">J</text>
-  <text x="586.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌃</text>
+  <text x="586.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">J</text>
   <rect x="624" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="656.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">K</text>
-  <text x="656.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⇧</text>
+  <text x="656.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">K</text>
   <rect x="694" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="726.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L</text>
-  <text x="726.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌘</text>
+  <text x="726.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L</text>
   <rect x="764" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="796.0" y="143.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">;</text>
-  <text x="796.0" y="162.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌥</text>
+  <text x="796.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">;</text>
   <rect x="32" y="180" width="64" height="54" rx="8" fill="#12263f" stroke="#388bfd" stroke-width="1.2" />
   <text x="64.0" y="203.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">Z</text>
   <text x="64.0" y="222.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="#58a6ff">L2</text>

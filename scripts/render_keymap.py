@@ -19,7 +19,7 @@ LAYER_META = {
     "default_layer": {
         "short": "L0 默认",
         "title": "Layer 0 · 默认层（default_layer）",
-        "hint": "顶/中排长按修饰，底排长按切层",
+        "hint": "顶排长按修饰，底排长按切层",
     },
     "fn1_layer": {
         "short": "L1 数字",
@@ -379,7 +379,7 @@ def parse_keymap() -> dict:
         )
         trigs = triggers_by_layer.get(idx, [])
         if idx == 0:
-            trigger_desc = "主字母层 · 顶/中排长按修饰，底排长按切层"
+            trigger_desc = "主字母层 · 顶排长按修饰，底排长按切层"
         else:
             trig_names = " 或 ".join("中键 1.5u" if t == 25 else base_labels[t] for t in trigs) or "无直接触发键"
             has_tog = keys[25]["code"].startswith("&tog ")
