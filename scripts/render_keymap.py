@@ -215,7 +215,7 @@ def parse_binding(raw: str, macros: dict[str, str], layer_names: list[str]) -> d
     beh = parts[0]
 
     if beh in ("&none", "&trans"):
-        return {"tap": "—" if beh == "&none" else "▽", "sub": "", "kind": "none", "code": code}
+        return {"tap": "" if beh == "&none" else "▽", "sub": "", "kind": "none", "code": code}
 
     if beh == "&kp":
         kc = parts[1]
@@ -616,7 +616,7 @@ def render_board_svg(
                     f'  <text x="{cx:.1f}" y="{sub_y:.1f}" text-anchor="middle" dominant-baseline="middle" '
                     f'font-size="11" font-weight="{sub_weight}" fill="{sub_fill}">{esc(sub)}</text>'
                 )
-            else:
+            elif tap:
                 out.append(
                     f'  <text x="{cx:.1f}" y="{ry + key_h / 2:.1f}" text-anchor="middle" dominant-baseline="middle" '
                     f'font-size="{tap_size}" font-weight="600" fill="{fg}">{esc(tap)}</text>'
@@ -1174,13 +1174,15 @@ def render_interactive_html(data: dict) -> str:
         btn.dataset.idx = String(idx);
         btn.className = keyClasses(key, isTrigger, isHit, isCombos, Boolean(comboOfKey));
 
-        const top = document.createElement('span');
         const tapText = isCombos
           ? base
           : (isTrigger && key.kind === 'none' ? '按住' : key.tap);
-        top.className = 'k-top' + (tapText.length > 4 ? ' compact' : '');
-        top.textContent = tapText;
-        btn.appendChild(top);
+        if (tapText) {{
+          const top = document.createElement('span');
+          top.className = 'k-top' + (tapText.length > 4 ? ' compact' : '');
+          top.textContent = tapText;
+          btn.appendChild(top);
+        }}
 
         const subText = isCombos
           ? (isHit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\\s+/g, '') : ''))
