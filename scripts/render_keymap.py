@@ -64,14 +64,14 @@ LAYER_META = {
 }
 
 KEY_LABELS = {
-    "LALT": "L⌥",
-    "RALT": "R⌥",
-    "LGUI": "L⌘",
-    "RGUI": "R⌘",
-    "LSHFT": "L⇧",
-    "RSHFT": "R⇧",
-    "LCTRL": "L⌃",
-    "RCTRL": "R⌃",
+    "LALT": "⌥",
+    "RALT": "⌥",
+    "LGUI": "⌘",
+    "RGUI": "⌘",
+    "LSHFT": "⇧",
+    "RSHFT": "⇧",
+    "LCTRL": "⌃",
+    "RCTRL": "⌃",
     "SEMI": ";",
     "COMMA": ",",
     "DOT": ".",
@@ -202,9 +202,7 @@ def format_keycode(expr: str) -> str:
     if mods:
         if cur in MOD_BASE:
             mods.append(MOD_BASE[cur])
-            sides = {s for s, _ in mods}
-            prefix = sides.pop() if len(sides) == 1 else ""
-            return prefix + "".join(sym for _, sym in mods)
+            return "".join(sym for _, sym in mods)
         base = format_keycode(cur)
         return "".join(sym for _, sym in mods) + base
 
@@ -486,8 +484,8 @@ THEMES = {
         "trig_border": "#0969da",
         "trig_bg": "#eef6ff",
         "pill_bg": "#f6f8fa",
-        "pill_pair_bg": "#ddf4ff",
-        "pill_pair_fg": "#0969da",
+        "pill_pair_bg": "#dafbe1",
+        "pill_pair_fg": "#1a7f37",
     },
     "dark": {
         "canvas": "#0d1117",
@@ -510,8 +508,8 @@ THEMES = {
         "trig_border": "#58a6ff",
         "trig_bg": "#132238",
         "pill_bg": "#161b22",
-        "pill_pair_bg": "#12263f",
-        "pill_pair_fg": "#58a6ff",
+        "pill_pair_bg": "#122d1f",
+        "pill_pair_fg": "#3fb950",
     },
 }
 
@@ -755,6 +753,10 @@ def render_interactive_html(data: dict) -> str:
       --muted: #59636e;
       --primary: #0969da;
       --primary-fg: #ffffff;
+      --combo: #1a7f37;
+      --combo-fg: #ffffff;
+      --combo-bg: #dafbe1;
+      --combo-border: #4ac26b;
       --layer-bg: #ddf4ff;
       --layer-border: #54aeff;
       --sys-bg: #fff8c5;
@@ -777,6 +779,10 @@ def render_interactive_html(data: dict) -> str:
         --muted: #8b949e;
         --primary: #388bfd;
         --primary-fg: #ffffff;
+        --combo: #238636;
+        --combo-fg: #ffffff;
+        --combo-bg: #122d1f;
+        --combo-border: #3fb950;
         --layer-bg: #12263f;
         --layer-border: #388bfd;
         --sys-bg: #2b2210;
@@ -799,6 +805,10 @@ def render_interactive_html(data: dict) -> str:
       --muted: #8b949e;
       --primary: #388bfd;
       --primary-fg: #ffffff;
+      --combo: #238636;
+      --combo-fg: #ffffff;
+      --combo-bg: #122d1f;
+      --combo-border: #3fb950;
       --layer-bg: #12263f;
       --layer-border: #388bfd;
       --sys-bg: #2b2210;
@@ -888,6 +898,11 @@ def render_interactive_html(data: dict) -> str:
       border-color: var(--primary);
       font-weight: 600;
     }}
+    .tab.is-combo.active {{
+      background: var(--combo);
+      color: var(--combo-fg);
+      border-color: var(--combo);
+    }}
     .meta {{
       display: flex;
       flex-wrap: wrap;
@@ -954,17 +969,25 @@ def render_interactive_html(data: dict) -> str:
       border-style: dashed;
       color: var(--primary);
     }}
+    .keycap.is-combo-peer {{
+      background: var(--surface);
+      border-color: var(--combo-border);
+    }}
+    .keycap.is-combo-peer:hover {{
+      border-color: var(--combo);
+      background: var(--combo-bg);
+    }}
     .keycap.is-combo-hit {{
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-fg);
+      background: var(--combo);
+      border-color: var(--combo);
+      color: var(--combo-fg);
     }}
     .k-top {{ font-size: 14px; font-weight: 600; line-height: 1.15; }}
     .k-top.compact {{ font-size: 12px; }}
     .k-sub {{ font-size: 12px; color: var(--muted); line-height: 1.1; }}
     .keycap.is-layer .k-sub.accent,
     .keycap.is-trigger .k-sub.accent {{ color: var(--primary); font-weight: 600; }}
-    .keycap.is-combo-hit .k-sub {{ color: var(--primary-fg); opacity: 0.92; }}
+    .keycap.is-combo-hit .k-sub {{ color: var(--combo-fg); opacity: 0.92; }}
     .combo-panel {{
       display: none;
       flex-wrap: wrap;
@@ -984,11 +1007,11 @@ def render_interactive_html(data: dict) -> str:
       font-size: 12px;
       cursor: pointer;
     }}
-    .combo-pill:hover {{ border-color: var(--primary); }}
+    .combo-pill:hover {{ border-color: var(--combo); }}
     .combo-pill.active {{
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-fg);
+      background: var(--combo);
+      border-color: var(--combo);
+      color: var(--combo-fg);
       font-weight: 600;
     }}
     footer {{
@@ -1097,7 +1120,7 @@ def render_interactive_html(data: dict) -> str:
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = item.label;
-        btn.className = 'tab' + (item.id === activeTab ? ' active' : '');
+        btn.className = 'tab' + (item.id === 'COMBOS' ? ' is-combo' : '') + (item.id === activeTab ? ' active' : '');
         btn.addEventListener('click', () => {{
           activeTab = item.id;
           render();
@@ -1106,10 +1129,12 @@ def render_interactive_html(data: dict) -> str:
       }});
     }}
 
-    function keyClasses(key, isTrigger, isComboHit) {{
+    function keyClasses(key, isTrigger, isComboHit, isCombos, hasCombo) {{
       const cls = ['keycap'];
-      if (isComboHit) {{
-        cls.push('is-combo-hit');
+      if (isCombos) {{
+        if (isComboHit) cls.push('is-combo-hit');
+        else if (hasCombo) cls.push('is-combo-peer');
+        else cls.push('is-none');
         return cls.join(' ');
       }}
       if (key.kind === 'none') cls.push('is-none');
@@ -1147,7 +1172,7 @@ def render_interactive_html(data: dict) -> str:
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.idx = String(idx);
-        btn.className = keyClasses(key, isTrigger, isHit);
+        btn.className = keyClasses(key, isTrigger, isHit, isCombos, Boolean(comboOfKey));
 
         const top = document.createElement('span');
         const tapText = isCombos
@@ -1215,10 +1240,10 @@ def render_interactive_html(data: dict) -> str:
         const idx = Number(btn.dataset.idx);
         const hit = hitSet.has(idx);
         const key = DATA.layers[0].keys[idx];
-        btn.className = keyClasses(key, false, hit);
+        const comboOfKey = DATA.combos.find(c => c.keys.includes(idx));
+        btn.className = keyClasses(key, false, hit, true, Boolean(comboOfKey));
         const spans = btn.querySelectorAll('span');
         if (spans[1]) {{
-          const comboOfKey = DATA.combos.find(c => c.keys.includes(idx));
           spans[1].textContent = hit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\\s+/g, '') : '');
         }}
       }});

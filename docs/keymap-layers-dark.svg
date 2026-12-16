@@ -5,15 +5,15 @@
   <text x="32" y="57" font-size="12" fill="#8b949e">按住 V 进入 · 中键 tog 1 锁定/解锁</text>
   <text x="828" y="39" text-anchor="end" font-size="12" fill="#8b949e">右手 3×3 数字小键盘 + 四则运算</text>
   <rect x="32" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="64.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌥</text>
+  <text x="64.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌥</text>
   <rect x="102" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="134.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌘</text>
+  <text x="134.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌘</text>
   <rect x="172" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="204.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⇧</text>
+  <text x="204.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⇧</text>
   <rect x="242" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="274.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌃</text>
+  <text x="274.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃</text>
   <rect x="312" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="344.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌃⌥</text>
+  <text x="344.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃⌥</text>
   <rect x="484" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="516.0" y="92.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">KP+</text>
   <rect x="554" y="68" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
@@ -72,15 +72,15 @@
   <text x="32" y="283" font-size="12" fill="#8b949e">按住 Z 进入 · 中键 tog 2 锁定/解锁</text>
   <text x="828" y="265" text-anchor="end" font-size="12" fill="#8b949e">光标速度 1200 · 左手 B/V/C/G/F 对应左/右/中/4/5 · 右手光标与四向滚轮</text>
   <rect x="32" y="294" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="64.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌥</text>
+  <text x="64.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌥</text>
   <rect x="102" y="294" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="134.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌘</text>
+  <text x="134.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌘</text>
   <rect x="172" y="294" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="204.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⇧</text>
+  <text x="204.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⇧</text>
   <rect x="242" y="294" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="274.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌃</text>
+  <text x="274.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃</text>
   <rect x="312" y="294" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="344.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌃⌥</text>
+  <text x="344.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃⌥</text>
   <rect x="484" y="294" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="516.0" y="318.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">滚轮↑</text>
   <rect x="554" y="294" width="64" height="48" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1.2" />
@@ -149,15 +149,15 @@
   <rect x="312" y="520" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="344.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="600" fill="#e6edf3">PgUp</text>
   <rect x="484" y="520" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="516.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌃⌥</text>
+  <text x="516.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃⌥</text>
   <rect x="554" y="520" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="586.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌃</text>
+  <text x="586.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃</text>
   <rect x="624" y="520" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="656.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⇧</text>
+  <text x="656.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⇧</text>
   <rect x="694" y="520" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="726.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌘</text>
+  <text x="726.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌘</text>
   <rect x="764" y="520" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="796.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌥</text>
+  <text x="796.0" y="544.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌥</text>
   <rect x="32" y="574" width="64" height="48" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1.2" />
   <text x="64.0" y="598.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#484f58">—</text>
   <rect x="102" y="574" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
@@ -216,15 +216,15 @@
   <rect x="312" y="746" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="344.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">F5</text>
   <rect x="484" y="746" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="516.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌃⌥</text>
+  <text x="516.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃⌥</text>
   <rect x="554" y="746" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="586.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌃</text>
+  <text x="586.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃</text>
   <rect x="624" y="746" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="656.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⇧</text>
+  <text x="656.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⇧</text>
   <rect x="694" y="746" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="726.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌘</text>
+  <text x="726.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌘</text>
   <rect x="764" y="746" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="796.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌥</text>
+  <text x="796.0" y="770.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌥</text>
   <rect x="32" y="800" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="64.0" y="824.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">F6</text>
   <rect x="102" y="800" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
@@ -273,15 +273,15 @@
   <text x="32" y="961" font-size="12" fill="#8b949e">按住 B 进入 · 中键 tog 5 锁定/解锁</text>
   <text x="828" y="943" text-anchor="end" font-size="12" fill="#8b949e">顶/底排 Bksp/Enter/Del，中排 [ ] \，N 位空格</text>
   <rect x="32" y="972" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="64.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌥</text>
+  <text x="64.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌥</text>
   <rect x="102" y="972" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="134.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌘</text>
+  <text x="134.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌘</text>
   <rect x="172" y="972" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="204.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⇧</text>
+  <text x="204.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⇧</text>
   <rect x="242" y="972" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="274.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌃</text>
+  <text x="274.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃</text>
   <rect x="312" y="972" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="344.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">L⌃⌥</text>
+  <text x="344.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃⌥</text>
   <rect x="484" y="972" width="64" height="48" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1.2" />
   <text x="516.0" y="996.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#484f58">—</text>
   <rect x="554" y="972" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
@@ -350,15 +350,15 @@
   <rect x="312" y="1198" width="64" height="48" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1.2" />
   <text x="344.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#484f58">—</text>
   <rect x="484" y="1198" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="516.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌃⌥</text>
+  <text x="516.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃⌥</text>
   <rect x="554" y="1198" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="586.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌃</text>
+  <text x="586.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌃</text>
   <rect x="624" y="1198" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="656.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⇧</text>
+  <text x="656.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⇧</text>
   <rect x="694" y="1198" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="726.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌘</text>
+  <text x="726.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌘</text>
   <rect x="764" y="1198" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
-  <text x="796.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R⌥</text>
+  <text x="796.0" y="1222.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">⌥</text>
   <rect x="32" y="1252" width="64" height="48" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1.2" />
   <text x="64.0" y="1276.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#484f58">—</text>
   <rect x="102" y="1252" width="64" height="48" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />

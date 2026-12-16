@@ -6,34 +6,34 @@
   <text x="828" y="30" text-anchor="end" font-size="12" class="mono" fill="#8b949e">MT/LT 175ms · Combo 50ms</text>
   <rect x="32" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="64.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">Q</text>
-  <text x="64.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌥</text>
+  <text x="64.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌥</text>
   <rect x="102" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="134.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">W</text>
-  <text x="134.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌘</text>
+  <text x="134.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌘</text>
   <rect x="172" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="204.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">E</text>
-  <text x="204.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⇧</text>
+  <text x="204.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⇧</text>
   <rect x="242" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="274.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">R</text>
-  <text x="274.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌃</text>
+  <text x="274.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌃</text>
   <rect x="312" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="344.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">T</text>
-  <text x="344.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">L⌃⌥</text>
+  <text x="344.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌃⌥</text>
   <rect x="484" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="516.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">Y</text>
-  <text x="516.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌃⌥</text>
+  <text x="516.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌃⌥</text>
   <rect x="554" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="586.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">U</text>
-  <text x="586.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌃</text>
+  <text x="586.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌃</text>
   <rect x="624" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="656.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">I</text>
-  <text x="656.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⇧</text>
+  <text x="656.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⇧</text>
   <rect x="694" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="726.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">O</text>
-  <text x="726.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌘</text>
+  <text x="726.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌘</text>
   <rect x="764" y="60" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="796.0" y="83.8" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">P</text>
-  <text x="796.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">R⌥</text>
+  <text x="796.0" y="102.7" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="400" fill="#8b949e">⌥</text>
   <rect x="32" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
   <text x="64.0" y="147.0" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="600" fill="#e6edf3">A</text>
   <rect x="102" y="120" width="64" height="54" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
@@ -89,47 +89,47 @@
   <text x="32" y="282" font-size="14" font-weight="700" fill="#e6edf3">对称并击 · Combos（11 组，仅 L0 生效）</text>
   <text x="828" y="282" text-anchor="end" font-size="12" fill="#8b949e">50ms 内同时按下左右对称键</text>
   <rect x="32.0" y="300.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="36.0" y="304.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="64.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">B + N</text>
+  <rect x="36.0" y="304.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="64.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">B + N</text>
   <text x="100.0" y="315.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">Space</text>
   <rect x="233.0" y="300.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="237.0" y="304.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="265.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">T + Y</text>
+  <rect x="237.0" y="304.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="265.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">T + Y</text>
   <text x="301.0" y="315.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">( ) 光标中置</text>
   <rect x="434.0" y="300.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="438.0" y="304.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="466.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">R + U</text>
+  <rect x="438.0" y="304.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="466.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">R + U</text>
   <text x="502.0" y="315.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">⌘ ;</text>
   <rect x="635.0" y="300.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="639.0" y="304.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="667.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">E + I</text>
+  <rect x="639.0" y="304.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="667.0" y="315.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">E + I</text>
   <text x="703.0" y="315.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">⌃ Space</text>
   <rect x="32.0" y="338.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="36.0" y="342.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="64.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">W + O</text>
+  <rect x="36.0" y="342.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="64.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">W + O</text>
   <text x="100.0" y="353.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">⌘ Space</text>
   <rect x="233.0" y="338.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="237.0" y="342.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="265.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">Q + P</text>
+  <rect x="237.0" y="342.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="265.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">Q + P</text>
   <text x="301.0" y="353.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">宏 m10</text>
   <rect x="434.0" y="338.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="438.0" y="342.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="466.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">G + H</text>
+  <rect x="438.0" y="342.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="466.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">G + H</text>
   <text x="502.0" y="353.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">&quot;&quot; 光标中置</text>
   <rect x="635.0" y="338.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="639.0" y="342.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="667.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">F + J</text>
+  <rect x="639.0" y="342.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="667.0" y="353.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">F + J</text>
   <text x="703.0" y="353.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">区域截图</text>
   <rect x="32.0" y="376.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="36.0" y="380.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="64.0" y="391.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">D + K</text>
+  <rect x="36.0" y="380.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="64.0" y="391.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">D + K</text>
   <text x="100.0" y="391.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">窗口截图</text>
   <rect x="233.0" y="376.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="237.0" y="380.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="265.0" y="391.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">S + L</text>
+  <rect x="237.0" y="380.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="265.0" y="391.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">S + L</text>
   <text x="301.0" y="391.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">截屏工具栏</text>
   <rect x="434.0" y="376.0" width="193.0" height="30" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1" />
-  <rect x="438.0" y="380.0" width="56" height="22" rx="5" fill="#12263f" />
-  <text x="466.0" y="391.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#58a6ff">A + ;</text>
+  <rect x="438.0" y="380.0" width="56" height="22" rx="5" fill="#122d1f" />
+  <text x="466.0" y="391.0" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" class="mono" fill="#3fb950">A + ;</text>
   <text x="502.0" y="391.0" dominant-baseline="middle" font-size="12" font-weight="500" fill="#e6edf3">调度中心</text>
 </svg>
