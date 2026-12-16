@@ -8,7 +8,8 @@ X.Tips P31n 的独立固件仓库。键位迁自 [ZMK-Keyboard 的 `334a632`](ht
 
 ## 键位图谱
 
-GitHub 的 README 不支持内联运行交互脚本，因此这里直接展示明暗自适应的静态矢量图；交互版位于 [docs/index.html](docs/index.html)（本地直接用浏览器打开，或在仓库 **Settings → Pages** 启用 `main` 分支 `/docs` 目录后通过 GitHub Pages 在线查看，支持切层、并击高亮与 ZMK 绑定速查）。
+- **在线交互版**：[xhugoliu.github.io/p31n](https://xhugoliu.github.io/p31n/)（支持切层、`0–8`/`C` 快捷键、并击高亮、明暗主题切换与 ZMK 绑定速查；本地也可直接打开 [docs/index.html](docs/index.html)）。
+- **静态矢量图**：下方为明暗自适应 SVG，便于在仓库页面直接预览。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-overview-dark.svg">

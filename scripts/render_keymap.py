@@ -1277,6 +1277,7 @@ def main() -> int:
 
     data = parse_keymap()
     outputs = {
+        DOCS_DIR / ".nojekyll": "",
         DOCS_DIR / "keymap-overview-light.svg": render_overview_svg(data, "light"),
         DOCS_DIR / "keymap-overview-dark.svg": render_overview_svg(data, "dark"),
         DOCS_DIR / "keymap-layers-light.svg": render_layers_svg(data, "light"),
