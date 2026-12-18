@@ -124,7 +124,7 @@
             bindings = <
             &mt LALT Q   &mt LGUI W    &mt LSHFT E    &mt LCTRL R    &mt LC(LALT) T    &mt RC(RALT) Y &mt RCTRL U    &mt RSHFT I     &mt RGUI O    &mt RALT P
             &kp A        &kp S         &kp D          &kp F          &kp G             &kp H          &kp J          &kp K           &kp L         &kp SEMI
-            &lt 6 Z      &lt 5 X       &kp C          &lt 3 V        &lt 1 B    &mo 8        &lt 2 N       &lt 4 M       &kp COMMA     &lt 5 DOT    &lt 7 SLASH
+            &lt 6 Z      &lt 5 X       &mt LC(LS(LGUI)) C &lt 3 V    &lt 1 B    &mo 8        &lt 2 N       &lt 4 M       &mt RC(RS(RGUI)) COMMA &lt 5 DOT &lt 7 SLASH
             >;
         };
 
