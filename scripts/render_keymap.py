@@ -22,19 +22,19 @@ LAYER_META = {
         "hint": "点底排层键可跳转对应层",
     },
     "fn1_layer": {
-        "short": "L1 数字",
-        "title": "Layer 1 · 数字小键盘（fn1_layer）",
-        "hint": "右手 3×3 数字小键盘 + 四则运算",
+        "short": "L1 编辑右",
+        "title": "Layer 1 · 右手编辑与括号（fn1_layer）",
+        "hint": "顶/底排 Bksp/Enter/Del，中排 [ ] \\，N 位空格",
     },
     "fn2_layer": {
-        "short": "L2 鼠标",
-        "title": "Layer 2 · 鼠标与滚轮（fn2_layer）",
-        "hint": "左手 B/V/C/G/F 对应左/右/中/4/5 · 右手光标与四向滚轮",
+        "short": "L2 编辑左",
+        "title": "Layer 2 · 左手编辑与符号（fn2_layer）",
+        "hint": "顶/底排 Esc/`/Tab，中排 ' - =，B 位空格",
     },
     "fn3_layer": {
-        "short": "L3 方向",
-        "title": "Layer 3 · 方向与导航（fn3_layer）",
-        "hint": "左手十字方向 + 翻页 / 右手修饰键",
+        "short": "L3 数字",
+        "title": "Layer 3 · 数字小键盘（fn3_layer）",
+        "hint": "右手 3×3 数字小键盘 + 四则运算",
     },
     "fn4_layer": {
         "short": "L4 功能键",
@@ -42,19 +42,19 @@ LAYER_META = {
         "hint": "HKRO 保证 F13–F24 可用",
     },
     "fn5_layer": {
-        "short": "L5 编辑右",
-        "title": "Layer 5 · 右手编辑与括号（fn5_layer）",
-        "hint": "顶/底排 Bksp/Enter/Del，中排 [ ] \\，N 位空格",
+        "short": "L5 媒体/宏",
+        "title": "Layer 5 · 媒体、亮度与宏（fn5_layer）",
+        "hint": "m1–m5 公开版为占位文本，个人版由私有宏覆盖",
     },
     "fn6_layer": {
-        "short": "L6 编辑左",
-        "title": "Layer 6 · 左手编辑与符号（fn6_layer）",
-        "hint": "顶/底排 Esc/`/Tab，中排 ' - =，B 位空格",
+        "short": "L6 鼠标",
+        "title": "Layer 6 · 鼠标与滚轮（fn6_layer）",
+        "hint": "左手 B/V/C/G/F 对应左/右/中/4/5 · 右手光标与四向滚轮",
     },
     "fn7_layer": {
-        "short": "L7 媒体/宏",
-        "title": "Layer 7 · 媒体、亮度与宏（fn7_layer）",
-        "hint": "m1–m5 公开版为占位文本，个人版由私有宏覆盖",
+        "short": "L7 方向",
+        "title": "Layer 7 · 方向与导航（fn7_layer）",
+        "hint": "左手十字方向 + 翻页 / 右手修饰键",
     },
     "fn8_layer": {
         "short": "L8 系统",
@@ -384,7 +384,7 @@ def parse_keymap() -> dict:
             trigger_desc = f"按住 {trig_names} 进入" + (f" · 中键 tog {idx} 锁定/解锁" if has_tog else "")
 
         hint = meta["hint"]
-        if name == "fn2_layer":
+        if name == "fn6_layer":
             hint = f"光标速度 {move_val} · " + hint
 
         layers.append(
