@@ -1,4 +1,8 @@
+<a id="zh"></a>
+
 # P31n ZMK 固件
+
+**简体中文** · [English](#en)
 
 X.Tips P31n 的独立固件仓库。键位迁自 [ZMK-Keyboard 的 `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a)，硬件定义来自 [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n)。
 
@@ -83,3 +87,103 @@ base64 < /path/to/p31n-local-macros.dtsi | tr -d '\n' |
 3. 如果键盘曾通过 ZMK Studio 保存键位，且希望恢复为固件里的键位，在 Studio 中重置键位设置。
 
 有本地 ZMK 工具链时，也可以直接运行 `./scripts/build.sh public`，产物位于 `dist/`。
+
+## 许可证
+
+本仓库源码与键位配置采用 [MIT](./LICENSE) 许可；构建时通过 `config/west.yml` 拉取的上游依赖（如 MIT 许可的 ZMK、Apache-2.0 许可的 Zephyr 等）沿用各自许可证。
+
+---
+
+<a id="en"></a>
+
+# P31n ZMK Firmware
+
+[简体中文](#zh) · **English**
+
+Standalone ZMK firmware repository for the X.Tips P31n keyboard. Keymap migrated from [ZMK-Keyboard `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a); hardware definitions come from [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n).
+
+- Edit [p31n.keymap](boards/shields/p31n/p31n.keymap) for key bindings and combos, then run `python3 scripts/render_keymap.py` to keep the keymap visuals in sync.
+- Edit [p31n.conf](boards/shields/p31n/p31n.conf) for firmware options. Supports USB, Bluetooth, mouse layer, and ZMK Studio.
+- The [West manifest](config/west.yml) pins exact commits for ZMK, Zephyr, and required P31n modules. GitHub Actions uses a pinned ZMK build container and fetches dependencies automatically.
+
+## Keymap Diagrams
+
+- **Interactive web view**: [xhugoliu.github.io/p31n](https://xhugoliu.github.io/p31n/) (supports layer switching, `0–8`/`C` shortcuts, combo highlighting, light/dark themes, and ZMK binding lookup; can also be opened locally at [docs/index.html](docs/index.html)).
+- **Static vector diagrams**: Adaptive light/dark SVGs below for direct preview on GitHub.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-overview-dark.svg">
+  <img alt="P31n default layer and symmetric combos keymap" src="docs/keymap-overview-light.svg">
+</picture>
+
+<details>
+<summary>Expand to view layers L1–L8</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-layers-dark.svg">
+  <img alt="P31n L1-L8 layers keymap" src="docs/keymap-layers-light.svg">
+</picture>
+
+</details>
+
+After editing [p31n.keymap](boards/shields/p31n/p31n.keymap), run `python3 scripts/render_keymap.py` to regenerate the SVGs and interactive page under `docs/` (pass `--check` to verify sync).
+
+## Bluetooth Telemetry
+
+The companion macOS app collects physical key events over Bluetooth for key counts, hold durations, and heatmaps: [P31n Insight](https://github.com/xhugoliu/p31n-insight).
+
+Telemetry is disabled by default. Before using Insight, set `CONFIG_P31N_TELEMETRY=y` in `p31n.conf`, then build and flash as described below. [Telemetry module](modules/p31n-telemetry)
+
+## Cloud Builds
+
+Check build artifacts in [Actions → Build P31n firmware](https://github.com/xhugoliu/p31n/actions/workflows/build.yml).
+
+| Build | Trigger | Downloaded File |
+| --- | --- | --- |
+| Public | Push to `main`, or click **Run workflow** with `public` | `p31n-public.uf2` |
+| Personal | Click **Run workflow** on `main` with `personal` | `p31n-personal.uf2.age` |
+
+Download and extract the ZIP from **Artifacts** on a successful run. The public build uses placeholder macros and can be flashed directly. Decrypt the personal build with [age](https://github.com/FiloSottile/age) before flashing:
+
+```sh
+age -d -i ~/.config/p31n/age-key.txt -o p31n-personal.uf2 p31n-personal.uf2.age
+```
+
+You can decrypt on any machine with `age` installed by passing your private key path to `-i`.
+
+## Switching Computers
+
+- **Public build**: Download the ZIP from Actions, extract it, and flash as below. If artifacts have expired, re-run the `public` workflow.
+- **Personal build**: Install [age](https://github.com/FiloSottile/age#installation) on the new machine and restore your private key from backup (default path on this Mac: `~/.config/p31n/age-key.txt`). Keep using the same GitHub repository; builds read the existing macro secret in the `firmware` environment.
+- If you lose the private key, generate a new key pair as shown below, commit the updated public key, and run `personal` again. Previously encrypted artifacts still require the original private key.
+
+## Personal Build Setup
+
+For initial setup or migrating to your own repository, generate an age key pair and commit the public key to `.github/p31n-age-recipients.txt`. Keep the private key outside the repo and back it up separately.
+
+```sh
+mkdir -p ~/.config/p31n
+age-keygen -o ~/.config/p31n/age-key.txt
+age-keygen -y ~/.config/p31n/age-key.txt > .github/p31n-age-recipients.txt
+```
+
+Base64-encode your original `p31n-local-macros.dtsi` and store it in the `P31N_LOCAL_MACROS_B64` secret under the `firmware` environment (deployment branch set to `main`).
+
+```sh
+base64 < /path/to/p31n-local-macros.dtsi | tr -d '\n' |
+  gh secret set P31N_LOCAL_MACROS_B64 --env firmware
+```
+
+Personal builds temporarily restore local macros on the runner and encrypt the resulting firmware. Keep the decrypted UF2 (which contains your personal macros) on your own devices.
+
+## Flashing
+
+1. Connect P31n via USB, hold the bottom-center 1.5u key, and tap the top-row `O` position to enter the bootloader. If the key combo does not work, open the back cover per [X.Tips instructions](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n) and short Reset to GND twice quickly.
+2. Drag the `.uf2` file onto the newly mounted `NICENANO` drive. Once flashing finishes, the drive disappears and the keyboard reboots as `X.P31n Keyboard`. On macOS CLI, run `cp -X p31n-public.uf2 /Volumes/NICENANO/` (substitute the filename for the personal build).
+3. If you previously saved keymap overrides in ZMK Studio and want to revert to the compiled firmware layout, reset settings inside Studio.
+
+With a local ZMK toolchain, you can also run `./scripts/build.sh public` directly; outputs are written to `dist/`.
+
+## License
+
+Repository source code and keymap configuration are licensed under [MIT](./LICENSE). Upstream build dependencies fetched via `config/west.yml` (such as ZMK under MIT and Zephyr under Apache-2.0) retain their respective licenses.
