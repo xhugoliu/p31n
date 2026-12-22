@@ -2,7 +2,7 @@
 
 # P31n ZMK 固件
 
-**简体中文** · [English](#en)
+<p align="center"><a href="#en">English</a></p>
 
 X.Tips P31n 的独立固件仓库。键位迁自 [ZMK-Keyboard 的 `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a)，硬件定义来自 [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n)。
 
@@ -98,7 +98,7 @@ base64 < /path/to/p31n-local-macros.dtsi | tr -d '\n' |
 
 # P31n ZMK Firmware
 
-[简体中文](#zh) · **English**
+<p align="center"><a href="#zh">简体中文</a></p>
 
 Standalone ZMK firmware repository for the X.Tips P31n keyboard. Keymap migrated from [ZMK-Keyboard `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a); hardware definitions come from [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n).
 
