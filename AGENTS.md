@@ -18,7 +18,7 @@ modules/p31n-telemetry/      # 外部 ZMK 遥测模块（不改 ZMK 上游）
 scripts/
 ├── render_keymap.py         # 由 p31n.keymap 生成 docs/ SVG 与交互页（支持 --check）
 └── build.sh                 # 构建 public/personal 固件并校验 Kconfig 与 DTS
-docs/                        # GitHub Pages 生成产物（index.html、4 张 SVG、.nojekyll）
+docs/                        # GitHub Pages 生成产物（index.html、中英明暗 SVG、徽标、.nojekyll）
 .github/workflows/build.yml  # 固定 ZMK 容器 CI；公钥在 .github/p31n-age-recipients.txt
 ```
 

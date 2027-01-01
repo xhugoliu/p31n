@@ -1,8 +1,23 @@
 <a id="zh"></a>
 
-# P31n ZMK 固件
+<p align="center">
+  <img src="docs/p31n-icon.svg" width="88" height="88" alt="X.Tips P31n" />
+</p>
 
-<p align="center"><a href="#en">English</a></p>
+<h1 align="center">P31n ZMK 固件</h1>
+
+<p align="center">
+  <strong>X.Tips P31n</strong> 31 键独立 ZMK 固件与交互键位图谱<br />
+  <sub>9 层对称键位 · 11 组镜像并击 · USB / 蓝牙 / 鼠标层 / ZMK Studio · Public / Personal 双轨构建</sub>
+</p>
+
+<p align="center">
+  <strong>简体中文</strong> · <a href="#en">English</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <code>nRF52840</code> · <code>ZMK</code> · <code>31-Key</code> · <code>MIT</code>
+</p>
+
+---
 
 X.Tips P31n 的独立固件仓库。键位迁自 [ZMK-Keyboard 的 `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a)，硬件定义来自 [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n)。
 
@@ -12,7 +27,7 @@ X.Tips P31n 的独立固件仓库。键位迁自 [ZMK-Keyboard 的 `334a632`](ht
 
 ## 键位图谱
 
-- **在线交互版**：[xhugoliu.github.io/p31n](https://xhugoliu.github.io/p31n/)（支持切层、`0–8`/`C` 快捷键、并击高亮、明暗主题切换与 ZMK 绑定速查；本地也可直接打开 [docs/index.html](docs/index.html)）。
+- **在线交互版**：[xhugoliu.github.io/p31n](https://xhugoliu.github.io/p31n/)（支持 `0–8`/`C`/`A` 快捷键切层与全览、对称并击连线高亮、浅色纸面/深色石墨主题、中英切换与 ZMK 绑定速查；本地也可直接打开 [docs/index.html](docs/index.html)）。
 - **静态矢量图**：下方为明暗自适应 SVG，便于在仓库页面直接预览。
 
 <picture>
@@ -96,9 +111,24 @@ base64 < /path/to/p31n-local-macros.dtsi | tr -d '\n' |
 
 <a id="en"></a>
 
-# P31n ZMK Firmware
+<p align="center">
+  <img src="docs/p31n-icon.svg" width="88" height="88" alt="X.Tips P31n" />
+</p>
 
-<p align="center"><a href="#zh">简体中文</a></p>
+<h1 align="center">P31n ZMK Firmware</h1>
+
+<p align="center">
+  Standalone ZMK firmware and interactive keymap reference for <strong>X.Tips P31n</strong><br />
+  <sub>9-Layer Layout · 11 Mirror Combos · USB / BLE / Mouse / ZMK Studio · Public &amp; Personal Builds</sub>
+</p>
+
+<p align="center">
+  <a href="#zh">简体中文</a> · <strong>English</strong>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <code>nRF52840</code> · <code>ZMK</code> · <code>31-Key</code> · <code>MIT</code>
+</p>
+
+---
 
 Standalone ZMK firmware repository for the X.Tips P31n keyboard. Keymap migrated from [ZMK-Keyboard `334a632`](https://github.com/xhugoliu/ZMK-Keyboard/commit/334a632752b5630e106b55c85fee9d2239b1a93a); hardware definitions come from [X.Tips](https://github.com/X-Tips/ZMK-Keyboard/tree/main/p31n).
 
@@ -108,20 +138,20 @@ Standalone ZMK firmware repository for the X.Tips P31n keyboard. Keymap migrated
 
 ## Keymap Diagrams
 
-- **Interactive web view**: [xhugoliu.github.io/p31n](https://xhugoliu.github.io/p31n/) (supports layer switching, `0–8`/`C` shortcuts, combo highlighting, light/dark themes, and ZMK binding lookup; can also be opened locally at [docs/index.html](docs/index.html)).
+- **Interactive web view**: [xhugoliu.github.io/p31n](https://xhugoliu.github.io/p31n/?lang=en) (supports `0–8`/`C`/`A` layer & overview shortcuts, mirror combo arc highlights, Light Paper / Dark Graphite themes, EN/ZH toggle, and ZMK binding lookup; can also be opened locally at [docs/index.html](docs/index.html)).
 - **Static vector diagrams**: Adaptive light/dark SVGs below for direct preview on GitHub.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-overview-dark.svg">
-  <img alt="P31n default layer and symmetric combos keymap" src="docs/keymap-overview-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-overview-en-dark.svg">
+  <img alt="P31n default layer and symmetric combos keymap" src="docs/keymap-overview-en-light.svg">
 </picture>
 
 <details>
 <summary>Expand to view layers L1–L8</summary>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-layers-dark.svg">
-  <img alt="P31n L1-L8 layers keymap" src="docs/keymap-layers-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/keymap-layers-en-dark.svg">
+  <img alt="P31n L1-L8 layers keymap" src="docs/keymap-layers-en-light.svg">
 </picture>
 
 </details>

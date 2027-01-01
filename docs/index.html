@@ -3,88 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>X.Tips P31n 交互键位图谱</title>
+  <title>X.Tips P31n · Keymap</title>
+  <link rel="icon" type="image/svg+xml" href="p31n-icon.svg" />
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #ffffff;
-      --surface: #f6f8fa;
-      --surface-hover: #eef2f6;
-      --border: #d0d7de;
-      --divider: #e5e9ef;
-      --fg: #1f2328;
-      --muted: #59636e;
-      --primary: #0969da;
-      --primary-fg: #ffffff;
-      --combo: #1a7f37;
-      --combo-fg: #ffffff;
-      --combo-bg: #dafbe1;
-      --combo-border: #4ac26b;
-      --layer-bg: #ddf4ff;
-      --layer-border: #54aeff;
-      --sys-bg: #fff8c5;
-      --sys-border: #d4a72c;
-      --macro-bg: #fbefff;
-      --macro-border: #c297ff;
-      --trig-bg: #eef6ff;
-      --none-bg: #fafbfc;
-      --none-border: #e5e9ef;
-      --none-fg: #9aa3ad;
+      /* CrAnE Paper & Ink — Light Palette + Physical X.Tips P31n Hardware */
+      --canvas: #EEEEEE;
+      --dot: rgba(23, 23, 23, 0.06);
+      --surface: #E4E4E4;
+      --surface-raised: #F5F5F5;
+      --surface-hover: #DCDCDC;
+      --slot-bg: #EAEAEA;
+      --slot-bd: #CCCCCC;
+      --line: #CCCCCC;
+      --line-strong: #AAAAAA;
+      --divider: #D6D6D6;
+      --ink-primary: #171717;
+      --ink-secondary: #666666;
+      --ink-muted: #888888;
+      --active-fill: #171717;
+      --active-ink: #EEEEEE;
+      --active-sub: rgba(238, 238, 238, 0.68);
+      /* Physical P31n slim black PCB + 30 pure-white 1u Choc keys + black 4-screw 1.5u center spine */
+      --pcb-bg: #18191C;
+      --pcb-bd: #0E0F11;
+      --usbc-bg: #2B2D33;
+      --usbc-bd: #474A54;
+      --bridge-bg: #1E2025;
+      --bridge-bd: #343740;
+      --bridge-top: #C8CBD2;
+      --bridge-main: #FFFFFF;
+      --bridge-sub: #8D919B;
+      --screw-ring: #4A4D56;
+      --screw-core: #121316;
+      --key-bg: #FFFFFF;
+      --key-bd: #D8D8D8;
+      --key-fg: #171717;
+      --key-sub: #666666;
+      --key-hover-bd: #FFFFFF;
+      --key-layer-bg: #EFEFEF;
+      --key-layer-bd: #CCCCCC;
+      --key-layer-sub: #171717;
+      --center-mo-bg: #202227;
+      --center-mo-bd: #3D404A;
+      --center-mo-fg: #FFFFFF;
+      --center-mo-sub: #A2A6B0;
+      --none-bg: #222429;
+      --none-bd: #353841;
+      --none-dot: #4E525E;
+      --trig-bg: #101114;
+      --trig-bd: #FFFFFF;
+      --trig-fg: #FFFFFF;
+      --trig-sub: #B8BBC2;
+      --combo-peer-bg: #DFDFDF;
+      --combo-peer-bd: #BDBDBD;
+      --combo-peer-fg: #262626;
+      --combo-peer-sub: #5E5E5E;
+      /* Restrained micro-signals (strictly danger & lock) */
+      --warn-bg: #2B1F16;
+      --warn-bd: #B97E4B;
+      --warn-ink: #E8B07B;
+      --lock-bg: #1B252E;
+      --lock-bd: #6D92AF;
+      --lock-ink: #CBE2F2;
+      --arc-stroke: #FFFFFF;
+      --arc-halo: rgba(14, 15, 18, 0.88);
+      --chassis-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 2px 5px rgba(0, 0, 0, 0.16);
       --vw: 100vw;
       --vh: 100dvh;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0d1117;
-        --surface: #161b22;
-        --surface-hover: #1f2630;
-        --border: #30363d;
-        --divider: #21262d;
-        --fg: #e6edf3;
-        --muted: #8b949e;
-        --primary: #388bfd;
-        --primary-fg: #ffffff;
-        --combo: #238636;
-        --combo-fg: #ffffff;
-        --combo-bg: #122d1f;
-        --combo-border: #3fb950;
-        --layer-bg: #12263f;
-        --layer-border: #388bfd;
-        --sys-bg: #2b2210;
-        --sys-border: #9e6a03;
-        --macro-bg: #261a36;
-        --macro-border: #8957e5;
-        --trig-bg: #132238;
-        --none-bg: #0d1117;
-        --none-border: #21262d;
-        --none-fg: #484f58;
+        --canvas: #161616;
+        --dot: rgba(238, 238, 238, 0.055);
+        --surface: #1E1E1E;
+        --surface-raised: #262626;
+        --surface-hover: #2C2C2C;
+        --slot-bg: #191919;
+        --slot-bd: #2F2F2F;
+        --line: #2F2F2F;
+        --line-strong: #4F4F4F;
+        --divider: #282828;
+        --ink-primary: #EEEEEE;
+        --ink-secondary: #9E9E9E;
+        --ink-muted: #6B6B6B;
+        --active-fill: #EEEEEE;
+        --active-ink: #171717;
+        --active-sub: rgba(23, 23, 23, 0.65);
+        --pcb-bg: #0C0D0F;
+        --pcb-bd: #31333A;
+        --usbc-bg: #22242A;
+        --usbc-bd: #484B55;
+        --bridge-bg: #15171B;
+        --bridge-bd: #31343D;
+        --bridge-top: #A0A4AE;
+        --bridge-main: #EEEEEE;
+        --bridge-sub: #777B85;
+        --screw-ring: #4A4E58;
+        --screw-core: #0D0E10;
+        --key-bg: #282A2F;
+        --key-bd: #3D4048;
+        --key-fg: #EEEEEE;
+        --key-sub: #9C9FA8;
+        --key-hover-bd: #EEEEEE;
+        --key-layer-bg: #212328;
+        --key-layer-bd: #454852;
+        --key-layer-sub: #EEEEEE;
+        --center-mo-bg: #141519;
+        --center-mo-bd: #434752;
+        --center-mo-fg: #EEEEEE;
+        --center-mo-sub: #9A9EA8;
+        --none-bg: #131418;
+        --none-bd: #272930;
+        --none-dot: #424650;
+        --trig-bg: #EEEEEE;
+        --trig-bd: #EEEEEE;
+        --trig-fg: #171717;
+        --trig-sub: #555555;
+        --combo-peer-bg: #25272C;
+        --combo-peer-bd: #3B3E47;
+        --combo-peer-fg: #DCDCE0;
+        --combo-peer-sub: #8A8E98;
+        --warn-bg: #291E15;
+        --warn-bd: #9E6E44;
+        --warn-ink: #DDA26C;
+        --lock-bg: #17222B;
+        --lock-bd: #5D819C;
+        --lock-ink: #A6CDE8;
+        --arc-stroke: #EEEEEE;
+        --arc-halo: rgba(12, 13, 15, 0.90);
+        --chassis-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.34);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-hover: #1f2630;
-      --border: #30363d;
-      --divider: #21262d;
-      --fg: #e6edf3;
-      --muted: #8b949e;
-      --primary: #388bfd;
-      --primary-fg: #ffffff;
-      --combo: #238636;
-      --combo-fg: #ffffff;
-      --combo-bg: #122d1f;
-      --combo-border: #3fb950;
-      --layer-bg: #12263f;
-      --layer-border: #388bfd;
-      --sys-bg: #2b2210;
-      --sys-border: #9e6a03;
-      --macro-bg: #261a36;
-      --macro-border: #8957e5;
-      --trig-bg: #132238;
-      --none-bg: #0d1117;
-      --none-border: #21262d;
-      --none-fg: #484f58;
+      --canvas: #161616;
+      --dot: rgba(238, 238, 238, 0.055);
+      --surface: #1E1E1E;
+      --surface-raised: #262626;
+      --surface-hover: #2C2C2C;
+      --slot-bg: #191919;
+      --slot-bd: #2F2F2F;
+      --line: #2F2F2F;
+      --line-strong: #4F4F4F;
+      --divider: #282828;
+      --ink-primary: #EEEEEE;
+      --ink-secondary: #9E9E9E;
+      --ink-muted: #6B6B6B;
+      --active-fill: #EEEEEE;
+      --active-ink: #171717;
+      --active-sub: rgba(23, 23, 23, 0.65);
+      --pcb-bg: #0C0D0F;
+      --pcb-bd: #31333A;
+      --usbc-bg: #22242A;
+      --usbc-bd: #484B55;
+      --bridge-bg: #15171B;
+      --bridge-bd: #31343D;
+      --bridge-top: #A0A4AE;
+      --bridge-main: #EEEEEE;
+      --bridge-sub: #777B85;
+      --screw-ring: #4A4E58;
+      --screw-core: #0D0E10;
+      --key-bg: #282A2F;
+      --key-bd: #3D4048;
+      --key-fg: #EEEEEE;
+      --key-sub: #9C9FA8;
+      --key-hover-bd: #EEEEEE;
+      --key-layer-bg: #212328;
+      --key-layer-bd: #454852;
+      --key-layer-sub: #EEEEEE;
+      --center-mo-bg: #141519;
+      --center-mo-bd: #434752;
+      --center-mo-fg: #EEEEEE;
+      --center-mo-sub: #9A9EA8;
+      --none-bg: #131418;
+      --none-bd: #272930;
+      --none-dot: #424650;
+      --trig-bg: #EEEEEE;
+      --trig-bd: #EEEEEE;
+      --trig-fg: #171717;
+      --trig-sub: #555555;
+      --combo-peer-bg: #25272C;
+      --combo-peer-bd: #3B3E47;
+      --combo-peer-fg: #DCDCE0;
+      --combo-peer-sub: #8A8E98;
+      --warn-bg: #291E15;
+      --warn-bd: #9E6E44;
+      --warn-ink: #DDA26C;
+      --lock-bg: #17222B;
+      --lock-bd: #5D819C;
+      --lock-ink: #A6CDE8;
+      --arc-stroke: #EEEEEE;
+      --arc-halo: rgba(12, 13, 15, 0.90);
+      --chassis-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.34);
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
@@ -92,48 +205,96 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background: var(--bg);
-      color: var(--fg);
+      background-color: var(--canvas);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
     .app-shell {
       width: 100%;
       max-width: 100%;
-      min-height: 100%;
+      min-height: 100dvh;
       overflow-x: hidden;
-      background: var(--bg);
+      background-color: var(--canvas);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
     .wrap {
       width: 100%;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     }
+
+    /* Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 24px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
     }
     .title-group { min-width: 0; }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
     h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      line-height: 1.25;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 2px;
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
+    .subtitle {
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -142,128 +303,276 @@
     }
     .icon-btn {
       appearance: none;
-      width: 34px;
-      height: 34px;
-      padding: 0;
+      height: 30px;
+      min-width: 30px;
+      padding: 0 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      border-radius: 8px;
+      gap: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+      color: var(--ink-primary);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       touch-action: manipulation;
       transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
     }
+    .icon-btn.square { width: 30px; padding: 0; }
     @media (hover: hover) {
       .icon-btn:hover {
         background: var(--surface-hover);
-        border-color: var(--primary);
+        border-color: var(--line-strong);
       }
     }
-    .icon-btn:active { transform: translateY(1px); }
+    .icon-btn:active { transform: translateY(0.5px); }
     .icon-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-fg);
+      background: var(--active-fill);
+      border-color: var(--active-fill);
+      color: var(--active-ink);
     }
     .icon-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       display: block;
     }
-    .tabs {
+
+    /* CrAnE Concentric Segmented Tab Strip (outer=10, inset=4, inner=6) */
+    .tabs-shell {
       display: flex;
       align-items: center;
-      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
       overflow-x: auto;
-      white-space: nowrap;
-      padding-bottom: 11px;
-      border-bottom: 1px solid var(--divider);
-      margin-bottom: 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
-    .tabs::-webkit-scrollbar { display: none; }
+    .tabs-shell::-webkit-scrollbar { display: none; }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      width: max-content;
+      min-width: 100%;
+    }
+    .tab-spacer {
+      flex: 1 1 auto;
+      min-width: 4px;
+    }
+    .tab-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--line-strong);
+      margin: 0 4px;
+      flex: 0 0 auto;
+      opacity: 0.6;
+    }
     .tab {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 12px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       flex: 0 0 auto;
       touch-action: manipulation;
+      transition: background-color 110ms ease, color 110ms ease;
+    }
+    .tab .tab-code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.78;
     }
     @media (hover: hover) {
-      .tab:hover { color: var(--fg); background: var(--surface-hover); }
+      .tab:hover {
+        color: var(--ink-primary);
+        background: var(--surface-hover);
+      }
     }
     .tab.active {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
+      background: var(--active-fill);
+      color: var(--active-ink);
       font-weight: 600;
     }
-    .tab.is-combo.active {
-      background: var(--combo);
-      color: var(--combo-fg);
-      border-color: var(--combo);
+    .tab.active .tab-code {
+      opacity: 0.88;
     }
+
+    /* Layer Metadata Bar */
     .meta {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 4px 10px;
-      margin-bottom: 11px;
+      gap: 6px 12px;
+      margin-bottom: 12px;
       font-size: 12px;
     }
     .meta-main {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 2px 8px;
+      align-items: center;
+      gap: 8px;
     }
-    .meta-title { font-weight: 700; font-size: 14px; }
-    .meta-muted { color: var(--muted); }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: var(--active-fill);
+      color: var(--active-ink);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .meta-title { font-weight: 700; font-size: 14px; color: var(--ink-primary); }
+    .meta-muted { color: var(--ink-secondary); font-size: 12px; }
+
+    /* Physical X.Tips P31n Slim Matte-Black PCB Chassis (keycap rx=5 + inset 8 = rx 13) */
     .board-scroll {
       width: 100%;
       max-width: 100%;
       min-width: 0;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
+      padding: 5px 0 8px;
       scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
+      scrollbar-color: var(--line-strong) transparent;
     }
-    .board-scroll::-webkit-scrollbar {
-      height: 5px;
+    .board-scroll::-webkit-scrollbar { height: 4px; }
+    .board-scroll::-webkit-scrollbar-track { background: transparent; }
+    .board-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 9999px; }
+
+    .kb-chassis {
+      position: relative;
+      padding: 7px;
+      border-radius: 12px;
+      background: var(--pcb-bg);
+      border: 1px solid var(--pcb-bd);
+      box-shadow: var(--chassis-shadow);
+      min-width: 740px;
     }
-    .board-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .board-scroll::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 9999px;
+    .kb-chassis::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--usbc-bg);
+      border: 1px solid var(--usbc-bd);
+      pointer-events: none;
     }
     .kb-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: repeat(5, minmax(60px, 1fr)) minmax(88px, 1.5fr) repeat(5, minmax(60px, 1fr));
-      gap: 7px;
-      min-width: 720px;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
+      gap: 5px;
     }
+    .combo-arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    /* Central 1.5u x 2u Matte-Black X.Tips Controller Plate with 4 Corner Screws */
+    .kb-bridge {
+      position: relative;
+      grid-column: 6;
+      grid-row: 1 / span 2;
+      border-radius: 5px;
+      background: var(--bridge-bg);
+      border: 1px solid var(--bridge-bd);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px 10px;
+      user-select: none;
+      overflow: hidden;
+    }
+    .kb-screw {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--screw-core);
+      border: 1px solid var(--screw-ring);
+      pointer-events: none;
+    }
+    .kb-screw.tl { top: 5px; left: 5px; }
+    .kb-screw.tr { top: 5px; right: 5px; }
+    .kb-screw.bl { bottom: 5px; left: 5px; }
+    .kb-screw.br { bottom: 5px; right: 5px; }
+    .bridge-top {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--bridge-top);
+    }
+    .bridge-main {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--bridge-main);
+      text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bridge-main.compact { font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .bridge-sub {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--bridge-sub);
+      text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Physical Hardware Keycap Tiles (exact 1u square & 1.5u center ratio) */
     .keycap {
+      position: relative;
       appearance: none;
-      height: 58px;
-      border-radius: 9px;
-      border: 1.2px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      border: 1px solid var(--key-bd);
+      background: var(--key-bg);
+      color: var(--key-fg);
       padding: 4px;
       display: flex;
       flex-direction: column;
@@ -273,132 +582,461 @@
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
-      transition: border-color 120ms ease, background-color 120ms ease, transform 70ms ease;
+      transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease, transform 70ms ease;
+    }
+    .keycap.is-center-key {
+      aspect-ratio: 3 / 2;
+      height: 100%;
     }
     @media (hover: hover) {
-      .keycap:hover { border-color: var(--primary); }
+      .keycap:hover {
+        border-color: var(--key-hover-bd);
+      }
     }
     .keycap:active { transform: translateY(1px); }
+
     .keycap.is-none {
       background: var(--none-bg);
-      border-color: var(--none-border);
-      color: var(--none-fg);
+      border-color: var(--none-bd);
+      border-style: dashed;
+      color: var(--none-dot);
     }
-    .keycap.is-layer {
-      background: var(--layer-bg);
-      border-color: var(--layer-border);
-    }
-    .keycap.is-sys {
-      background: var(--sys-bg);
-      border-color: var(--sys-border);
-    }
+    .keycap.is-layer,
     .keycap.is-macro {
-      background: var(--macro-bg);
-      border-color: var(--macro-border);
+      background: var(--key-layer-bg);
+      border-color: var(--key-layer-bd);
+    }
+    .keycap.is-center-mo {
+      background: var(--center-mo-bg);
+      border-color: var(--center-mo-bd);
+      color: var(--center-mo-fg);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.03);
+    }
+    .keycap.is-tog {
+      background: var(--lock-bg);
+      border-color: var(--lock-bd);
+      color: var(--lock-ink);
+      box-shadow: inset 0 0 0 3px rgba(109, 146, 175, 0.08);
+    }
+    .keycap.is-danger {
+      background: var(--warn-bg);
+      border-color: var(--warn-bd);
+      color: var(--warn-ink);
     }
     .keycap.is-trigger {
       background: var(--trig-bg);
-      border-color: var(--primary);
-    }
-    .keycap.is-none.is-trigger {
-      border-style: dashed;
-      color: var(--primary);
+      border-color: var(--trig-bd);
+      border-width: 1.6px;
+      border-style: solid;
+      color: var(--trig-fg);
     }
     .keycap.is-combo-peer {
-      background: var(--surface);
-      border-color: var(--combo-border);
+      background: var(--combo-peer-bg);
+      border-color: var(--combo-peer-bd);
+      color: var(--combo-peer-fg);
     }
     @media (hover: hover) {
       .keycap.is-combo-peer:hover {
-        border-color: var(--combo);
-        background: var(--combo-bg);
+        border-color: var(--key-hover-bd);
+        background: var(--key-bg);
+        color: var(--key-fg);
       }
     }
     .keycap.is-combo-hit {
-      background: var(--combo);
-      border-color: var(--combo);
-      color: var(--combo-fg);
+      background: var(--trig-bg);
+      border-color: var(--trig-bd);
+      border-width: 1.6px;
+      border-style: solid;
+      color: var(--trig-fg);
     }
-    .k-top { font-size: 14px; font-weight: 600; line-height: 1.15; }
-    .k-top.compact { font-size: 12px; }
-    .k-sub { font-size: 12px; color: var(--muted); line-height: 1.1; }
-    .keycap.is-layer .k-sub.accent,
-    .keycap.is-trigger .k-sub.accent { color: var(--primary); font-weight: 600; }
-    .keycap.is-combo-hit .k-sub { color: var(--combo-fg); opacity: 0.92; }
+    .keycap.is-selected:not(.is-trigger):not(.is-combo-hit) {
+      border-color: var(--key-hover-bd);
+      box-shadow: inset 0 0 0 1px var(--key-hover-bd);
+    }
+
+    .k-top {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .k-top.mono-glyph {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 14.5px;
+    }
+    .k-top.compact { font-size: 11.5px; }
+    .k-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--key-sub);
+      line-height: 1.1;
+    }
+    .k-sub.mono-sub { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 10px; }
+    .keycap.is-layer .k-sub.accent { color: var(--key-layer-sub); font-weight: 700; }
+    .keycap.is-center-mo .k-sub { color: var(--center-mo-sub); font-weight: 600; }
+    .keycap.is-combo-peer .k-sub { color: var(--combo-peer-sub); }
+    .keycap.is-tog .k-sub { color: var(--lock-ink); font-weight: 600; }
+    .keycap.is-danger .k-sub { color: var(--warn-ink); font-weight: 600; }
+    .keycap.is-trigger .k-sub,
+    .keycap.is-combo-hit .k-sub { color: var(--trig-sub); font-weight: 600; }
+
+    .k-corner {
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--key-sub);
+      line-height: 1;
+    }
+    .keycap.is-combo-hit .k-corner,
+    .keycap.is-trigger .k-corner { color: var(--trig-sub); }
+
+    /* Combos Structured Grid Panel */
     .combo-panel {
       display: none;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--divider);
+      grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
+      gap: 8px;
     }
-    .combo-panel.show { display: flex; }
+    .combo-panel.show { display: grid; }
     .combo-pill {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      border-radius: 7px;
-      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+      color: var(--ink-primary);
+      border-radius: 8px;
+      padding: 4px 10px 4px 4px;
       font-size: 12px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
       touch-action: manipulation;
+      transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
     }
     @media (hover: hover) {
-      .combo-pill:hover { border-color: var(--combo); }
+      .combo-pill:hover { border-color: var(--ink-primary); }
+    }
+    .combo-pair-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-primary);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .combo-pill-label {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1 1 auto;
+    }
+    .combo-pill-cue {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: var(--ink-muted);
+      flex: 0 0 auto;
     }
     .combo-pill.active {
-      background: var(--combo);
-      border-color: var(--combo);
-      color: var(--combo-fg);
-      font-weight: 600;
+      background: var(--active-fill);
+      border-color: var(--active-fill);
+      color: var(--active-ink);
     }
-    footer {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--divider);
+    .combo-pill.active .combo-pair-badge {
+      background: var(--active-ink);
+      border-color: var(--active-ink);
+      color: var(--active-fill);
+    }
+    .combo-pill.active .combo-pill-cue { color: var(--active-sub); }
+    .combo-summary-slot {
+      border: 1px dashed var(--slot-bd);
+      background: var(--slot-bg);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      min-height: 34px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    /* All-Layers Overview Grid (L0 full-width + L1-L8 symmetric 2x4 + Combos full-width) */
+    .all-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .all-view.show { display: flex; }
+    .all-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mini-card.is-hero {
+      grid-column: 1 / -1;
+    }
+    .mini-card.is-hero .mini-board {
+      gap: 5px;
+      padding: 7px;
+      border-radius: 12px;
+    }
+    .mini-card.is-hero .mini-key {
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .mini-card.is-hero .mini-key .ms { font-size: 9.5px; }
+    .mini-card.is-hero .mini-bridge { font-size: 15px; }
+    @media (max-width: 860px) {
+      .all-grid { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      border-radius: 14px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 120ms ease;
+    }
+    @media (hover: hover) {
+      .mini-card:hover { border-color: var(--ink-primary); }
+    }
+    .mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .mini-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-trig {
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-board {
+      padding: 5px;
+      border-radius: 9px;
+      background: var(--pcb-bg);
+      border: 1px solid var(--pcb-bd);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
+      gap: 3px;
+    }
+    .mini-bridge {
+      grid-column: 6;
+      grid-row: 1 / span 2;
+      border-radius: 3.5px;
+      background: var(--bridge-bg);
+      border: 1px solid var(--bridge-bd);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bridge-main);
+      line-height: 1.1;
+    }
+    .mini-key {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3.5px;
+      border: 1px solid var(--key-bd);
+      background: var(--key-bg);
+      color: var(--key-fg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.05;
+      overflow: hidden;
+      padding: 1px;
+    }
+    .mini-key.is-center-key {
+      aspect-ratio: 3 / 2;
+      height: 100%;
+    }
+    .mini-key .ms { font-size: 7.5px; color: var(--key-sub); font-weight: 500; }
+    .mini-key.is-none {
+      background: var(--none-bg);
+      border-color: var(--none-bd);
+      border-style: dashed;
+      color: var(--none-dot);
+    }
+    .mini-key.is-layer, .mini-key.is-macro {
+      background: var(--key-layer-bg);
+      border-color: var(--key-layer-bd);
+    }
+    .mini-key.is-center-mo {
+      background: var(--center-mo-bg);
+      border-color: var(--center-mo-bd);
+      color: var(--center-mo-fg);
+    }
+    .mini-key.is-center-mo .ms { color: var(--center-mo-sub); }
+    .mini-key.is-tog {
+      background: var(--lock-bg);
+      border-color: var(--lock-bd);
+      color: var(--lock-ink);
+    }
+    .mini-key.is-danger {
+      background: var(--warn-bg);
+      border-color: var(--warn-bd);
+      color: var(--warn-ink);
+    }
+    .mini-key.is-trigger {
+      background: var(--trig-bg);
+      border-color: var(--trig-bd);
+      border-width: 1.3px;
+      border-style: solid;
+      color: var(--trig-fg);
+    }
+    .mini-key.is-trigger .ms { color: var(--trig-sub); }
+
+    /* Structured CrAnE Bottom Chrome / Inspector Bar */
+    .inspector-bar {
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 12px;
+      gap: 8px 12px;
       font-size: 12px;
-      color: var(--muted);
     }
+    .inspector-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ins-pos {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+    .ins-detail {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+    .ins-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .ins-hint {
+      color: var(--ink-secondary);
+    }
+    .inspector-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .ins-dot { opacity: 0.45; }
+
     .portrait-tip {
       display: none;
       margin-top: 6px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .single-stage.hidden { display: none; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
 
     /* Mobile portrait adaptation */
     @media (max-width: 680px) {
       .wrap {
         padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
       }
-      header { margin-bottom: 10px; }
-      h1 { font-size: 16px; }
-      .subtitle { display: none; }
-      .icon-btn { width: 36px; height: 36px; }
-      .tabs { padding-bottom: 9px; margin-bottom: 9px; }
-      .tab { padding: 6px 10px; }
-      .meta { margin-bottom: 9px; }
-      .meta-title { font-size: 13px; }
+      header { margin-bottom: 10px; gap: 8px; }
+      .brand { gap: 7px; }
+      .brand-mark { width: 26px; }
+      h1 { font-size: 14.5px; }
+      .spec-badge, .subtitle { display: none; }
+      .header-actions { gap: 4px; }
+      .icon-btn { height: 30px; min-width: 30px; padding: 0 6px; }
+      .icon-btn.square { width: 30px; }
+      .tabs-shell { margin-bottom: 10px; }
+      .tab { padding: 6px 9px; }
+      .meta { margin-bottom: 8px; }
       #layer-hint { display: none; }
+      .kb-chassis { padding: 6px; border-radius: 11px; min-width: 560px; }
       .kb-grid {
-        grid-template-columns: repeat(5, minmax(46px, 1fr)) minmax(66px, 1.5fr) repeat(5, minmax(46px, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+        grid-template-rows: repeat(3, auto);
         gap: 4px;
-        min-width: 556px;
       }
-      .keycap { height: 50px; border-radius: 7px; padding: 2px; }
-      .k-top { font-size: 13px; }
-      .k-top.compact { font-size: 11px; }
-      .k-sub { font-size: 11px; }
+      .kb-bridge { padding: 6px 4px; }
+      .bridge-main { font-size: 16px; }
+      .k-top { font-size: 12.5px; }
+      .k-top.mono-glyph { font-size: 13px; }
+      .k-top.compact { font-size: 10.5px; }
+      .k-sub { font-size: 10px; }
       .portrait-tip { display: block; }
-      .combo-pill { padding: 6px 10px; }
+      .inspector-right { display: none; }
     }
 
     /* Physical mobile landscape adaptation */
@@ -408,35 +1046,30 @@
         padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       }
       header { margin-bottom: 6px; }
-      h1 { font-size: 15px; }
-      .subtitle { display: none; }
-      .icon-btn { width: 30px; height: 30px; }
-      .tabs { gap: 4px; padding-bottom: 6px; margin-bottom: 6px; }
-      .tab { padding: 4px 7px; font-size: 11.5px; }
+      h1 { font-size: 14px; }
+      .spec-badge, .subtitle { display: none; }
+      .icon-btn { height: 28px; min-width: 28px; }
+      .icon-btn.square { width: 28px; }
+      .tabs-shell { margin-bottom: 6px; padding: 3px; }
+      .tab { padding: 4px 7px; font-size: 11px; }
       .meta { margin-bottom: 6px; }
-      .meta-title { font-size: 13px; }
       #layer-hint { display: none; }
-      .board-scroll { overflow-x: visible; padding-bottom: 0; }
+      .board-scroll { overflow-x: visible; padding: 0; }
+      .kb-chassis { padding: 6px; border-radius: 11px; min-width: 0; width: 100%; max-width: 620px; margin: 0 auto; }
       .kb-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+        grid-template-rows: repeat(3, auto);
         gap: 4px;
-        min-width: 0;
-        width: 100%;
       }
-      .keycap { height: 46px; border-radius: 7px; padding: 2px; }
-      .k-top { font-size: 13px; }
-      .k-top.compact { font-size: 11px; }
-      .k-sub { font-size: 11px; }
+      .kb-bridge { padding: 5px 4px; }
+      .bridge-main { font-size: 15px; }
       .portrait-tip { display: none; }
-      .combo-panel { margin-top: 6px; padding-top: 6px; gap: 4px; }
-      .combo-pill { padding: 3px 7px; font-size: 11.5px; }
-      footer { margin-top: 6px; padding-top: 6px; }
+      .combo-panel { margin-top: 8px; padding-top: 8px; gap: 5px; }
+      .inspector-bar { margin-top: 8px; padding: 6px 10px; }
     }
 
-    /* Manual landscape mode (compact theater; rotates 90deg automatically on portrait viewports) */
-    :root[data-landscape="true"] body {
-      overflow: hidden;
-    }
+    /* Manual landscape mode (rotates 90deg automatically on portrait viewports) */
+    :root[data-landscape="true"] body { overflow: hidden; }
     :root[data-landscape="true"] .app-shell {
       position: fixed;
       inset: 0;
@@ -455,52 +1088,65 @@
       transform: translateX(var(--vw)) rotate(90deg);
       transform-origin: top left;
     }
-    :root[data-landscape="true"] .wrap {
-      max-width: 980px;
-      padding: 10px 16px 12px;
-    }
+    :root[data-landscape="true"] .wrap { max-width: 1020px; padding: 10px 16px 12px; }
     :root[data-landscape="true"][data-rotate="true"] .wrap {
       max-width: none;
       padding: max(8px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-top));
     }
     :root[data-landscape="true"] header { margin-bottom: 6px; }
-    :root[data-landscape="true"] h1 { font-size: 15px; }
-    :root[data-landscape="true"] .subtitle { display: none; }
-    :root[data-landscape="true"] .icon-btn { width: 30px; height: 30px; }
-    :root[data-landscape="true"] .tabs { gap: 4px; padding-bottom: 6px; margin-bottom: 6px; }
-    :root[data-landscape="true"] .tab { padding: 4px 7px; font-size: 11.5px; }
+    :root[data-landscape="true"] h1 { font-size: 14px; }
+    :root[data-landscape="true"] .spec-badge,
+    :root[data-landscape="true"] .subtitle,
+    :root[data-landscape="true"] #layer-hint,
+    :root[data-landscape="true"] .portrait-tip { display: none; }
+    :root[data-landscape="true"] .icon-btn { height: 28px; min-width: 28px; }
+    :root[data-landscape="true"] .icon-btn.square { width: 28px; }
+    :root[data-landscape="true"] .tabs-shell { margin-bottom: 6px; padding: 3px; }
+    :root[data-landscape="true"] .tab { padding: 4px 7px; font-size: 11px; }
     :root[data-landscape="true"] .meta { margin-bottom: 6px; }
-    :root[data-landscape="true"] .meta-title { font-size: 13px; }
-    :root[data-landscape="true"] #layer-hint { display: none; }
-    :root[data-landscape="true"] .board-scroll { overflow-x: visible; padding-bottom: 0; }
+    :root[data-landscape="true"] .board-scroll { overflow-x: visible; padding: 0; }
+    :root[data-landscape="true"] .kb-chassis { padding: 6px; border-radius: 11px; min-width: 0; width: 100%; max-width: 660px; margin: 0 auto; }
     :root[data-landscape="true"] .kb-grid {
       grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
       gap: 4px;
-      min-width: 0;
-      width: 100%;
     }
-    :root[data-landscape="true"] .keycap { height: 46px; border-radius: 7px; padding: 2px; }
-    :root[data-landscape="true"] .k-top { font-size: 13px; }
-    :root[data-landscape="true"] .k-top.compact { font-size: 11px; }
-    :root[data-landscape="true"] .k-sub { font-size: 11px; }
-    :root[data-landscape="true"] .portrait-tip { display: none; }
-    :root[data-landscape="true"] .combo-panel { margin-top: 6px; padding-top: 6px; gap: 4px; }
-    :root[data-landscape="true"] .combo-pill { padding: 3px 7px; font-size: 11.5px; }
-    :root[data-landscape="true"] footer { margin-top: 6px; padding-top: 6px; }
+    :root[data-landscape="true"] .kb-bridge { padding: 5px 4px; }
+    :root[data-landscape="true"] .bridge-main { font-size: 15px; }
+    :root[data-landscape="true"] .combo-panel { margin-top: 8px; padding-top: 8px; gap: 5px; }
+    :root[data-landscape="true"] .inspector-bar { margin-top: 8px; padding: 6px 10px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <div class="wrap">
       <header>
-        <div class="title-group">
-          <h1>X.Tips P31n 键位图谱</h1>
-          <div class="subtitle">由 <span class="mono">boards/shields/p31n/p31n.keymap</span> 自动生成 · 支持快捷键 <span class="mono">0–8</span> 切层、<span class="mono">C</span> 看并击</div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 16" width="28" height="16" fill="none">
+              <rect x="0.6" y="1.1" width="26.8" height="13.8" rx="3" fill="currentColor" opacity="0.10" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="2.6" y="3.0" width="8.4" height="2.4" rx="0.8" fill="currentColor" opacity="0.42"/>
+              <rect x="2.6" y="6.8" width="8.4" height="2.4" rx="0.8" fill="currentColor" opacity="0.42"/>
+              <rect x="2.6" y="10.6" width="8.4" height="2.4" rx="0.8" fill="currentColor" opacity="0.42"/>
+              <rect x="17.0" y="3.0" width="8.4" height="2.4" rx="0.8" fill="currentColor" opacity="0.42"/>
+              <rect x="17.0" y="6.8" width="8.4" height="2.4" rx="0.8" fill="currentColor" opacity="0.42"/>
+              <rect x="17.0" y="10.6" width="8.4" height="2.4" rx="0.8" fill="currentColor" opacity="0.42"/>
+              <rect x="12.1" y="3.0" width="3.8" height="10.0" rx="0.9" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="title-group">
+            <div class="title-row">
+              <h1 id="page-title">X.Tips P31n 键位图谱</h1>
+              <span class="spec-badge mono">31-KEY · ZMK</span>
+            </div>
+            <div id="page-subtitle" class="subtitle"></div>
+          </div>
         </div>
         <div class="header-actions">
-          <button id="rotate-toggle" type="button" class="icon-btn" aria-label="切换横屏模式" aria-pressed="false" title="切换横屏模式"></button>
-          <button id="theme-toggle" type="button" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"></button>
-          <a class="icon-btn" href="https://github.com/xhugoliu/p31n/blob/main/boards/shields/p31n/p31n.keymap" target="_blank" rel="noreferrer" aria-label="查看 p31n.keymap 源码" title="查看源码">
+          <button id="lang-toggle" type="button" class="icon-btn mono" aria-label="Switch language" title="中文 / English">EN</button>
+          <button id="rotate-toggle" type="button" class="icon-btn square" aria-label="切换横屏模式" aria-pressed="false" title="切换横屏模式"></button>
+          <button id="theme-toggle" type="button" class="icon-btn square" aria-label="切换明暗主题" title="切换明暗主题"></button>
+          <a id="source-link" class="icon-btn square" href="https://github.com/xhugoliu/p31n/blob/main/boards/shields/p31n/p31n.keymap" target="_blank" rel="noreferrer" aria-label="查看 p31n.keymap 源码" title="查看源码">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="16 18 22 12 16 6" />
               <polyline points="8 6 2 12 8 18" />
@@ -510,35 +1156,150 @@
         </div>
       </header>
 
-      <div id="tabs" class="tabs"></div>
+      <div class="tabs-shell">
+        <div id="tabs" class="tabs" role="tablist"></div>
+      </div>
 
       <div class="meta">
         <div class="meta-main">
+          <span id="layer-badge" class="meta-badge"></span>
           <span id="layer-title" class="meta-title"></span>
           <span id="layer-trigger" class="meta-muted"></span>
         </div>
         <div id="layer-hint" class="meta-muted"></div>
       </div>
 
-      <div class="board-scroll">
-        <div id="keyboard" class="kb-grid"></div>
+      <div id="single-stage" class="single-stage">
+        <div class="board-scroll">
+          <div id="kb-chassis" class="kb-chassis">
+            <div id="keyboard" class="kb-grid"></div>
+            <svg id="combo-arcs" class="combo-arcs" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div id="portrait-tip" class="portrait-tip"></div>
+        <div id="combo-panel" class="combo-panel"></div>
       </div>
-      <div class="portrait-tip">左右滑动浏览完整键位，或点右上角横屏图标整屏查看。</div>
 
-      <div id="combo-panel" class="combo-panel"></div>
+      <div id="all-view" class="all-view"></div>
 
-      <footer>
-        <div id="inspector">点击或悬停按键查看 ZMK 绑定；在默认层点击底排层键可直接跳转对应层。</div>
-        <div id="timing" class="mono"></div>
+      <footer class="inspector-bar">
+        <div id="inspector" class="inspector-left"></div>
+        <div class="inspector-right mono">
+          <span id="timing"></span>
+          <span class="ins-dot">·</span>
+          <span id="shortcut-legend">0–8 / C / A</span>
+        </div>
       </footer>
     </div>
   </div>
 
   <script>
-    const DATA = {"tappingTermMs":175,"comboTimeoutMs":50,"moveVal":1200,"baseLabels":["Q","W","E","R","T","Y","U","I","O","P","A","S","D","F","G","H","J","K","L",";","Z","X","C","V","B","中","N","M",",",".","/"],"layers":[{"id":"L0","index":0,"name":"default_layer","short":"L0 默认","title":"Layer 0 · 默认层（default_layer）","trigger":"主字母层 · 顶排与 C/, 长按修饰，其余底排长按切层","hint":"点底排层键可跳转对应层","triggers":[],"keys":[{"tap":"Q","sub":"⌥","kind":"mod","code":"&mt LALT Q"},{"tap":"W","sub":"⌘","kind":"mod","code":"&mt LGUI W"},{"tap":"E","sub":"⇧","kind":"mod","code":"&mt LSHFT E"},{"tap":"R","sub":"⌃","kind":"mod","code":"&mt LCTRL R"},{"tap":"T","sub":"⌃⌥","kind":"mod","code":"&mt LC(LALT) T"},{"tap":"Y","sub":"⌃⌥","kind":"mod","code":"&mt RC(RALT) Y"},{"tap":"U","sub":"⌃","kind":"mod","code":"&mt RCTRL U"},{"tap":"I","sub":"⇧","kind":"mod","code":"&mt RSHFT I"},{"tap":"O","sub":"⌘","kind":"mod","code":"&mt RGUI O"},{"tap":"P","sub":"⌥","kind":"mod","code":"&mt RALT P"},{"tap":"A","sub":"","kind":"act","code":"&kp A"},{"tap":"S","sub":"","kind":"act","code":"&kp S"},{"tap":"D","sub":"","kind":"act","code":"&kp D"},{"tap":"F","sub":"","kind":"act","code":"&kp F"},{"tap":"G","sub":"","kind":"act","code":"&kp G"},{"tap":"H","sub":"","kind":"act","code":"&kp H"},{"tap":"J","sub":"","kind":"act","code":"&kp J"},{"tap":"K","sub":"","kind":"act","code":"&kp K"},{"tap":"L","sub":"","kind":"act","code":"&kp L"},{"tap":";","sub":"","kind":"act","code":"&kp SEMI"},{"tap":"Z","sub":"L6","kind":"layer","jump":"L6","code":"&lt 6 Z"},{"tap":"X","sub":"L5","kind":"layer","jump":"L5","code":"&lt 5 X"},{"tap":"C","sub":"⌃⇧⌘","kind":"mod","code":"&mt LC(LS(LGUI)) C"},{"tap":"V","sub":"L3","kind":"layer","jump":"L3","code":"&lt 3 V"},{"tap":"B","sub":"L1","kind":"layer","jump":"L1","code":"&lt 1 B"},{"tap":"mo L8","sub":"系统","kind":"layer","jump":"L8","code":"&mo 8"},{"tap":"N","sub":"L2","kind":"layer","jump":"L2","code":"&lt 2 N"},{"tap":"M","sub":"L4","kind":"layer","jump":"L4","code":"&lt 4 M"},{"tap":",","sub":"⌃⇧⌘","kind":"mod","code":"&mt RC(RS(RGUI)) COMMA"},{"tap":".","sub":"L5","kind":"layer","jump":"L5","code":"&lt 5 DOT"},{"tap":"/","sub":"L7","kind":"layer","jump":"L7","code":"&lt 7 SLASH"}]},{"id":"L1","index":1,"name":"fn1_layer","short":"L1 编辑右","title":"Layer 1 · 右手编辑与括号（fn1_layer）","trigger":"按住 B 进入 · 中键 tog 1 锁定/解锁","hint":"顶/底排 Bksp/Enter/Del，中排 [ ] \\，N 位空格","triggers":[24],"keys":[{"tap":"⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"Bksp","sub":"","kind":"act","code":"&kp BSPC"},{"tap":"Enter","sub":"","kind":"act","code":"&kp ENTER"},{"tap":"Del","sub":"","kind":"act","code":"&kp DEL"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"[","sub":"","kind":"act","code":"&kp LBKT"},{"tap":"]","sub":"","kind":"act","code":"&kp RBKT"},{"tap":"\\","sub":"","kind":"act","code":"&kp BSLH"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"tog 1","sub":"锁定","kind":"layer","code":"&tog 1"},{"tap":"Space","sub":"","kind":"act","code":"&kp SPACE"},{"tap":"Bksp","sub":"","kind":"act","code":"&kp BSPC"},{"tap":"Enter","sub":"","kind":"act","code":"&kp ENTER"},{"tap":"Del","sub":"","kind":"act","code":"&kp DEL"},{"tap":"","sub":"","kind":"none","code":"&none"}]},{"id":"L2","index":2,"name":"fn2_layer","short":"L2 编辑左","title":"Layer 2 · 左手编辑与符号（fn2_layer）","trigger":"按住 N 进入 · 中键 tog 2 锁定/解锁","hint":"顶/底排 Esc/`/Tab，中排 ' - =，B 位空格","triggers":[26],"keys":[{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"Esc","sub":"","kind":"act","code":"&kp ESC"},{"tap":"`","sub":"","kind":"act","code":"&kp GRAVE"},{"tap":"Tab","sub":"","kind":"act","code":"&kp TAB"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"'","sub":"","kind":"act","code":"&kp SQT"},{"tap":"-","sub":"","kind":"act","code":"&kp MINUS"},{"tap":"=","sub":"","kind":"act","code":"&kp EQUAL"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"Esc","sub":"","kind":"act","code":"&kp ESC"},{"tap":"`","sub":"","kind":"act","code":"&kp GRAVE"},{"tap":"Tab","sub":"","kind":"act","code":"&kp TAB"},{"tap":"Space","sub":"","kind":"act","code":"&kp SPACE"},{"tap":"tog 2","sub":"锁定","kind":"layer","code":"&tog 2"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"}]},{"id":"L3","index":3,"name":"fn3_layer","short":"L3 数字","title":"Layer 3 · 数字小键盘（fn3_layer）","trigger":"按住 V 进入 · 中键 tog 3 锁定/解锁","hint":"右手 3×3 数字小键盘 + 四则运算","triggers":[23],"keys":[{"tap":"⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"KP+","sub":"","kind":"act","code":"&kp KP_PLUS"},{"tap":"7","sub":"","kind":"act","code":"&kp N7"},{"tap":"8","sub":"","kind":"act","code":"&kp N8"},{"tap":"9","sub":"","kind":"act","code":"&kp N9"},{"tap":"KP*","sub":"","kind":"act","code":"&kp KP_ASTERISK"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"KP-","sub":"","kind":"act","code":"&kp KP_MINUS"},{"tap":"4","sub":"","kind":"act","code":"&kp N4"},{"tap":"5","sub":"","kind":"act","code":"&kp N5"},{"tap":"6","sub":"","kind":"act","code":"&kp N6"},{"tap":"KP/","sub":"","kind":"act","code":"&kp KP_SLASH"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"tog 3","sub":"锁定","kind":"layer","code":"&tog 3"},{"tap":"0","sub":"","kind":"act","code":"&kp N0"},{"tap":"1","sub":"","kind":"act","code":"&kp N1"},{"tap":"2","sub":"","kind":"act","code":"&kp N2"},{"tap":"3","sub":"","kind":"act","code":"&kp N3"},{"tap":"KP.","sub":"","kind":"act","code":"&kp KP_DOT"}]},{"id":"L4","index":4,"name":"fn4_layer","short":"L4 功能键","title":"Layer 4 · 功能键 F1–F24（fn4_layer）","trigger":"按住 M 进入 · 中键 tog 4 锁定/解锁","hint":"HKRO 保证 F13–F24 可用","triggers":[27],"keys":[{"tap":"F1","sub":"","kind":"act","code":"&kp F1"},{"tap":"F2","sub":"","kind":"act","code":"&kp F2"},{"tap":"F3","sub":"","kind":"act","code":"&kp F3"},{"tap":"F4","sub":"","kind":"act","code":"&kp F4"},{"tap":"F5","sub":"","kind":"act","code":"&kp F5"},{"tap":"⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"F6","sub":"","kind":"act","code":"&kp F6"},{"tap":"F7","sub":"","kind":"act","code":"&kp F7"},{"tap":"F8","sub":"","kind":"act","code":"&kp F8"},{"tap":"F9","sub":"","kind":"act","code":"&kp F9"},{"tap":"F10","sub":"","kind":"act","code":"&kp F10"},{"tap":"F16","sub":"","kind":"act","code":"&kp F16"},{"tap":"F17","sub":"","kind":"act","code":"&kp F17"},{"tap":"F18","sub":"","kind":"act","code":"&kp F18"},{"tap":"F19","sub":"","kind":"act","code":"&kp F19"},{"tap":"F20","sub":"","kind":"act","code":"&kp F20"},{"tap":"F11","sub":"","kind":"act","code":"&kp F11"},{"tap":"F12","sub":"","kind":"act","code":"&kp F12"},{"tap":"F13","sub":"","kind":"act","code":"&kp F13"},{"tap":"F14","sub":"","kind":"act","code":"&kp F14"},{"tap":"F15","sub":"","kind":"act","code":"&kp F15"},{"tap":"tog 4","sub":"锁定","kind":"layer","code":"&tog 4"},{"tap":"F21","sub":"","kind":"act","code":"&kp F21"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"F22","sub":"","kind":"act","code":"&kp F22"},{"tap":"F23","sub":"","kind":"act","code":"&kp F23"},{"tap":"F24","sub":"","kind":"act","code":"&kp F24"}]},{"id":"L5","index":5,"name":"fn5_layer","short":"L5 媒体/宏","title":"Layer 5 · 媒体、亮度与宏（fn5_layer）","trigger":"按住 X 或 . 进入 · 中键 tog 5 锁定/解锁","hint":"m1–m5 公开版为占位文本，个人版由私有宏覆盖","triggers":[21,29],"keys":[{"tap":"m1","sub":"","kind":"macro","code":"&m1（公开版：PLACEHOLDER1，个人版由私有宏覆盖）"},{"tap":"m2","sub":"","kind":"macro","code":"&m2（公开版：PLACEHOLDER2，个人版由私有宏覆盖）"},{"tap":"m3","sub":"","kind":"macro","code":"&m3（公开版：PLACEHOLDER3，个人版由私有宏覆盖）"},{"tap":"m4","sub":"","kind":"macro","code":"&m4（公开版：PLACEHOLDER4，个人版由私有宏覆盖）"},{"tap":"m5","sub":"","kind":"macro","code":"&m5（公开版：PLACEHOLDER5，个人版由私有宏覆盖）"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"快退","sub":"","kind":"act","code":"&kp C_REWIND"},{"tap":"播/停","sub":"","kind":"act","code":"&kp C_PP"},{"tap":"快进","sub":"","kind":"act","code":"&kp C_FF"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"亮-","sub":"","kind":"act","code":"&kp C_BRI_DN"},{"tap":"PrtSc","sub":"","kind":"act","code":"&kp PSCRN"},{"tap":"亮+","sub":"","kind":"act","code":"&kp C_BRI_UP"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"音-","sub":"","kind":"act","code":"&kp C_VOL_DN"},{"tap":"静音","sub":"","kind":"act","code":"&kp C_MUTE"},{"tap":"音+","sub":"","kind":"act","code":"&kp C_VOL_UP"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"tog 5","sub":"锁定","kind":"layer","code":"&tog 5"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"}]},{"id":"L6","index":6,"name":"fn6_layer","short":"L6 鼠标","title":"Layer 6 · 鼠标与滚轮（fn6_layer）","trigger":"按住 Z 进入 · 中键 tog 6 锁定/解锁","hint":"光标速度 1200 · 左手 B/V/C/G/F 对应左/右/中/4/5 · 右手光标与四向滚轮","triggers":[20],"keys":[{"tap":"⌥","sub":"","kind":"mod","code":"&kp LALT"},{"tap":"⌘","sub":"","kind":"mod","code":"&kp LGUI"},{"tap":"⇧","sub":"","kind":"mod","code":"&kp LSHFT"},{"tap":"⌃","sub":"","kind":"mod","code":"&kp LCTRL"},{"tap":"⌃⌥","sub":"","kind":"mod","code":"&kp LC(LALT)"},{"tap":"滚轮↑","sub":"","kind":"act","code":"&msc SCRL_UP"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"鼠↑","sub":"","kind":"act","code":"&mmv MOVE_UP"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"滚轮←","sub":"","kind":"act","code":"&msc SCRL_LEFT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"MB5","sub":"","kind":"act","code":"&mkp MB5"},{"tap":"MB4","sub":"","kind":"act","code":"&mkp MB4"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"鼠←","sub":"","kind":"act","code":"&mmv MOVE_LEFT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"鼠→","sub":"","kind":"act","code":"&mmv MOVE_RIGHT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"中键","sub":"","kind":"act","code":"&mkp MCLK"},{"tap":"右键","sub":"","kind":"act","code":"&mkp RCLK"},{"tap":"左键","sub":"","kind":"act","code":"&mkp LCLK"},{"tap":"tog 6","sub":"锁定","kind":"layer","code":"&tog 6"},{"tap":"滚轮↓","sub":"","kind":"act","code":"&msc SCRL_DOWN"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"鼠↓","sub":"","kind":"act","code":"&mmv MOVE_DOWN"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"滚轮→","sub":"","kind":"act","code":"&msc SCRL_RIGHT"}]},{"id":"L7","index":7,"name":"fn7_layer","short":"L7 方向","title":"Layer 7 · 方向与导航（fn7_layer）","trigger":"按住 / 进入 · 中键 tog 7 锁定/解锁","hint":"左手十字方向 + 翻页 / 右手修饰键","triggers":[30],"keys":[{"tap":"Home","sub":"","kind":"act","code":"&kp HOME"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"↑","sub":"","kind":"act","code":"&kp UP"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"PgUp","sub":"","kind":"act","code":"&kp PG_UP"},{"tap":"⌃⌥","sub":"","kind":"mod","code":"&kp RC(RALT)"},{"tap":"⌃","sub":"","kind":"mod","code":"&kp RCTRL"},{"tap":"⇧","sub":"","kind":"mod","code":"&kp RSHFT"},{"tap":"⌘","sub":"","kind":"mod","code":"&kp RGUI"},{"tap":"⌥","sub":"","kind":"mod","code":"&kp RALT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"←","sub":"","kind":"act","code":"&kp LEFT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"→","sub":"","kind":"act","code":"&kp RIGHT"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"End","sub":"","kind":"act","code":"&kp END"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"↓","sub":"","kind":"act","code":"&kp DOWN"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"PgDn","sub":"","kind":"act","code":"&kp PG_DN"},{"tap":"tog 7","sub":"锁定","kind":"layer","code":"&tog 7"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"}]},{"id":"L8","index":8,"name":"fn8_layer","short":"L8 系统","title":"Layer 8 · 系统与蓝牙（fn8_layer）","trigger":"按住 中键 1.5u 进入","hint":"按住中键再按 O 进入 Bootloader","triggers":[25],"keys":[{"tap":"BT 0","sub":"","kind":"sys","code":"&bt BT_SEL 0"},{"tap":"BT 1","sub":"","kind":"sys","code":"&bt BT_SEL 1"},{"tap":"BT 2","sub":"","kind":"sys","code":"&bt BT_SEL 2"},{"tap":"BT 3","sub":"","kind":"sys","code":"&bt BT_SEL 3"},{"tap":"BT 4","sub":"","kind":"sys","code":"&bt BT_SEL 4"},{"tap":"BLE","sub":"","kind":"sys","code":"&out OUT_BLE"},{"tap":"USB","sub":"","kind":"sys","code":"&out OUT_USB"},{"tap":"BT清","sub":"","kind":"sys","code":"&bt BT_CLR"},{"tap":"Boot","sub":"","kind":"sys","code":"&bootloader"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"},{"tap":"","sub":"","kind":"none","code":"&none"}]}],"combos":[{"id":"combo_bn","keys":[24,26],"pair":"B + N","short":"Space","label":"Space","code":"&kp SPACE","layers":[0]},{"id":"combo_ty","keys":[4,5],"pair":"T + Y","short":"()","label":"( ) 光标中置","code":"&m6 → LS(N9) LS(N0) LEFT","layers":[0]},{"id":"combo_ru","keys":[3,6],"pair":"R + U","short":"⌘;","label":"⌘ ;","code":"&kp LG(SEMI)","layers":[0]},{"id":"combo_ei","keys":[2,7],"pair":"E + I","short":"⌃Spc","label":"⌃ Space","code":"&kp LC(SPACE)","layers":[0]},{"id":"combo_wo","keys":[1,8],"pair":"W + O","short":"⌘Spc","label":"⌘ Space","code":"&kp LG(SPACE)","layers":[0]},{"id":"combo_qp","keys":[0,9],"pair":"Q + P","short":"m10","label":"宏 m10","code":"&m10（公开版：⌘Space → ⌘4）","layers":[0]},{"id":"combo_gh_quotes","keys":[14,15],"pair":"G + H","short":"\"\"","label":"\"\" 光标中置","code":"&quote_pair → LS(SQT) LS(SQT) LEFT","layers":[0]},{"id":"combo_fj_screenshot","keys":[13,16],"pair":"F + J","short":"区域截","label":"区域截图","code":"&screenshot_region → ⌘⇧4","layers":[0]},{"id":"combo_dk_screenshot","keys":[12,17],"pair":"D + K","short":"窗口截","label":"窗口截图","code":"&screenshot_window → ⌘⇧4 + Space","layers":[0]},{"id":"combo_sl_screenshot","keys":[11,18],"pair":"S + L","short":"截屏栏","label":"截屏工具栏","code":"&screenshot_toolbar → ⌘⇧5","layers":[0]},{"id":"combo_a_semicolon_mission_control","keys":[10,19],"pair":"A + ;","short":"调度","label":"调度中心","code":"&kp LC(UP)","layers":[0]}]};
-    let activeTab = 'L0';
-    let activeComboId = DATA.combos[0] ? DATA.combos[0].id : '';
+    const DATA = {"tappingTermMs":175,"comboTimeoutMs":50,"moveVal":1200,"baseLabels":{"zh":["Q","W","E","R","T","Y","U","I","O","P","A","S","D","F","G","H","J","K","L",";","Z","X","C","V","B","中","N","M",",",".","/"],"en":["Q","W","E","R","T","Y","U","I","O","P","A","S","D","F","G","H","J","K","L",";","Z","X","C","V","B","Mid","N","M",",",".","/"]},"layers":[{"id":"L0","index":0,"name":"default_layer","tag":"BASE","short":{"zh":"L0 默认","en":"L0 Base"},"shortRole":{"zh":"默认","en":"Base"},"title":{"zh":"Layer 0 · 默认层","en":"Layer 0 · Base Layer"},"trigger":{"zh":"主字母层 · 顶排与 C/, 长按修饰，其余底排长按切层","en":"Alpha layer · Hold top row & C/, for mods, bottom row for layers"},"holdBadge":{"zh":"31-KEY","en":"31-KEY"},"hint":{"zh":"点击底排层键可直跳对应层","en":"Click bottom-row layer keys to jump"},"triggers":[],"keys":[{"tap":{"zh":"Q","en":"Q"},"sub":{"zh":"⌥","en":"⌥"},"kind":"mod","code":{"zh":"&mt LALT Q","en":"&mt LALT Q"},"rawCode":"&mt LALT Q"},{"tap":{"zh":"W","en":"W"},"sub":{"zh":"⌘","en":"⌘"},"kind":"mod","code":{"zh":"&mt LGUI W","en":"&mt LGUI W"},"rawCode":"&mt LGUI W"},{"tap":{"zh":"E","en":"E"},"sub":{"zh":"⇧","en":"⇧"},"kind":"mod","code":{"zh":"&mt LSHFT E","en":"&mt LSHFT E"},"rawCode":"&mt LSHFT E"},{"tap":{"zh":"R","en":"R"},"sub":{"zh":"⌃","en":"⌃"},"kind":"mod","code":{"zh":"&mt LCTRL R","en":"&mt LCTRL R"},"rawCode":"&mt LCTRL R"},{"tap":{"zh":"T","en":"T"},"sub":{"zh":"⌃⌥","en":"⌃⌥"},"kind":"mod","code":{"zh":"&mt LC(LALT) T","en":"&mt LC(LALT) T"},"rawCode":"&mt LC(LALT) T"},{"tap":{"zh":"Y","en":"Y"},"sub":{"zh":"⌃⌥","en":"⌃⌥"},"kind":"mod","code":{"zh":"&mt RC(RALT) Y","en":"&mt RC(RALT) Y"},"rawCode":"&mt RC(RALT) Y"},{"tap":{"zh":"U","en":"U"},"sub":{"zh":"⌃","en":"⌃"},"kind":"mod","code":{"zh":"&mt RCTRL U","en":"&mt RCTRL U"},"rawCode":"&mt RCTRL U"},{"tap":{"zh":"I","en":"I"},"sub":{"zh":"⇧","en":"⇧"},"kind":"mod","code":{"zh":"&mt RSHFT I","en":"&mt RSHFT I"},"rawCode":"&mt RSHFT I"},{"tap":{"zh":"O","en":"O"},"sub":{"zh":"⌘","en":"⌘"},"kind":"mod","code":{"zh":"&mt RGUI O","en":"&mt RGUI O"},"rawCode":"&mt RGUI O"},{"tap":{"zh":"P","en":"P"},"sub":{"zh":"⌥","en":"⌥"},"kind":"mod","code":{"zh":"&mt RALT P","en":"&mt RALT P"},"rawCode":"&mt RALT P"},{"tap":{"zh":"A","en":"A"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp A","en":"&kp A"},"rawCode":"&kp A"},{"tap":{"zh":"S","en":"S"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp S","en":"&kp S"},"rawCode":"&kp S"},{"tap":{"zh":"D","en":"D"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp D","en":"&kp D"},"rawCode":"&kp D"},{"tap":{"zh":"F","en":"F"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F","en":"&kp F"},"rawCode":"&kp F"},{"tap":{"zh":"G","en":"G"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp G","en":"&kp G"},"rawCode":"&kp G"},{"tap":{"zh":"H","en":"H"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp H","en":"&kp H"},"rawCode":"&kp H"},{"tap":{"zh":"J","en":"J"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp J","en":"&kp J"},"rawCode":"&kp J"},{"tap":{"zh":"K","en":"K"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp K","en":"&kp K"},"rawCode":"&kp K"},{"tap":{"zh":"L","en":"L"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp L","en":"&kp L"},"rawCode":"&kp L"},{"tap":{"zh":";","en":";"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp SEMI","en":"&kp SEMI"},"rawCode":"&kp SEMI"},{"tap":{"zh":"Z","en":"Z"},"sub":{"zh":"L6","en":"L6"},"kind":"layer","jump":"L6","code":{"zh":"&lt 6 Z","en":"&lt 6 Z"},"rawCode":"&lt 6 Z"},{"tap":{"zh":"X","en":"X"},"sub":{"zh":"L5","en":"L5"},"kind":"layer","jump":"L5","code":{"zh":"&lt 5 X","en":"&lt 5 X"},"rawCode":"&lt 5 X"},{"tap":{"zh":"C","en":"C"},"sub":{"zh":"⌃⇧⌘","en":"⌃⇧⌘"},"kind":"mod","code":{"zh":"&mt LC(LS(LGUI)) C","en":"&mt LC(LS(LGUI)) C"},"rawCode":"&mt LC(LS(LGUI)) C"},{"tap":{"zh":"V","en":"V"},"sub":{"zh":"L3","en":"L3"},"kind":"layer","jump":"L3","code":{"zh":"&lt 3 V","en":"&lt 3 V"},"rawCode":"&lt 3 V"},{"tap":{"zh":"B","en":"B"},"sub":{"zh":"L1","en":"L1"},"kind":"layer","jump":"L1","code":{"zh":"&lt 1 B","en":"&lt 1 B"},"rawCode":"&lt 1 B"},{"tap":{"zh":"mo L8","en":"mo L8"},"sub":{"zh":"系统","en":"Sys"},"kind":"layer","jump":"L8","code":{"zh":"&mo 8","en":"&mo 8"},"rawCode":"&mo 8"},{"tap":{"zh":"N","en":"N"},"sub":{"zh":"L2","en":"L2"},"kind":"layer","jump":"L2","code":{"zh":"&lt 2 N","en":"&lt 2 N"},"rawCode":"&lt 2 N"},{"tap":{"zh":"M","en":"M"},"sub":{"zh":"L4","en":"L4"},"kind":"layer","jump":"L4","code":{"zh":"&lt 4 M","en":"&lt 4 M"},"rawCode":"&lt 4 M"},{"tap":{"zh":",","en":","},"sub":{"zh":"⌃⇧⌘","en":"⌃⇧⌘"},"kind":"mod","code":{"zh":"&mt RC(RS(RGUI)) COMMA","en":"&mt RC(RS(RGUI)) COMMA"},"rawCode":"&mt RC(RS(RGUI)) COMMA"},{"tap":{"zh":".","en":"."},"sub":{"zh":"L5","en":"L5"},"kind":"layer","jump":"L5","code":{"zh":"&lt 5 DOT","en":"&lt 5 DOT"},"rawCode":"&lt 5 DOT"},{"tap":{"zh":"/","en":"/"},"sub":{"zh":"L7","en":"L7"},"kind":"layer","jump":"L7","code":{"zh":"&lt 7 SLASH","en":"&lt 7 SLASH"},"rawCode":"&lt 7 SLASH"}]},{"id":"L1","index":1,"name":"fn1_layer","tag":"EDIT-R","short":{"zh":"L1 编辑右","en":"L1 Edit R"},"shortRole":{"zh":"编辑右","en":"Edit R"},"title":{"zh":"Layer 1 · 右手编辑与括号","en":"Layer 1 · Right Edit & Brackets"},"trigger":{"zh":"按住 B 进入 · 中键 tog 1 锁定/解锁","en":"Hold B · Center tog 1 lock"},"holdBadge":{"zh":"按住 B","en":"HOLD B"},"hint":{"zh":"顶/底排 Bksp/Enter/Del，中排 [ ] \\，N 位空格","en":"Bksp/Enter/Del top & bottom · [ ] \\ home · Space on N"},"triggers":[24],"keys":[{"tap":{"zh":"⌥","en":"⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LALT","en":"&kp LALT"},"rawCode":"&kp LALT"},{"tap":{"zh":"⌘","en":"⌘"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LGUI","en":"&kp LGUI"},"rawCode":"&kp LGUI"},{"tap":{"zh":"⇧","en":"⇧"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LSHFT","en":"&kp LSHFT"},"rawCode":"&kp LSHFT"},{"tap":{"zh":"⌃","en":"⌃"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LCTRL","en":"&kp LCTRL"},"rawCode":"&kp LCTRL"},{"tap":{"zh":"⌃⌥","en":"⌃⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LC(LALT)","en":"&kp LC(LALT)"},"rawCode":"&kp LC(LALT)"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"Bksp","en":"Bksp"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp BSPC","en":"&kp BSPC"},"rawCode":"&kp BSPC"},{"tap":{"zh":"Enter","en":"Enter"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp ENTER","en":"&kp ENTER"},"rawCode":"&kp ENTER"},{"tap":{"zh":"Del","en":"Del"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp DEL","en":"&kp DEL"},"rawCode":"&kp DEL"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"[","en":"["},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp LBKT","en":"&kp LBKT"},"rawCode":"&kp LBKT"},{"tap":{"zh":"]","en":"]"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp RBKT","en":"&kp RBKT"},"rawCode":"&kp RBKT"},{"tap":{"zh":"\\","en":"\\"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp BSLH","en":"&kp BSLH"},"rawCode":"&kp BSLH"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"tog 1","en":"tog 1"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 1","en":"&tog 1"},"rawCode":"&tog 1"},{"tap":{"zh":"Space","en":"Space"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp SPACE","en":"&kp SPACE"},"rawCode":"&kp SPACE"},{"tap":{"zh":"Bksp","en":"Bksp"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp BSPC","en":"&kp BSPC"},"rawCode":"&kp BSPC"},{"tap":{"zh":"Enter","en":"Enter"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp ENTER","en":"&kp ENTER"},"rawCode":"&kp ENTER"},{"tap":{"zh":"Del","en":"Del"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp DEL","en":"&kp DEL"},"rawCode":"&kp DEL"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"}]},{"id":"L2","index":2,"name":"fn2_layer","tag":"EDIT-L","short":{"zh":"L2 编辑左","en":"L2 Edit L"},"shortRole":{"zh":"编辑左","en":"Edit L"},"title":{"zh":"Layer 2 · 左手编辑与符号","en":"Layer 2 · Left Edit & Symbols"},"trigger":{"zh":"按住 N 进入 · 中键 tog 2 锁定/解锁","en":"Hold N · Center tog 2 lock"},"holdBadge":{"zh":"按住 N","en":"HOLD N"},"hint":{"zh":"顶/底排 Esc/`/Tab，中排 ' - =，B 位空格","en":"Esc/`/Tab top & bottom · ' - = home · Space on B"},"triggers":[26],"keys":[{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"Esc","en":"Esc"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp ESC","en":"&kp ESC"},"rawCode":"&kp ESC"},{"tap":{"zh":"`","en":"`"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp GRAVE","en":"&kp GRAVE"},"rawCode":"&kp GRAVE"},{"tap":{"zh":"Tab","en":"Tab"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp TAB","en":"&kp TAB"},"rawCode":"&kp TAB"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"⌃⌥","en":"⌃⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RC(RALT)","en":"&kp RC(RALT)"},"rawCode":"&kp RC(RALT)"},{"tap":{"zh":"⌃","en":"⌃"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RCTRL","en":"&kp RCTRL"},"rawCode":"&kp RCTRL"},{"tap":{"zh":"⇧","en":"⇧"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RSHFT","en":"&kp RSHFT"},"rawCode":"&kp RSHFT"},{"tap":{"zh":"⌘","en":"⌘"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RGUI","en":"&kp RGUI"},"rawCode":"&kp RGUI"},{"tap":{"zh":"⌥","en":"⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RALT","en":"&kp RALT"},"rawCode":"&kp RALT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"'","en":"'"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp SQT","en":"&kp SQT"},"rawCode":"&kp SQT"},{"tap":{"zh":"-","en":"-"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp MINUS","en":"&kp MINUS"},"rawCode":"&kp MINUS"},{"tap":{"zh":"=","en":"="},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp EQUAL","en":"&kp EQUAL"},"rawCode":"&kp EQUAL"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"Esc","en":"Esc"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp ESC","en":"&kp ESC"},"rawCode":"&kp ESC"},{"tap":{"zh":"`","en":"`"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp GRAVE","en":"&kp GRAVE"},"rawCode":"&kp GRAVE"},{"tap":{"zh":"Tab","en":"Tab"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp TAB","en":"&kp TAB"},"rawCode":"&kp TAB"},{"tap":{"zh":"Space","en":"Space"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp SPACE","en":"&kp SPACE"},"rawCode":"&kp SPACE"},{"tap":{"zh":"tog 2","en":"tog 2"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 2","en":"&tog 2"},"rawCode":"&tog 2"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"}]},{"id":"L3","index":3,"name":"fn3_layer","tag":"NUM","short":{"zh":"L3 数字","en":"L3 Numpad"},"shortRole":{"zh":"数字","en":"Numpad"},"title":{"zh":"Layer 3 · 数字小键盘","en":"Layer 3 · Numpad & Operators"},"trigger":{"zh":"按住 V 进入 · 中键 tog 3 锁定/解锁","en":"Hold V · Center tog 3 lock"},"holdBadge":{"zh":"按住 V","en":"HOLD V"},"hint":{"zh":"右手 3×3 数字小键盘 + 四则运算","en":"Right-hand 3×3 numpad + arithmetic operators"},"triggers":[23],"keys":[{"tap":{"zh":"⌥","en":"⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LALT","en":"&kp LALT"},"rawCode":"&kp LALT"},{"tap":{"zh":"⌘","en":"⌘"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LGUI","en":"&kp LGUI"},"rawCode":"&kp LGUI"},{"tap":{"zh":"⇧","en":"⇧"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LSHFT","en":"&kp LSHFT"},"rawCode":"&kp LSHFT"},{"tap":{"zh":"⌃","en":"⌃"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LCTRL","en":"&kp LCTRL"},"rawCode":"&kp LCTRL"},{"tap":{"zh":"⌃⌥","en":"⌃⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LC(LALT)","en":"&kp LC(LALT)"},"rawCode":"&kp LC(LALT)"},{"tap":{"zh":"KP+","en":"KP+"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp KP_PLUS","en":"&kp KP_PLUS"},"rawCode":"&kp KP_PLUS"},{"tap":{"zh":"7","en":"7"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N7","en":"&kp N7"},"rawCode":"&kp N7"},{"tap":{"zh":"8","en":"8"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N8","en":"&kp N8"},"rawCode":"&kp N8"},{"tap":{"zh":"9","en":"9"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N9","en":"&kp N9"},"rawCode":"&kp N9"},{"tap":{"zh":"KP*","en":"KP*"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp KP_ASTERISK","en":"&kp KP_ASTERISK"},"rawCode":"&kp KP_ASTERISK"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"KP-","en":"KP-"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp KP_MINUS","en":"&kp KP_MINUS"},"rawCode":"&kp KP_MINUS"},{"tap":{"zh":"4","en":"4"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N4","en":"&kp N4"},"rawCode":"&kp N4"},{"tap":{"zh":"5","en":"5"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N5","en":"&kp N5"},"rawCode":"&kp N5"},{"tap":{"zh":"6","en":"6"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N6","en":"&kp N6"},"rawCode":"&kp N6"},{"tap":{"zh":"KP/","en":"KP/"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp KP_SLASH","en":"&kp KP_SLASH"},"rawCode":"&kp KP_SLASH"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"tog 3","en":"tog 3"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 3","en":"&tog 3"},"rawCode":"&tog 3"},{"tap":{"zh":"0","en":"0"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N0","en":"&kp N0"},"rawCode":"&kp N0"},{"tap":{"zh":"1","en":"1"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N1","en":"&kp N1"},"rawCode":"&kp N1"},{"tap":{"zh":"2","en":"2"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N2","en":"&kp N2"},"rawCode":"&kp N2"},{"tap":{"zh":"3","en":"3"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp N3","en":"&kp N3"},"rawCode":"&kp N3"},{"tap":{"zh":"KP.","en":"KP."},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp KP_DOT","en":"&kp KP_DOT"},"rawCode":"&kp KP_DOT"}]},{"id":"L4","index":4,"name":"fn4_layer","tag":"FUNC","short":{"zh":"L4 功能键","en":"L4 Fn"},"shortRole":{"zh":"功能键","en":"Fn"},"title":{"zh":"Layer 4 · 功能键 F1–F24","en":"Layer 4 · Function Keys F1–F24"},"trigger":{"zh":"按住 M 进入 · 中键 tog 4 锁定/解锁","en":"Hold M · Center tog 4 lock"},"holdBadge":{"zh":"按住 M","en":"HOLD M"},"hint":{"zh":"HKRO 保证 F13–F24 完整可用","en":"HKRO ensures full F13–F24 support"},"triggers":[27],"keys":[{"tap":{"zh":"F1","en":"F1"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F1","en":"&kp F1"},"rawCode":"&kp F1"},{"tap":{"zh":"F2","en":"F2"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F2","en":"&kp F2"},"rawCode":"&kp F2"},{"tap":{"zh":"F3","en":"F3"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F3","en":"&kp F3"},"rawCode":"&kp F3"},{"tap":{"zh":"F4","en":"F4"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F4","en":"&kp F4"},"rawCode":"&kp F4"},{"tap":{"zh":"F5","en":"F5"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F5","en":"&kp F5"},"rawCode":"&kp F5"},{"tap":{"zh":"⌃⌥","en":"⌃⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RC(RALT)","en":"&kp RC(RALT)"},"rawCode":"&kp RC(RALT)"},{"tap":{"zh":"⌃","en":"⌃"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RCTRL","en":"&kp RCTRL"},"rawCode":"&kp RCTRL"},{"tap":{"zh":"⇧","en":"⇧"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RSHFT","en":"&kp RSHFT"},"rawCode":"&kp RSHFT"},{"tap":{"zh":"⌘","en":"⌘"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RGUI","en":"&kp RGUI"},"rawCode":"&kp RGUI"},{"tap":{"zh":"⌥","en":"⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RALT","en":"&kp RALT"},"rawCode":"&kp RALT"},{"tap":{"zh":"F6","en":"F6"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F6","en":"&kp F6"},"rawCode":"&kp F6"},{"tap":{"zh":"F7","en":"F7"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F7","en":"&kp F7"},"rawCode":"&kp F7"},{"tap":{"zh":"F8","en":"F8"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F8","en":"&kp F8"},"rawCode":"&kp F8"},{"tap":{"zh":"F9","en":"F9"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F9","en":"&kp F9"},"rawCode":"&kp F9"},{"tap":{"zh":"F10","en":"F10"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F10","en":"&kp F10"},"rawCode":"&kp F10"},{"tap":{"zh":"F16","en":"F16"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F16","en":"&kp F16"},"rawCode":"&kp F16"},{"tap":{"zh":"F17","en":"F17"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F17","en":"&kp F17"},"rawCode":"&kp F17"},{"tap":{"zh":"F18","en":"F18"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F18","en":"&kp F18"},"rawCode":"&kp F18"},{"tap":{"zh":"F19","en":"F19"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F19","en":"&kp F19"},"rawCode":"&kp F19"},{"tap":{"zh":"F20","en":"F20"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F20","en":"&kp F20"},"rawCode":"&kp F20"},{"tap":{"zh":"F11","en":"F11"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F11","en":"&kp F11"},"rawCode":"&kp F11"},{"tap":{"zh":"F12","en":"F12"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F12","en":"&kp F12"},"rawCode":"&kp F12"},{"tap":{"zh":"F13","en":"F13"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F13","en":"&kp F13"},"rawCode":"&kp F13"},{"tap":{"zh":"F14","en":"F14"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F14","en":"&kp F14"},"rawCode":"&kp F14"},{"tap":{"zh":"F15","en":"F15"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F15","en":"&kp F15"},"rawCode":"&kp F15"},{"tap":{"zh":"tog 4","en":"tog 4"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 4","en":"&tog 4"},"rawCode":"&tog 4"},{"tap":{"zh":"F21","en":"F21"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F21","en":"&kp F21"},"rawCode":"&kp F21"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"F22","en":"F22"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F22","en":"&kp F22"},"rawCode":"&kp F22"},{"tap":{"zh":"F23","en":"F23"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F23","en":"&kp F23"},"rawCode":"&kp F23"},{"tap":{"zh":"F24","en":"F24"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp F24","en":"&kp F24"},"rawCode":"&kp F24"}]},{"id":"L5","index":5,"name":"fn5_layer","tag":"MEDIA","short":{"zh":"L5 媒体/宏","en":"L5 Media"},"shortRole":{"zh":"媒体/宏","en":"Media"},"title":{"zh":"Layer 5 · 媒体、亮度与宏","en":"Layer 5 · Media, Brightness & Macros"},"trigger":{"zh":"按住 X / . 进入 · 中键 tog 5 锁定/解锁","en":"Hold X / . · Center tog 5 lock"},"holdBadge":{"zh":"按住 X/.","en":"HOLD X/."},"hint":{"zh":"m1–m5 公开版为占位文本，个人版由私有宏覆盖","en":"m1–m5 use placeholders in public builds, overridden in personal builds"},"triggers":[21,29],"keys":[{"tap":{"zh":"m1","en":"m1"},"sub":{"zh":"宏","en":"Macro"},"kind":"macro","code":{"zh":"&m1（公开版：PLACEHOLDER1，个人版由私有宏覆盖）","en":"&m1 (Public: PLACEHOLDER1, overridden in personal builds)"},"rawCode":"&m1"},{"tap":{"zh":"m2","en":"m2"},"sub":{"zh":"宏","en":"Macro"},"kind":"macro","code":{"zh":"&m2（公开版：PLACEHOLDER2，个人版由私有宏覆盖）","en":"&m2 (Public: PLACEHOLDER2, overridden in personal builds)"},"rawCode":"&m2"},{"tap":{"zh":"m3","en":"m3"},"sub":{"zh":"宏","en":"Macro"},"kind":"macro","code":{"zh":"&m3（公开版：PLACEHOLDER3，个人版由私有宏覆盖）","en":"&m3 (Public: PLACEHOLDER3, overridden in personal builds)"},"rawCode":"&m3"},{"tap":{"zh":"m4","en":"m4"},"sub":{"zh":"宏","en":"Macro"},"kind":"macro","code":{"zh":"&m4（公开版：PLACEHOLDER4，个人版由私有宏覆盖）","en":"&m4 (Public: PLACEHOLDER4, overridden in personal builds)"},"rawCode":"&m4"},{"tap":{"zh":"m5","en":"m5"},"sub":{"zh":"宏","en":"Macro"},"kind":"macro","code":{"zh":"&m5（公开版：PLACEHOLDER5，个人版由私有宏覆盖）","en":"&m5 (Public: PLACEHOLDER5, overridden in personal builds)"},"rawCode":"&m5"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"快退","en":"Prev"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_REWIND","en":"&kp C_REWIND"},"rawCode":"&kp C_REWIND"},{"tap":{"zh":"播/停","en":"Play"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_PP","en":"&kp C_PP"},"rawCode":"&kp C_PP"},{"tap":{"zh":"快进","en":"Next"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_FF","en":"&kp C_FF"},"rawCode":"&kp C_FF"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"亮-","en":"Bri-"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_BRI_DN","en":"&kp C_BRI_DN"},"rawCode":"&kp C_BRI_DN"},{"tap":{"zh":"PrtSc","en":"PrtSc"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp PSCRN","en":"&kp PSCRN"},"rawCode":"&kp PSCRN"},{"tap":{"zh":"亮+","en":"Bri+"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_BRI_UP","en":"&kp C_BRI_UP"},"rawCode":"&kp C_BRI_UP"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"音-","en":"Vol-"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_VOL_DN","en":"&kp C_VOL_DN"},"rawCode":"&kp C_VOL_DN"},{"tap":{"zh":"静音","en":"Mute"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_MUTE","en":"&kp C_MUTE"},"rawCode":"&kp C_MUTE"},{"tap":{"zh":"音+","en":"Vol+"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp C_VOL_UP","en":"&kp C_VOL_UP"},"rawCode":"&kp C_VOL_UP"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"tog 5","en":"tog 5"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 5","en":"&tog 5"},"rawCode":"&tog 5"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"}]},{"id":"L6","index":6,"name":"fn6_layer","tag":"MOUSE","short":{"zh":"L6 鼠标","en":"L6 Mouse"},"shortRole":{"zh":"鼠标","en":"Mouse"},"title":{"zh":"Layer 6 · 鼠标与滚轮","en":"Layer 6 · Mouse & Scroll"},"trigger":{"zh":"按住 Z 进入 · 中键 tog 6 锁定/解锁","en":"Hold Z · Center tog 6 lock"},"holdBadge":{"zh":"按住 Z","en":"HOLD Z"},"hint":{"zh":"速度 1200 · 左手 B/V/C/G/F 按键 · 右手光标与四向滚轮","en":"Speed 1200 · Left clicks (B/V/C/G/F) · right pointer & 4-way scroll"},"triggers":[20],"keys":[{"tap":{"zh":"⌥","en":"⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LALT","en":"&kp LALT"},"rawCode":"&kp LALT"},{"tap":{"zh":"⌘","en":"⌘"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LGUI","en":"&kp LGUI"},"rawCode":"&kp LGUI"},{"tap":{"zh":"⇧","en":"⇧"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LSHFT","en":"&kp LSHFT"},"rawCode":"&kp LSHFT"},{"tap":{"zh":"⌃","en":"⌃"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LCTRL","en":"&kp LCTRL"},"rawCode":"&kp LCTRL"},{"tap":{"zh":"⌃⌥","en":"⌃⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp LC(LALT)","en":"&kp LC(LALT)"},"rawCode":"&kp LC(LALT)"},{"tap":{"zh":"滚↑","en":"Scr↑"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&msc SCRL_UP","en":"&msc SCRL_UP"},"rawCode":"&msc SCRL_UP"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"鼠↑","en":"Ptr↑"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mmv MOVE_UP","en":"&mmv MOVE_UP"},"rawCode":"&mmv MOVE_UP"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"滚←","en":"Scr←"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&msc SCRL_LEFT","en":"&msc SCRL_LEFT"},"rawCode":"&msc SCRL_LEFT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"MB5","en":"MB5"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mkp MB5","en":"&mkp MB5"},"rawCode":"&mkp MB5"},{"tap":{"zh":"MB4","en":"MB4"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mkp MB4","en":"&mkp MB4"},"rawCode":"&mkp MB4"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"鼠←","en":"Ptr←"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mmv MOVE_LEFT","en":"&mmv MOVE_LEFT"},"rawCode":"&mmv MOVE_LEFT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"鼠→","en":"Ptr→"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mmv MOVE_RIGHT","en":"&mmv MOVE_RIGHT"},"rawCode":"&mmv MOVE_RIGHT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"中键","en":"MClk"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mkp MCLK","en":"&mkp MCLK"},"rawCode":"&mkp MCLK"},{"tap":{"zh":"右键","en":"RClk"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mkp RCLK","en":"&mkp RCLK"},"rawCode":"&mkp RCLK"},{"tap":{"zh":"左键","en":"LClk"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mkp LCLK","en":"&mkp LCLK"},"rawCode":"&mkp LCLK"},{"tap":{"zh":"tog 6","en":"tog 6"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 6","en":"&tog 6"},"rawCode":"&tog 6"},{"tap":{"zh":"滚↓","en":"Scr↓"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&msc SCRL_DOWN","en":"&msc SCRL_DOWN"},"rawCode":"&msc SCRL_DOWN"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"鼠↓","en":"Ptr↓"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&mmv MOVE_DOWN","en":"&mmv MOVE_DOWN"},"rawCode":"&mmv MOVE_DOWN"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"滚→","en":"Scr→"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&msc SCRL_RIGHT","en":"&msc SCRL_RIGHT"},"rawCode":"&msc SCRL_RIGHT"}]},{"id":"L7","index":7,"name":"fn7_layer","tag":"NAV","short":{"zh":"L7 方向","en":"L7 Nav"},"shortRole":{"zh":"方向","en":"Nav"},"title":{"zh":"Layer 7 · 方向与导航","en":"Layer 7 · Navigation & Arrows"},"trigger":{"zh":"按住 / 进入 · 中键 tog 7 锁定/解锁","en":"Hold / · Center tog 7 lock"},"holdBadge":{"zh":"按住 /","en":"HOLD /"},"hint":{"zh":"左手十字方向 + 翻页 / 右手修饰键","en":"Left arrows + paging / right modifiers"},"triggers":[30],"keys":[{"tap":{"zh":"Home","en":"Home"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp HOME","en":"&kp HOME"},"rawCode":"&kp HOME"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"↑","en":"↑"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp UP","en":"&kp UP"},"rawCode":"&kp UP"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"PgUp","en":"PgUp"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp PG_UP","en":"&kp PG_UP"},"rawCode":"&kp PG_UP"},{"tap":{"zh":"⌃⌥","en":"⌃⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RC(RALT)","en":"&kp RC(RALT)"},"rawCode":"&kp RC(RALT)"},{"tap":{"zh":"⌃","en":"⌃"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RCTRL","en":"&kp RCTRL"},"rawCode":"&kp RCTRL"},{"tap":{"zh":"⇧","en":"⇧"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RSHFT","en":"&kp RSHFT"},"rawCode":"&kp RSHFT"},{"tap":{"zh":"⌘","en":"⌘"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RGUI","en":"&kp RGUI"},"rawCode":"&kp RGUI"},{"tap":{"zh":"⌥","en":"⌥"},"sub":{"zh":"","en":""},"kind":"mod","code":{"zh":"&kp RALT","en":"&kp RALT"},"rawCode":"&kp RALT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"←","en":"←"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp LEFT","en":"&kp LEFT"},"rawCode":"&kp LEFT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"→","en":"→"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp RIGHT","en":"&kp RIGHT"},"rawCode":"&kp RIGHT"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"End","en":"End"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp END","en":"&kp END"},"rawCode":"&kp END"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"↓","en":"↓"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp DOWN","en":"&kp DOWN"},"rawCode":"&kp DOWN"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"PgDn","en":"PgDn"},"sub":{"zh":"","en":""},"kind":"act","code":{"zh":"&kp PG_DN","en":"&kp PG_DN"},"rawCode":"&kp PG_DN"},{"tap":{"zh":"tog 7","en":"tog 7"},"sub":{"zh":"锁定","en":"Lock"},"kind":"tog","code":{"zh":"&tog 7","en":"&tog 7"},"rawCode":"&tog 7"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"}]},{"id":"L8","index":8,"name":"fn8_layer","tag":"SYS","short":{"zh":"L8 系统","en":"L8 System"},"shortRole":{"zh":"系统","en":"Sys"},"title":{"zh":"Layer 8 · 系统与蓝牙","en":"Layer 8 · System & Bluetooth"},"trigger":{"zh":"按住 中键 1.5u 进入","en":"Hold Center 1.5u"},"holdBadge":{"zh":"按住 1.5u","en":"HOLD 1.5u"},"hint":{"zh":"按住中键再按 O 进入 Bootloader","en":"Hold center key + O to enter Bootloader"},"triggers":[25],"keys":[{"tap":{"zh":"BT 0","en":"BT 0"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&bt BT_SEL 0","en":"&bt BT_SEL 0"},"rawCode":"&bt BT_SEL 0"},{"tap":{"zh":"BT 1","en":"BT 1"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&bt BT_SEL 1","en":"&bt BT_SEL 1"},"rawCode":"&bt BT_SEL 1"},{"tap":{"zh":"BT 2","en":"BT 2"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&bt BT_SEL 2","en":"&bt BT_SEL 2"},"rawCode":"&bt BT_SEL 2"},{"tap":{"zh":"BT 3","en":"BT 3"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&bt BT_SEL 3","en":"&bt BT_SEL 3"},"rawCode":"&bt BT_SEL 3"},{"tap":{"zh":"BT 4","en":"BT 4"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&bt BT_SEL 4","en":"&bt BT_SEL 4"},"rawCode":"&bt BT_SEL 4"},{"tap":{"zh":"BLE","en":"BLE"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&out OUT_BLE","en":"&out OUT_BLE"},"rawCode":"&out OUT_BLE"},{"tap":{"zh":"USB","en":"USB"},"sub":{"zh":"","en":""},"kind":"sys","code":{"zh":"&out OUT_USB","en":"&out OUT_USB"},"rawCode":"&out OUT_USB"},{"tap":{"zh":"BT清","en":"BT Clr"},"sub":{"zh":"","en":""},"kind":"sys","danger":true,"code":{"zh":"&bt BT_CLR","en":"&bt BT_CLR"},"rawCode":"&bt BT_CLR"},{"tap":{"zh":"Boot","en":"Boot"},"sub":{"zh":"","en":""},"kind":"sys","danger":true,"code":{"zh":"&bootloader","en":"&bootloader"},"rawCode":"&bootloader"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"},{"tap":{"zh":"","en":""},"sub":{"zh":"","en":""},"kind":"none","code":{"zh":"&none","en":"&none"},"rawCode":"&none"}]}],"combos":[{"id":"combo_bn","keys":[24,26],"row":2,"pair":"B + N","short":{"zh":"Space","en":"Space"},"label":{"zh":"Space","en":"Space"},"code":{"zh":"&kp SPACE","en":"&kp SPACE"},"rawCode":"&kp SPACE","pairMacro":false,"layers":[0]},{"id":"combo_ty","keys":[4,5],"row":0,"pair":"T + Y","short":{"zh":"()","en":"()"},"label":{"zh":"( ) 光标中置","en":"( ) Auto-Center"},"code":{"zh":"&m6 → LS(N9) LS(N0) LEFT","en":"&m6 → LS(N9) LS(N0) LEFT"},"rawCode":"&m6","pairMacro":true,"layers":[0]},{"id":"combo_ru","keys":[3,6],"row":0,"pair":"R + U","short":{"zh":"⌘;","en":"⌘;"},"label":{"zh":"⌘ ;","en":"⌘ ;"},"code":{"zh":"&kp LG(SEMI)","en":"&kp LG(SEMI)"},"rawCode":"&kp LG(SEMI)","pairMacro":false,"layers":[0]},{"id":"combo_ei","keys":[2,7],"row":0,"pair":"E + I","short":{"zh":"⌃Spc","en":"⌃Spc"},"label":{"zh":"⌃ Space","en":"⌃ Space"},"code":{"zh":"&kp LC(SPACE)","en":"&kp LC(SPACE)"},"rawCode":"&kp LC(SPACE)","pairMacro":false,"layers":[0]},{"id":"combo_wo","keys":[1,8],"row":0,"pair":"W + O","short":{"zh":"⌘Spc","en":"⌘Spc"},"label":{"zh":"⌘ Space","en":"⌘ Space"},"code":{"zh":"&kp LG(SPACE)","en":"&kp LG(SPACE)"},"rawCode":"&kp LG(SPACE)","pairMacro":false,"layers":[0]},{"id":"combo_qp","keys":[0,9],"row":0,"pair":"Q + P","short":{"zh":"m10","en":"m10"},"label":{"zh":"宏 m10","en":"Macro m10"},"code":{"zh":"&m10（公开版：⌘Space → ⌘4）","en":"&m10 (Public: ⌘Space → ⌘4)"},"rawCode":"&m10","pairMacro":false,"layers":[0]},{"id":"combo_gh_quotes","keys":[14,15],"row":1,"pair":"G + H","short":{"zh":"\"\"","en":"\"\""},"label":{"zh":"\"\" 光标中置","en":"\"\" Auto-Center"},"code":{"zh":"&quote_pair → LS(SQT) LS(SQT) LEFT","en":"&quote_pair → LS(SQT) LS(SQT) LEFT"},"rawCode":"&quote_pair","pairMacro":true,"layers":[0]},{"id":"combo_fj_screenshot","keys":[13,16],"row":1,"pair":"F + J","short":{"zh":"区域截","en":"Region"},"label":{"zh":"区域截图","en":"Region Shot"},"code":{"zh":"&screenshot_region → ⌘⇧4","en":"&screenshot_region → ⌘⇧4"},"rawCode":"&screenshot_region","pairMacro":false,"layers":[0]},{"id":"combo_dk_screenshot","keys":[12,17],"row":1,"pair":"D + K","short":{"zh":"窗口截","en":"Window"},"label":{"zh":"窗口截图","en":"Window Shot"},"code":{"zh":"&screenshot_window → ⌘⇧4 + Space","en":"&screenshot_window → ⌘⇧4 + Space"},"rawCode":"&screenshot_window","pairMacro":false,"layers":[0]},{"id":"combo_sl_screenshot","keys":[11,18],"row":1,"pair":"S + L","short":{"zh":"截屏栏","en":"Bar"},"label":{"zh":"截屏工具栏","en":"Capture Bar"},"code":{"zh":"&screenshot_toolbar → ⌘⇧5","en":"&screenshot_toolbar → ⌘⇧5"},"rawCode":"&screenshot_toolbar","pairMacro":false,"layers":[0]},{"id":"combo_a_semicolon_mission_control","keys":[10,19],"row":1,"pair":"A + ;","short":{"zh":"调度","en":"Exposé"},"label":{"zh":"调度中心","en":"Mission Ctrl"},"code":{"zh":"&kp LC(UP)","en":"&kp LC(UP)"},"rawCode":"&kp LC(UP)","pairMacro":false,"layers":[0]}]};
+    function detectInitialTab() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('tab') || '').toUpperCase();
+        if (q === 'COMBOS' || q === 'ALL' || DATA.layers.some(l => l.id === q)) return q;
+      } catch (_err) {}
+      return 'L0';
+    }
+    function detectInitialCombo() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('combo') || '').trim();
+        if (q && DATA.combos.some(c => c.id === q)) return q;
+      } catch (_err) {}
+      return DATA.combos[0] ? DATA.combos[0].id : '';
+    }
+
+    let activeTab = detectInitialTab();
+    let activeComboId = detectInitialCombo();
+    let selectedKeyIdx = null;
     let landscapeMode = false;
+
+    const UI = {
+      zh: {
+        docTitle: 'X.Tips P31n 键位图谱',
+        h1: 'X.Tips P31n 键位图谱',
+        subtitle: '由 boards/shields/p31n/p31n.keymap 自动生成 · 快捷键 0–8 切层 · C 并击 · A 全览',
+        langNext: 'EN',
+        langAria: 'Switch to English',
+        toLight: '切换到浅色纸面',
+        toDark: '切换到深色石墨',
+        enterLandscape: '切换横屏模式',
+        exitLandscape: '退出横屏模式',
+        sourceTitle: '查看 p31n.keymap 源码',
+        tabCombos: (n) => `并击 ${n}`,
+        tabAll: '全览',
+        combosTitle: (n) => `对称并击（${n} 组，仅 L0 生效）`,
+        combosTrigger: (ms) => `${ms}ms 内同时按下左右对称键触发`,
+        combosHint: '悬停或点击按键/标签高亮物理镜像键对',
+        allTitle: '全部层与并击总览',
+        allTrigger: 'L0–L8 完整键位速查 · 点击任意层卡片进入交互视图',
+        allHint: '共 9 层 · 11 组对称并击',
+        allCombosHead: '对称并击 · Combos（仅 L0 生效）',
+        portraitTip: '左右滑动浏览完整键位，或点右上角横屏图标整屏查看。',
+        hold: '按住',
+        tap: '单击',
+        holdAction: '长按',
+        triggerNote: '当前层按住触发键',
+        noCombo: '无并击绑定',
+        defaultL0Hint: '点击或悬停按键查看 ZMK 绑定；点击底排层键可直接跳转对应层。',
+        defaultLayerHint: '反色实心键为当前层按住触发键，中键可锁定/解锁。',
+        defaultLayerNoTogHint: '反色实心键为当前层按住触发键；点击或悬停按键查看 ZMK 绑定。',
+        defaultAllHint: '点击任意层卡片切换至单层交互视图，按 0–8 / C / A 快速切换。',
+        comboSummarySlot: (n, ms) => `${n} 组镜像 · ${ms}ms`,
+        comboBridgeSub: 'SYMMETRIC',
+        allJump: '点击进入',
+      },
+      en: {
+        docTitle: 'X.Tips P31n Keymap',
+        h1: 'X.Tips P31n Keymap',
+        subtitle: 'Generated from boards/shields/p31n/p31n.keymap · Keys 0–8 Layers · C Combos · A All',
+        langNext: '中',
+        langAria: '切换到简体中文',
+        toLight: 'Switch to Light Paper',
+        toDark: 'Switch to Dark Graphite',
+        enterLandscape: 'Enter landscape mode',
+        exitLandscape: 'Exit landscape mode',
+        sourceTitle: 'View p31n.keymap source',
+        tabCombos: (n) => `Combos ${n}`,
+        tabAll: 'All',
+        combosTitle: (n) => `Symmetric Combos (${n} pairs, L0 only)`,
+        combosTrigger: (ms) => `Press mirror-symmetric keys within ${ms}ms`,
+        combosHint: 'Hover or click keys / chips to highlight mirror pairs',
+        allTitle: 'All Layers & Combos Overview',
+        allTrigger: 'L0–L8 complete reference · Click any card to inspect interactively',
+        allHint: '9 layers · 11 symmetric combos',
+        allCombosHead: 'Symmetric Combos (L0 only)',
+        portraitTip: 'Swipe horizontally to pan the board, or tap the landscape icon above.',
+        hold: 'HOLD',
+        tap: 'Tap',
+        holdAction: 'Hold',
+        triggerNote: 'Layer hold trigger',
+        noCombo: 'No combo assigned',
+        defaultL0Hint: 'Hover or click any key to inspect its ZMK binding; click bottom-row layer keys to jump.',
+        defaultLayerHint: 'Inverted solid key marks the hold trigger; center key toggles layer lock.',
+        defaultLayerNoTogHint: 'Inverted solid key marks the hold trigger; hover or click any key to inspect.',
+        defaultAllHint: 'Click any layer card to focus, or use 0–8 / C / A shortcuts.',
+        comboSummarySlot: (n, ms) => `${n} PAIRS · ${ms}ms`,
+        comboBridgeSub: 'SYMMETRIC',
+        allJump: 'Open',
+      }
+    };
+
+    function detectInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('lang') || '').toLowerCase();
+        if (q === 'en' || q === 'zh') return q;
+        const saved = localStorage.getItem('p31n-lang');
+        if (saved === 'en' || saved === 'zh') return saved;
+      } catch (_err) {}
+      return /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en';
+    }
+
+    let lang = detectInitialLang();
 
     const ICONS = {
       sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
@@ -548,18 +1309,31 @@
     };
 
     const tabsEl = document.getElementById('tabs');
+    const singleStageEl = document.getElementById('single-stage');
+    const allViewEl = document.getElementById('all-view');
+    const chassisEl = document.getElementById('kb-chassis');
     const kbEl = document.getElementById('keyboard');
+    const arcsEl = document.getElementById('combo-arcs');
+    const badgeEl = document.getElementById('layer-badge');
     const titleEl = document.getElementById('layer-title');
     const triggerEl = document.getElementById('layer-trigger');
     const hintEl = document.getElementById('layer-hint');
     const comboPanelEl = document.getElementById('combo-panel');
     const inspectorEl = document.getElementById('inspector');
     const timingEl = document.getElementById('timing');
+    const pageTitleEl = document.getElementById('page-title');
+    const pageSubtitleEl = document.getElementById('page-subtitle');
+    const portraitTipEl = document.getElementById('portrait-tip');
+    const sourceLinkEl = document.getElementById('source-link');
+    const langToggle = document.getElementById('lang-toggle');
     const themeToggle = document.getElementById('theme-toggle');
     const rotateToggle = document.getElementById('rotate-toggle');
     const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 
     timingEl.textContent = `MT/LT ${DATA.tappingTermMs}ms · Combo ${DATA.comboTimeoutMs}ms`;
+
+    function t(key) { return UI[lang][key]; }
+    function isAscii(s) { return /^[\x00-\x7F]*$/.test(s || ''); }
 
     function isDarkTheme() {
       const cur = document.documentElement.getAttribute('data-theme');
@@ -569,18 +1343,23 @@
     function syncThemeIcon() {
       const dark = isDarkTheme();
       themeToggle.innerHTML = dark ? ICONS.sun : ICONS.moon;
-      const label = dark ? '切换到浅色主题' : '切换到深色主题';
+      const label = dark ? t('toLight') : t('toDark');
       themeToggle.setAttribute('aria-label', label);
       themeToggle.setAttribute('title', label);
     }
 
     try {
-      const saved = localStorage.getItem('p31n-theme');
-      if (saved === 'light' || saved === 'dark') {
-        document.documentElement.setAttribute('data-theme', saved);
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = (params.get('theme') || '').toLowerCase();
+      if (qTheme === 'light' || qTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', qTheme);
+      } else {
+        const saved = localStorage.getItem('p31n-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
       }
     } catch (_err) {}
-    syncThemeIcon();
 
     themeToggle.addEventListener('click', () => {
       const next = isDarkTheme() ? 'light' : 'dark';
@@ -589,6 +1368,12 @@
       syncThemeIcon();
     });
     darkMq.addEventListener('change', syncThemeIcon);
+
+    langToggle.addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      try { localStorage.setItem('p31n-lang', lang); } catch (_err) {}
+      render();
+    });
 
     function syncViewportAndRotate() {
       const root = document.documentElement;
@@ -603,9 +1388,10 @@
       rotateToggle.classList.toggle('active', landscapeMode);
       rotateToggle.setAttribute('aria-pressed', landscapeMode ? 'true' : 'false');
       rotateToggle.innerHTML = landscapeMode ? ICONS.portrait : ICONS.landscape;
-      const label = landscapeMode ? '退出横屏模式' : '切换横屏模式';
+      const label = landscapeMode ? t('exitLandscape') : t('enterLandscape');
       rotateToggle.setAttribute('aria-label', label);
       rotateToggle.setAttribute('title', label);
+      if (activeTab === 'COMBOS') requestAnimationFrame(drawComboArcs);
     }
 
     rotateToggle.addEventListener('click', () => {
@@ -616,7 +1402,11 @@
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', syncViewportAndRotate);
     }
-    syncViewportAndRotate();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => {
+        if (activeTab === 'COMBOS') drawComboArcs();
+      }).observe(chassisEl);
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -629,79 +1419,285 @@
         const id = 'L' + e.key;
         if (DATA.layers.some(l => l.id === id)) {
           activeTab = id;
+          selectedKeyIdx = null;
           render();
         }
       } else if (e.key === 'c' || e.key === 'C') {
         activeTab = 'COMBOS';
+        selectedKeyIdx = null;
+        render();
+      } else if (e.key === 'a' || e.key === 'A') {
+        activeTab = 'ALL';
+        selectedKeyIdx = null;
         render();
       }
     });
 
-    function setInspector(text) {
-      inspectorEl.textContent = text;
+    function setInspectorHint(text) {
+      inspectorEl.innerHTML = '';
+      const span = document.createElement('span');
+      span.className = 'ins-hint';
+      span.textContent = text;
+      inspectorEl.appendChild(span);
+    }
+
+    function setInspectorStructured(posText, detailText, codeText) {
+      inspectorEl.innerHTML = '';
+      if (posText) {
+        const pos = document.createElement('span');
+        pos.className = 'ins-pos';
+        pos.textContent = posText;
+        inspectorEl.appendChild(pos);
+      }
+      if (detailText) {
+        const det = document.createElement('span');
+        det.className = 'ins-detail';
+        det.textContent = detailText;
+        inspectorEl.appendChild(det);
+      }
+      if (codeText) {
+        const code = document.createElement('span');
+        code.className = 'ins-code';
+        code.textContent = codeText;
+        inspectorEl.appendChild(code);
+      }
+    }
+
+    function syncStaticChrome() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = t('docTitle');
+      pageTitleEl.textContent = t('h1');
+      pageSubtitleEl.textContent = t('subtitle');
+      portraitTipEl.textContent = t('portraitTip');
+      langToggle.textContent = t('langNext');
+      langToggle.setAttribute('aria-label', t('langAria'));
+      langToggle.setAttribute('title', t('langAria'));
+      sourceLinkEl.setAttribute('aria-label', t('sourceTitle'));
+      sourceLinkEl.setAttribute('title', t('sourceTitle'));
+      syncThemeIcon();
+      syncViewportAndRotate();
     }
 
     function renderTabs() {
-      const items = [
-        ...DATA.layers.map(l => ({ id: l.id, label: l.short })),
-        { id: 'COMBOS', label: `并击 (${DATA.combos.length})` }
-      ];
       tabsEl.innerHTML = '';
       let activeBtn = null;
-      items.forEach(item => {
+
+      function addTab(id, code, label) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = item.label;
-        const isActive = item.id === activeTab;
-        btn.className = 'tab' + (item.id === 'COMBOS' ? ' is-combo' : '') + (isActive ? ' active' : '');
+        btn.role = 'tab';
+        const isActive = id === activeTab;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = 'tab' + (isActive ? ' active' : '');
+        if (code) {
+          const cSpan = document.createElement('span');
+          cSpan.className = 'tab-code';
+          cSpan.textContent = code;
+          btn.appendChild(cSpan);
+        }
+        const lSpan = document.createElement('span');
+        lSpan.textContent = label;
+        btn.appendChild(lSpan);
         btn.addEventListener('click', () => {
-          activeTab = item.id;
+          activeTab = id;
+          selectedKeyIdx = null;
           render();
         });
         if (isActive) activeBtn = btn;
         tabsEl.appendChild(btn);
-      });
+      }
+
+      DATA.layers.forEach(l => addTab(l.id, l.id, l.shortRole[lang]));
+      const spacer = document.createElement('div');
+      spacer.className = 'tab-spacer';
+      tabsEl.appendChild(spacer);
+      const sep = document.createElement('div');
+      sep.className = 'tab-sep';
+      tabsEl.appendChild(sep);
+      addTab('COMBOS', '', t('tabCombos')(DATA.combos.length));
+      addTab('ALL', '', t('tabAll'));
+
       if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
         activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
       }
     }
 
-    function keyClasses(key, isTrigger, isComboHit, isCombos, hasCombo) {
+    function keyClasses(key, idx, isBase, isTrigger, isComboHit, isCombos, hasCombo, isSelected) {
       const cls = ['keycap'];
+      if (idx === 25) cls.push('is-center-key');
       if (isCombos) {
         if (isComboHit) cls.push('is-combo-hit');
         else if (hasCombo) cls.push('is-combo-peer');
         else cls.push('is-none');
         return cls.join(' ');
       }
-      if (key.kind === 'none') cls.push('is-none');
-      else if (key.kind === 'layer') cls.push('is-layer');
-      else if (key.kind === 'sys') cls.push('is-sys');
-      else if (key.kind === 'macro') cls.push('is-macro');
-      if (isTrigger) cls.push('is-trigger');
+      if (isTrigger) {
+        cls.push('is-trigger');
+      } else if (isBase && idx === 25) {
+        cls.push('is-center-mo');
+      } else if (key.kind === 'none') {
+        cls.push('is-none');
+      } else if (key.danger) {
+        cls.push('is-danger');
+      } else if (key.kind === 'tog') {
+        cls.push('is-tog');
+      } else if (key.kind === 'layer') {
+        cls.push('is-layer');
+      } else if (key.kind === 'macro') {
+        cls.push('is-macro');
+      }
+      if (isSelected) cls.push('is-selected');
       return cls.join(' ');
+    }
+
+    function inspectKey(idx, layer, isTrigger) {
+      const key = layer.keys[idx];
+      const base = DATA.baseLabels[lang][idx];
+      const posStr = `#${String(idx).padStart(2, '0')} · ${base}`;
+      const tapTxt = key.tap[lang];
+      const subTxt = key.sub[lang];
+      let detail = '';
+      if (isTrigger && key.kind === 'none') {
+        detail = t('triggerNote');
+      } else if (key.kind === 'none') {
+        detail = '—';
+      } else if (subTxt) {
+        detail = `${t('tap')} ${tapTxt} · ${t('holdAction')} ${subTxt}`;
+      } else {
+        detail = tapTxt;
+      }
+      if (isTrigger && key.kind !== 'none') {
+        detail += ` · ${t('triggerNote')}`;
+      }
+      setInspectorStructured(posStr, detail, key.code[lang]);
+    }
+
+    function inspectCombo(c) {
+      const cue = c.pairMacro ? ' ↔' : '';
+      setInspectorStructured(c.pair, `${c.label[lang]}${cue}`, c.code[lang]);
+    }
+
+    function updateBridge(layer, isCombos, selectedCombo) {
+      const bridge = kbEl.querySelector('.kb-bridge');
+      if (!bridge) return;
+      const mainEl = bridge.querySelector('.bridge-main');
+      const subEl = bridge.querySelector('.bridge-sub');
+      if (isCombos && selectedCombo) {
+        const lbl = selectedCombo.short[lang];
+        mainEl.textContent = lbl;
+        mainEl.className = 'bridge-main' + (lbl.length > 4 || !isAscii(lbl) ? ' compact' : '');
+        subEl.textContent = selectedCombo.pair;
+      } else {
+        mainEl.textContent = layer.id;
+        mainEl.className = 'bridge-main';
+        subEl.textContent = layer.index === 0 ? layer.tag : layer.holdBadge[lang];
+      }
+    }
+
+    function drawComboArcs() {
+      arcsEl.innerHTML = '';
+      if (activeTab !== 'COMBOS') return;
+      const selectedCombo = DATA.combos.find(c => c.id === activeComboId);
+      if (!selectedCombo) return;
+
+      const [k1, k2] = selectedCombo.keys;
+      const b1 = kbEl.querySelector(`button[data-idx="${k1}"]`);
+      const b2 = kbEl.querySelector(`button[data-idx="${k2}"]`);
+      if (!b1 || !b2) return;
+
+      const cr = chassisEl.getBoundingClientRect();
+      if (cr.width <= 0 || cr.height <= 0) return;
+
+      // Account for potential 90deg CSS rotation in manual landscape mode
+      const isRotated = document.documentElement.getAttribute('data-rotate') === 'true';
+      const r1 = b1.getBoundingClientRect();
+      const r2 = b2.getBoundingClientRect();
+
+      let x1, y1, x2, y2, w, h;
+      if (isRotated) {
+        w = cr.height;
+        h = cr.width;
+        x1 = (r1.top + r1.height / 2) - cr.top;
+        y1 = cr.right - (r1.left + r1.width / 2);
+        x2 = (r2.top + r2.height / 2) - cr.top;
+        y2 = cr.right - (r2.left + r2.width / 2);
+      } else {
+        w = cr.width;
+        h = cr.height;
+        x1 = (r1.left + r1.width / 2) - cr.left;
+        y1 = (r1.top + r1.height / 2) - cr.top;
+        x2 = (r2.left + r2.width / 2) - cr.left;
+        y2 = (r2.top + r2.height / 2) - cr.top;
+      }
+
+      arcsEl.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+
+      // Route crisp Keymote-style Bézier connector cleanly inside the dark PCB bezel / inter-row channels
+      const row = selectedCombo.row;
+      const edgeOffset = isRotated ? (r1.width / 2) : (r1.height / 2);
+      const dist = Math.abs(x2 - x1);
+      let py, cy;
+      if (row === 0) {
+        py = y1 - edgeOffset + 0.5;
+        const arch = Math.min(8.5, Math.max(5.5, dist * 0.018));
+        cy = py - arch;
+      } else if (row === 1) {
+        py = y1 + edgeOffset - 0.5;
+        const arch = Math.min(5.5, Math.max(3.5, dist * 0.011));
+        cy = py + arch;
+      } else {
+        py = y1 + edgeOffset - 0.5;
+        const arch = Math.min(8.5, Math.max(5.5, dist * 0.018));
+        cy = py + arch;
+      }
+      const c1x = x1 + (x2 - x1) * 0.25;
+      const c2x = x1 + (x2 - x1) * 0.75;
+      const d = `M ${x1.toFixed(1)} ${py.toFixed(1)} C ${c1x.toFixed(1)} ${cy.toFixed(1)}, ${c2x.toFixed(1)} ${cy.toFixed(1)}, ${x2.toFixed(1)} ${py.toFixed(1)}`;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const mk = (tag, attrs) => {
+        const el = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
+      };
+
+      // Subtle dark halo + crisp light stroke + technical pin dots over dark PCB
+      arcsEl.appendChild(mk('path', {
+        d, fill: 'none', stroke: 'var(--arc-halo)', 'stroke-width': 4.2, 'stroke-linecap': 'round'
+      }));
+      arcsEl.appendChild(mk('path', {
+        d, fill: 'none', stroke: 'var(--arc-stroke)', 'stroke-width': 1.6, 'stroke-linecap': 'round'
+      }));
+      [x1, x2].forEach(px => {
+        arcsEl.appendChild(mk('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: 4.2, fill: 'var(--arc-halo)' }));
+        arcsEl.appendChild(mk('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: 2.6, fill: 'var(--arc-stroke)' }));
+      });
     }
 
     function renderKeyboard() {
       kbEl.innerHTML = '';
+      arcsEl.innerHTML = '';
       const isCombos = activeTab === 'COMBOS';
       const layer = isCombos ? DATA.layers[0] : DATA.layers.find(l => l.id === activeTab);
       const selectedCombo = DATA.combos.find(c => c.id === activeComboId);
       const hitSet = new Set(isCombos && selectedCombo ? selectedCombo.keys : []);
 
+      // Matte-black 1.5u x 2u X.Tips controller cover plate with 4 precision corner screws
+      const bridge = document.createElement('div');
+      bridge.className = 'kb-bridge';
+      bridge.innerHTML = '<span class="kb-screw tl"></span><span class="kb-screw tr"></span><span class="kb-screw bl"></span><span class="kb-screw br"></span><span class="bridge-top">X.Tips</span><span class="bridge-main"></span><span class="bridge-sub"></span>';
+      kbEl.appendChild(bridge);
+      updateBridge(layer, isCombos, selectedCombo);
+
       const slots = [
-        0, 1, 2, 3, 4, null, 5, 6, 7, 8, 9,
-        10, 11, 12, 13, 14, null, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+        [1, 1, 0], [1, 2, 1], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 7, 5], [1, 8, 6], [1, 9, 7], [1, 10, 8], [1, 11, 9],
+        [2, 1, 10], [2, 2, 11], [2, 3, 12], [2, 4, 13], [2, 5, 14], [2, 7, 15], [2, 8, 16], [2, 9, 17], [2, 10, 18], [2, 11, 19],
+        [3, 1, 20], [3, 2, 21], [3, 3, 22], [3, 4, 23], [3, 5, 24], [3, 6, 25], [3, 7, 26], [3, 8, 27], [3, 9, 28], [3, 10, 29], [3, 11, 30]
       ];
 
-      slots.forEach(idx => {
-        if (idx === null) {
-          kbEl.appendChild(document.createElement('div'));
-          return;
-        }
+      slots.forEach(([row, col, idx]) => {
         const key = layer.keys[idx];
-        const base = DATA.baseLabels[idx];
+        const base = DATA.baseLabels[lang][idx];
         const isTrigger = !isCombos && layer.triggers.includes(idx);
         const isHit = hitSet.has(idx);
         const comboOfKey = isCombos ? DATA.combos.find(c => c.keys.includes(idx)) : null;
@@ -709,30 +1705,48 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.idx = String(idx);
-        btn.className = keyClasses(key, isTrigger, isHit, isCombos, Boolean(comboOfKey));
+        btn.style.gridRow = String(row);
+        btn.style.gridColumn = String(col);
+        btn.className = keyClasses(key, idx, !isCombos && layer.index === 0, isTrigger, isHit, isCombos, Boolean(comboOfKey), selectedKeyIdx === idx);
 
-        const tapText = isCombos
-          ? base
-          : (isTrigger && key.kind === 'none' ? '按住' : key.tap);
-        if (tapText) {
-          const top = document.createElement('span');
-          top.className = 'k-top' + (tapText.length > 4 ? ' compact' : '');
-          top.textContent = tapText;
-          btn.appendChild(top);
-        }
+        if (!isCombos && key.kind === 'none' && !isTrigger) {
+          const dot = document.createElement('span');
+          dot.className = 'k-top mono-glyph';
+          dot.textContent = '·';
+          btn.appendChild(dot);
+        } else {
+          const tapText = isCombos
+            ? base
+            : (isTrigger && key.kind === 'none' ? t('hold') : key.tap[lang]);
 
-        const subText = isCombos
-          ? (isHit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : ''))
-          : (activeTab === 'L0'
-              ? (key.sub || '')
-              : (isTrigger && key.kind !== 'none' ? '按住' : (key.sub || '')));
+          if (tapText) {
+            const top = document.createElement('span');
+            const asciiShort = isAscii(tapText) && tapText.length <= 4;
+            top.className = 'k-top' + (asciiShort ? ' mono-glyph' : '') + (tapText.length > 4 ? ' compact' : '');
+            top.textContent = tapText;
+            btn.appendChild(top);
+          }
 
-        if (subText) {
-          const sub = document.createElement('span');
-          const accent = (!isCombos && ((activeTab === 'L0' && key.kind === 'layer') || isTrigger));
-          sub.className = 'k-sub' + (accent ? ' accent' : '');
-          sub.textContent = subText;
-          btn.appendChild(sub);
+          const subText = isCombos
+            ? (isHit ? selectedCombo.short[lang] : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : ''))
+            : (activeTab === 'L0'
+                ? (key.sub[lang] || '')
+                : (isTrigger && key.kind !== 'none' ? t('hold') : (key.sub[lang] || '')));
+
+          if (subText) {
+            const sub = document.createElement('span');
+            const accent = (!isCombos && activeTab === 'L0' && key.kind === 'layer');
+            sub.className = 'k-sub' + (isAscii(subText) ? ' mono-sub' : '') + (accent ? ' accent' : '');
+            sub.textContent = subText;
+            btn.appendChild(sub);
+          }
+
+          if (isCombos && isHit && selectedCombo && selectedCombo.pairMacro) {
+            const corner = document.createElement('span');
+            corner.className = 'k-corner';
+            corner.textContent = '↔';
+            btn.appendChild(corner);
+          }
         }
 
         btn.addEventListener('mouseenter', () => {
@@ -741,13 +1755,12 @@
               activeComboId = comboOfKey.id;
               renderCombos();
               highlightCombos();
-              setInspector(`${comboOfKey.pair} → ${comboOfKey.label} (${comboOfKey.code})`);
+              inspectCombo(comboOfKey);
             } else {
-              setInspector(`键位 #${idx} [${base}] 无并击绑定`);
+              setInspectorStructured(`#${String(idx).padStart(2, '0')} · ${base}`, t('noCombo'), '');
             }
           } else {
-            const trigNote = isTrigger ? ' · 当前层按住触发键' : '';
-            setInspector(`#${idx} [${base}] → ${key.code}${trigNote}`);
+            inspectKey(idx, layer, isTrigger);
           }
         });
 
@@ -755,37 +1768,58 @@
           if (isCombos) {
             if (comboOfKey) {
               activeComboId = comboOfKey.id;
-              render();
+              renderCombos();
+              highlightCombos();
+              inspectCombo(comboOfKey);
             }
             return;
           }
           if (activeTab === 'L0' && key.jump) {
             activeTab = key.jump;
+            selectedKeyIdx = null;
             render();
           } else {
-            const trigNote = isTrigger ? ' · 当前层按住触发键' : '';
-            setInspector(`#${idx} [${base}] → ${key.code}${trigNote}`);
+            selectedKeyIdx = idx;
+            kbEl.querySelectorAll('button[data-idx]').forEach(el => {
+              el.classList.toggle('is-selected', Number(el.dataset.idx) === idx);
+            });
+            inspectKey(idx, layer, isTrigger);
           }
         });
 
         kbEl.appendChild(btn);
       });
+
+      if (isCombos) requestAnimationFrame(drawComboArcs);
     }
 
     function highlightCombos() {
       const selectedCombo = DATA.combos.find(c => c.id === activeComboId);
       const hitSet = new Set(selectedCombo ? selectedCombo.keys : []);
+      updateBridge(DATA.layers[0], true, selectedCombo);
+
       kbEl.querySelectorAll('button[data-idx]').forEach(btn => {
         const idx = Number(btn.dataset.idx);
         const hit = hitSet.has(idx);
         const key = DATA.layers[0].keys[idx];
         const comboOfKey = DATA.combos.find(c => c.keys.includes(idx));
-        btn.className = keyClasses(key, false, hit, true, Boolean(comboOfKey));
-        const spans = btn.querySelectorAll('span');
-        if (spans[1]) {
-          spans[1].textContent = hit ? selectedCombo.short : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : '');
+        btn.className = keyClasses(key, idx, false, false, hit, true, Boolean(comboOfKey), false);
+        const sub = btn.querySelector('.k-sub');
+        if (sub) {
+          const txt = hit ? selectedCombo.short[lang] : (comboOfKey ? comboOfKey.pair.replace(/\s+/g, '') : '');
+          sub.textContent = txt;
+          sub.className = 'k-sub' + (isAscii(txt) ? ' mono-sub' : '');
+        }
+        const oldCorner = btn.querySelector('.k-corner');
+        if (oldCorner) oldCorner.remove();
+        if (hit && selectedCombo && selectedCombo.pairMacro) {
+          const corner = document.createElement('span');
+          corner.className = 'k-corner';
+          corner.textContent = '↔';
+          btn.appendChild(corner);
         }
       });
+      drawComboArcs();
     }
 
     function renderCombos() {
@@ -794,40 +1828,211 @@
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = 'combo-pill' + (c.id === activeComboId ? ' active' : '');
-        pill.textContent = `${c.pair} · ${c.label}`;
+
+        const pairEl = document.createElement('span');
+        pairEl.className = 'combo-pair-badge';
+        pairEl.textContent = c.pair;
+        pill.appendChild(pairEl);
+
+        const lblEl = document.createElement('span');
+        lblEl.className = 'combo-pill-label';
+        lblEl.textContent = c.label[lang];
+        pill.appendChild(lblEl);
+
+        if (c.pairMacro) {
+          const cue = document.createElement('span');
+          cue.className = 'combo-pill-cue';
+          cue.textContent = '↔';
+          pill.appendChild(cue);
+        }
+
         const activate = () => {
           activeComboId = c.id;
           renderCombos();
           highlightCombos();
-          setInspector(`${c.pair} → ${c.label} (${c.code})`);
+          inspectCombo(c);
         };
         pill.addEventListener('mouseenter', activate);
         pill.addEventListener('click', activate);
         comboPanelEl.appendChild(pill);
       });
+      const slot = document.createElement('div');
+      slot.className = 'combo-summary-slot';
+      slot.textContent = t('comboSummarySlot')(DATA.combos.length, DATA.comboTimeoutMs);
+      comboPanelEl.appendChild(slot);
+    }
+
+    function renderAllView() {
+      allViewEl.innerHTML = '';
+      const grid = document.createElement('div');
+      grid.className = 'all-grid';
+
+      const slots = [
+        [1, 1, 0], [1, 2, 1], [1, 3, 2], [1, 4, 3], [1, 5, 4], [1, 7, 5], [1, 8, 6], [1, 9, 7], [1, 10, 8], [1, 11, 9],
+        [2, 1, 10], [2, 2, 11], [2, 3, 12], [2, 4, 13], [2, 5, 14], [2, 7, 15], [2, 8, 16], [2, 9, 17], [2, 10, 18], [2, 11, 19],
+        [3, 1, 20], [3, 2, 21], [3, 3, 22], [3, 4, 23], [3, 5, 24], [3, 6, 25], [3, 7, 26], [3, 8, 27], [3, 9, 28], [3, 10, 29], [3, 11, 30]
+      ];
+
+      DATA.layers.forEach(layer => {
+        const card = document.createElement('div');
+        card.className = 'mini-card' + (layer.index === 0 ? ' is-hero' : '');
+        card.role = 'button';
+        card.tabIndex = 0;
+
+        const openLayer = () => {
+          activeTab = layer.id;
+          selectedKeyIdx = null;
+          render();
+        };
+        card.addEventListener('click', openLayer);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLayer(); }
+        });
+
+        const head = document.createElement('div');
+        head.className = 'mini-head';
+        const left = document.createElement('div');
+        left.className = 'mini-head-left';
+        const badge = document.createElement('span');
+        badge.className = 'meta-badge';
+        badge.textContent = layer.id;
+        const ttl = document.createElement('span');
+        ttl.className = 'mini-title';
+        ttl.textContent = layer.title[lang].split('·').slice(1).join('·').trim() || layer.title[lang];
+        left.appendChild(badge);
+        left.appendChild(ttl);
+
+        const trig = document.createElement('span');
+        trig.className = 'mini-trig mono';
+        trig.textContent = layer.index === 0 ? layer.tag : layer.holdBadge[lang];
+        head.appendChild(left);
+        head.appendChild(trig);
+        card.appendChild(head);
+
+        const board = document.createElement('div');
+        board.className = 'mini-board';
+        const bridge = document.createElement('div');
+        bridge.className = 'mini-bridge';
+        bridge.textContent = layer.id;
+        board.appendChild(bridge);
+
+        slots.forEach(([row, col, idx]) => {
+          const key = layer.keys[idx];
+          const isTrigger = layer.index !== 0 && layer.triggers.includes(idx);
+          const cell = document.createElement('div');
+          cell.style.gridRow = String(row);
+          cell.style.gridColumn = String(col);
+          const cls = ['mini-key'];
+          if (idx === 25) cls.push('is-center-key');
+          if (isTrigger) cls.push('is-trigger');
+          else if (layer.index === 0 && idx === 25) cls.push('is-center-mo');
+          else if (key.kind === 'none') cls.push('is-none');
+          else if (key.danger) cls.push('is-danger');
+          else if (key.kind === 'tog') cls.push('is-tog');
+          else if (key.kind === 'layer') cls.push('is-layer');
+          else if (key.kind === 'macro') cls.push('is-macro');
+          cell.className = cls.join(' ');
+
+          if (key.kind === 'none' && !isTrigger) {
+            cell.textContent = '·';
+          } else {
+            const tapTxt = isTrigger && key.kind === 'none' ? t('hold') : key.tap[lang];
+            const subTxt = layer.index === 0 ? key.sub[lang] : '';
+            const mainSpan = document.createElement('span');
+            mainSpan.textContent = tapTxt;
+            cell.appendChild(mainSpan);
+            if (subTxt) {
+              const subSpan = document.createElement('span');
+              subSpan.className = 'ms';
+              subSpan.textContent = subTxt;
+              cell.appendChild(subSpan);
+            }
+          }
+          board.appendChild(cell);
+        });
+
+        card.appendChild(board);
+        grid.appendChild(card);
+      });
+
+      allViewEl.appendChild(grid);
+
+      // Bottom full-width Combos summary card inside All view
+      const cCard = document.createElement('div');
+      cCard.className = 'mini-card';
+      cCard.addEventListener('click', () => {
+        activeTab = 'COMBOS';
+        render();
+      });
+      const cHead = document.createElement('div');
+      cHead.className = 'mini-head';
+      cHead.innerHTML = `<div class="mini-head-left"><span class="meta-badge">CMB</span><span class="mini-title">${t('allCombosHead')}</span></div><span class="mini-trig mono">${DATA.combos.length} · ${DATA.comboTimeoutMs}ms</span>`;
+      cCard.appendChild(cHead);
+
+      const cGrid = document.createElement('div');
+      cGrid.className = 'combo-panel show';
+      cGrid.style.marginTop = '2px';
+      cGrid.style.paddingTop = '0';
+      cGrid.style.borderTop = 'none';
+      DATA.combos.forEach(c => {
+        const pill = document.createElement('div');
+        pill.className = 'combo-pill';
+        pill.innerHTML = `<span class="combo-pair-badge">${c.pair}</span><span class="combo-pill-label">${c.label[lang]}</span>${c.pairMacro ? '<span class="combo-pill-cue">↔</span>' : ''}`;
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          activeComboId = c.id;
+          activeTab = 'COMBOS';
+          render();
+        });
+        cGrid.appendChild(pill);
+      });
+      const cSlot = document.createElement('div');
+      cSlot.className = 'combo-summary-slot';
+      cSlot.textContent = t('comboSummarySlot')(DATA.combos.length, DATA.comboTimeoutMs);
+      cGrid.appendChild(cSlot);
+      cCard.appendChild(cGrid);
+      allViewEl.appendChild(cCard);
     }
 
     function render() {
+      syncStaticChrome();
       renderTabs();
+
+      if (activeTab === 'ALL') {
+        badgeEl.textContent = 'ALL';
+        titleEl.textContent = t('allTitle');
+        triggerEl.textContent = t('allTrigger');
+        hintEl.textContent = t('allHint');
+        singleStageEl.classList.add('hidden');
+        allViewEl.classList.add('show');
+        renderAllView();
+        setInspectorHint(t('defaultAllHint'));
+        return;
+      }
+
+      singleStageEl.classList.remove('hidden');
+      allViewEl.classList.remove('show');
+
       if (activeTab === 'COMBOS') {
-        titleEl.textContent = `对称并击 · Combos（${DATA.combos.length} 组，仅 L0 生效）`;
-        triggerEl.textContent = `${DATA.comboTimeoutMs}ms 内同时按下左右对称键触发`;
-        hintEl.textContent = '悬停或点击下方标签高亮物理键位';
+        badgeEl.textContent = 'CMB';
+        titleEl.textContent = t('combosTitle')(DATA.combos.length);
+        triggerEl.textContent = t('combosTrigger')(DATA.comboTimeoutMs);
+        hintEl.textContent = t('combosHint');
         comboPanelEl.classList.add('show');
         renderKeyboard();
         renderCombos();
         const c = DATA.combos.find(x => x.id === activeComboId);
-        if (c) setInspector(`${c.pair} → ${c.label} (${c.code})`);
+        if (c) inspectCombo(c);
       } else {
         const layer = DATA.layers.find(l => l.id === activeTab);
-        titleEl.textContent = layer.title;
-        triggerEl.textContent = layer.trigger;
-        hintEl.textContent = layer.hint;
+        badgeEl.textContent = layer.id;
+        titleEl.textContent = layer.title[lang].split('·').slice(1).join('·').trim() || layer.title[lang];
+        triggerEl.textContent = layer.trigger[lang];
+        hintEl.textContent = layer.hint[lang];
         comboPanelEl.classList.remove('show');
         renderKeyboard();
-        setInspector(activeTab === 'L0'
-          ? '点击或悬停按键查看 ZMK 绑定；点击底排层键可直接跳转对应层。'
-          : `${layer.title} · 蓝色边框为当前层按住触发键，中键可锁定/解锁。`);
+        const hasTog = layer.keys[25] && layer.keys[25].rawCode.startsWith('&tog ');
+        setInspectorHint(activeTab === 'L0' ? t('defaultL0Hint') : (hasTog ? t('defaultLayerHint') : t('defaultLayerNoTogHint')));
       }
     }
 

@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }</style>
+  <defs>
+    <clipPath id="p31n-squircle-clip">
+      <path d="M179 24 H333 C398 24 434 24 461 51 C488 78 488 114 488 179 V333 C488 398 488 434 461 461 C434 488 398 488 333 488 H179 C114 488 78 488 51 461 C24 434 24 398 24 333 V179 C24 114 24 78 51 51 C78 24 114 24 179 24 Z"/>
+    </clipPath>
+    <!-- Smooth matte dark-gray desk mat surface matching user's desk pad -->
+    <radialGradient id="p31n-deskmat" cx="48%" cy="32%" r="76%">
+      <stop offset="0%" stop-color="#4B4D52"/>
+      <stop offset="52%" stop-color="#37393E"/>
+      <stop offset="100%" stop-color="#25272B"/>
+    </radialGradient>
+    <linearGradient id="p31n-squircle-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="p31n-pcb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D1E22"/>
+      <stop offset="100%" stop-color="#0E0F11"/>
+    </linearGradient>
+    <linearGradient id="p31n-pcb-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <!-- Pure crisp neutral white Choc keycaps -->
+    <linearGradient id="p31n-white-cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#F7F7F8"/>
+      <stop offset="100%" stop-color="#EAEAEF"/>
+    </linearGradient>
+    <linearGradient id="p31n-white-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#B0B2B8" stop-opacity="0.60"/>
+    </linearGradient>
+    <radialGradient id="p31n-white-dish" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p31n-plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#292B31"/>
+      <stop offset="50%" stop-color="#1B1C20"/>
+      <stop offset="100%" stop-color="#131417"/>
+    </linearGradient>
+    <linearGradient id="p31n-black-cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E3036"/>
+      <stop offset="100%" stop-color="#18191D"/>
+    </linearGradient>
+    <radialGradient id="p31n-black-dish" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#121316" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#24262C" stop-opacity="0.35"/>
+    </radialGradient>
+    <linearGradient id="p31n-black-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </linearGradient>
+    <!-- Dual-contrast translucent smoked-silver hand fill: readable over both #FFFFFF keys and #37393E desk mat -->
+    <linearGradient id="p31n-hand-fill" x1="0.72" y1="0.06" x2="0.14" y2="0.96">
+      <stop offset="0%" stop-color="#8A8E98" stop-opacity="0.38"/>
+      <stop offset="46%" stop-color="#9BA0AA" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#AEB3BD" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="p31n-hand-dark-rim" x1="0.72" y1="0.06" x2="0.14" y2="0.96">
+      <stop offset="0%" stop-color="#141518" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#141518" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#141518" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="p31n-hand-light-rim" x1="0.72" y1="0.06" x2="0.14" y2="0.96">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="p31n-crease-dark" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141518" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#141518" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#141518" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p31n-crease-light" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="p31n-board-shadow" x="-15%" y="-25%" width="130%" height="175%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000000" flood-opacity="0.52"/>
+    </filter>
+    <filter id="p31n-hand-shadow" x="-12%" y="-12%" width="128%" height="128%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+    <g id="p31n-left-hand">
+      <!-- Outer soft dark halo stroke so fingers read crisply across pure #FFFFFF keycaps -->
+      <path d="M -4 442 C 24 398, 48 356, 62 316 C 70 292, 72 268, 79 242 C 85 220, 94 198, 105 181 C 112 170, 120 164, 126 166 C 132 168, 132 175, 127 184 C 137 169, 149 158, 160 158 C 168 158, 171 165, 167 175 C 178 165, 189 161, 197 165 C 203 169, 203 177, 195 189 L 188 199 C 204 194, 221 196, 231 203 C 237 207, 236 215, 229 222 C 217 232, 201 244, 189 258 C 184 264, 185 268, 191 266 C 202 261, 214 260, 222 264 C 229 268, 229 276, 223 286 C 212 304, 196 324, 179 346 C 160 370, 144 392, 120 426 C 101 453, 84 478, 70 504 L -8 504 Z" fill="none" stroke="url(#p31n-hand-dark-rim)" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Translucent fill + crisp luminous inner silhouette edge -->
+      <path d="M -4 442 C 24 398, 48 356, 62 316 C 70 292, 72 268, 79 242 C 85 220, 94 198, 105 181 C 112 170, 120 164, 126 166 C 132 168, 132 175, 127 184 C 137 169, 149 158, 160 158 C 168 158, 171 165, 167 175 C 178 165, 189 161, 197 165 C 203 169, 203 177, 195 189 L 188 199 C 204 194, 221 196, 231 203 C 237 207, 236 215, 229 222 C 217 232, 201 244, 189 258 C 184 264, 185 268, 191 266 C 202 261, 214 260, 222 264 C 229 268, 229 276, 223 286 C 212 304, 196 324, 179 346 C 160 370, 144 392, 120 426 C 101 453, 84 478, 70 504 L -8 504 Z" fill="url(#p31n-hand-fill)" stroke="url(#p31n-hand-light-rim)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Softly fading inter-finger separation creases (pinky/ring, ring/middle, middle/index, index/thumb) -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M 127 184 C 115 201, 104 221, 96 244" stroke="url(#p31n-crease-dark)" stroke-width="2.2"/>
+        <path d="M 127 184 C 115 201, 104 221, 96 244" stroke="url(#p31n-crease-light)" stroke-width="1.1"/>
+
+        <path d="M 167 175 C 151 197, 134 222, 121 250" stroke="url(#p31n-crease-dark)" stroke-width="2.2"/>
+        <path d="M 167 175 C 151 197, 134 222, 121 250" stroke="url(#p31n-crease-light)" stroke-width="1.1"/>
+
+        <path d="M 188 199 C 172 218, 157 238, 145 263" stroke="url(#p31n-crease-dark)" stroke-width="2.2"/>
+        <path d="M 188 199 C 172 218, 157 238, 145 263" stroke="url(#p31n-crease-light)" stroke-width="1.1"/>
+
+        <path d="M 187 265 C 175 280, 165 294, 157 312" stroke="url(#p31n-crease-dark)" stroke-width="2.0"/>
+        <path d="M 187 265 C 175 280, 165 294, 157 312" stroke="url(#p31n-crease-light)" stroke-width="1.0"/>
+      </g>
+    </g>
+  </defs>
+
+  <path d="M179 24 H333 C398 24 434 24 461 51 C488 78 488 114 488 179 V333 C488 398 488 434 461 461 C434 488 398 488 333 488 H179 C114 488 78 488 51 461 C24 434 24 398 24 333 V179 C24 114 24 78 51 51 C78 24 114 24 179 24 Z" fill="url(#p31n-deskmat)"/>
+  <g clip-path="url(#p31n-squircle-clip)">
+    <text x="256" y="122" text-anchor="middle" class="mono" font-size="16" font-weight="600" letter-spacing="4.2" fill="#FFFFFF" fill-opacity="0.50">X.TIPS · P31N</text>
+
+    <!-- Physical X.Tips P31n keyboard (exact 1u & 1.5u geometry, centered at y=256) -->
+    <g filter="url(#p31n-board-shadow)">
+      <rect x="62.0" y="201.5" width="388.0" height="109.0" rx="10" fill="url(#p31n-pcb)"/>
+      <rect x="62.60" y="202.10" width="386.80" height="107.80" rx="9.4" fill="none" stroke="url(#p31n-pcb-rim)" stroke-width="1.2"/>
+      <rect x="244.0" y="199.3" width="24" height="5.2" rx="2.6" fill="#2C2E34" stroke="#5A5D66" stroke-width="0.9" />
+      <rect x="249.0" y="201.0" width="14" height="1.6" rx="0.8" fill="#8C909A" opacity="0.55" />
+      <rect x="68.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="71.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="101.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="104.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="134.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="137.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="167.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="170.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="200.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="203.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="281.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="284.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="314.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="317.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="347.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="350.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="380.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="383.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="413.5" y="208.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="416.9" y="211.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="68.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="71.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="101.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="104.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="134.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="137.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="167.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="170.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="200.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="203.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="281.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="284.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="314.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="317.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="347.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="350.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="380.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="383.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="413.5" y="241.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="416.9" y="244.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="68.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="71.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="101.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="104.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="134.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="137.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="167.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="170.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="200.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="203.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="233.5" y="274.0" width="45.0" height="30.0" rx="4.5" fill="url(#p31n-black-cap)" stroke="url(#p31n-black-rim)" stroke-width="1" />
+      <rect x="237.7" y="278.0" width="36.6" height="22.0" rx="5" fill="url(#p31n-black-dish)" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="0.7" />
+      <rect x="281.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="284.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="314.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="317.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="347.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="350.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="380.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="383.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="413.5" y="274.0" width="30.0" height="30.0" rx="4.2" fill="url(#p31n-white-cap)" stroke="url(#p31n-white-rim)" stroke-width="0.9" />
+      <rect x="416.9" y="277.4" width="23.2" height="23.2" rx="3.2" fill="url(#p31n-white-dish)" />
+      <rect x="233.5" y="208.0" width="45.0" height="63.0" rx="3.5" fill="url(#p31n-plate)" stroke="url(#p31n-black-rim)" stroke-width="0.95" />
+      <circle cx="238.5" cy="213.0" r="2.1" fill="#3B3E46" stroke="#686C78" stroke-width="0.55" />
+      <circle cx="238.5" cy="213.0" r="0.95" fill="#121316" />
+      <circle cx="238.5" cy="266.0" r="2.1" fill="#3B3E46" stroke="#686C78" stroke-width="0.55" />
+      <circle cx="238.5" cy="266.0" r="0.95" fill="#121316" />
+      <circle cx="273.5" cy="213.0" r="2.1" fill="#3B3E46" stroke="#686C78" stroke-width="0.55" />
+      <circle cx="273.5" cy="213.0" r="0.95" fill="#121316" />
+      <circle cx="273.5" cy="266.0" r="2.1" fill="#3B3E46" stroke="#686C78" stroke-width="0.55" />
+      <circle cx="273.5" cy="266.0" r="0.95" fill="#121316" />
+      <text x="256.0" y="236.3" text-anchor="middle" dominant-baseline="middle" class="sans" font-size="11.2" font-weight="700" letter-spacing="-0.2" fill="#FFFFFF">X.Tips</text>
+      <text x="256.0" y="250.8" text-anchor="middle" dominant-baseline="middle" class="mono" font-size="6.4" font-weight="500" letter-spacing="0.4" fill="#A6AAB4">P31n</text>
+    </g>
+
+    <!-- Translucent symmetric left & right hands overlaid in natural typing posture (+28px to match y=256 center) -->
+    <g filter="url(#p31n-hand-shadow)" transform="translate(0, 28)">
+      <use href="#p31n-left-hand"/>
+      <use href="#p31n-left-hand" transform="translate(512, 0) scale(-1, 1)"/>
+    </g>
+  </g>
+
+  <path d="M179 25 H333 C397 25 433 25 460 52 C487 79 487 115 487 179 V333 C487 397 487 433 460 460 C433 487 397 487 333 487 H179 C115 487 79 487 52 460 C25 433 25 397 25 333 V179 C25 115 25 79 52 52 C79 25 115 25 179 25 Z" fill="none" stroke="url(#p31n-squircle-rim)" stroke-width="2"/>
+</svg>

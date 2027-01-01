@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="486" viewBox="0 0 860 486">
+  <defs>
+    <pattern id="crane-dots-dark-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.85" fill="#EEEEEE" fill-opacity="0.05" />
+    </pattern>
+    <clipPath id="sheet-clip-dark-en">
+      <rect x="0.5" y="0.5" width="859" height="485" rx="14" />
+    </clipPath>
+  </defs>
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; } .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }</style>
+  <rect x="0.5" y="0.5" width="859" height="485" rx="14" fill="#161616" />
+  <rect x="0.5" y="0.5" width="859" height="485" fill="url(#crane-dots-dark-en)" clip-path="url(#sheet-clip-dark-en)" />
+  <rect x="0.5" y="0.5" width="859" height="485" rx="14" fill="none" stroke="#2F2F2F" stroke-width="1" />
+  <g transform="translate(30, 20)">
+    <rect x="0.6" y="1.1" width="26.8" height="13.8" rx="3" fill="#EEEEEE" opacity="0.10" stroke="#EEEEEE" stroke-width="1.2" />
+    <rect x="2.6" y="3.0" width="8.4" height="2.4" rx="0.8" fill="#EEEEEE" opacity="0.42" />
+    <rect x="2.6" y="6.8" width="8.4" height="2.4" rx="0.8" fill="#EEEEEE" opacity="0.42" />
+    <rect x="2.6" y="10.6" width="8.4" height="2.4" rx="0.8" fill="#EEEEEE" opacity="0.42" />
+    <rect x="17.0" y="3.0" width="8.4" height="2.4" rx="0.8" fill="#EEEEEE" opacity="0.42" />
+    <rect x="17.0" y="6.8" width="8.4" height="2.4" rx="0.8" fill="#EEEEEE" opacity="0.42" />
+    <rect x="17.0" y="10.6" width="8.4" height="2.4" rx="0.8" fill="#EEEEEE" opacity="0.42" />
+    <rect x="12.1" y="3.0" width="3.8" height="10.0" rx="0.9" fill="#EEEEEE" />
+  </g>
+  <text x="66" y="28.5" dominant-baseline="middle" font-size="14.5" font-weight="700" fill="#EEEEEE">Layer 0 · Base Layer</text>
+  <text x="30" y="51" font-size="11.5" fill="#9E9E9E">Alpha layer · Hold top row &amp; C/, for mods, bottom row for layers</text>
+  <rect x="618" y="17" width="212" height="24" rx="6" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <text x="724.0" y="29.5" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="600" class="mono" fill="#9E9E9E">MT/LT 175ms · Combo 50ms</text>
+  <rect x="416.0" y="65.8" width="28" height="4.4" rx="2.2" fill="#22242A" stroke="#484B55" stroke-width="0.9" />
+  <rect x="30" y="68" width="800" height="216" rx="12" fill="#0C0D0F" stroke="#31333A" stroke-width="1" />
+  <rect x="382" y="75" width="96" height="133" rx="5" fill="#15171B" stroke="#31343D" stroke-width="0.95" />
+  <circle cx="389.0" cy="82.0" r="2.3" fill="#0D0E10" stroke="#4A4E58" stroke-width="0.85" />
+  <circle cx="389.0" cy="82.0" r="0.8" fill="#4A4E58" />
+  <circle cx="389.0" cy="201.0" r="2.3" fill="#0D0E10" stroke="#4A4E58" stroke-width="0.85" />
+  <circle cx="389.0" cy="201.0" r="0.8" fill="#4A4E58" />
+  <circle cx="471.0" cy="82.0" r="2.3" fill="#0D0E10" stroke="#4A4E58" stroke-width="0.85" />
+  <circle cx="471.0" cy="82.0" r="0.8" fill="#4A4E58" />
+  <circle cx="471.0" cy="201.0" r="2.3" fill="#0D0E10" stroke="#4A4E58" stroke-width="0.85" />
+  <circle cx="471.0" cy="201.0" r="0.8" fill="#4A4E58" />
+  <text x="430.0" y="106.9" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="700" letter-spacing="0.2" fill="#A0A4AE">X.Tips</text>
+  <text x="430.0" y="146.8" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="700" class="mono" fill="#EEEEEE">L0</text>
+  <text x="430.0" y="181.4" text-anchor="middle" dominant-baseline="middle" font-size="8.5" font-weight="600" letter-spacing="0.8" class="mono" fill="#777B85">BASE</text>
+  <rect x="37" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="69.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">Q</text>
+  <text x="69.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌥</text>
+  <rect x="106" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="138.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">W</text>
+  <text x="138.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌘</text>
+  <rect x="175" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="207.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">E</text>
+  <text x="207.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⇧</text>
+  <rect x="244" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="276.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">R</text>
+  <text x="276.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌃</text>
+  <rect x="313" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="345.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">T</text>
+  <text x="345.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌃⌥</text>
+  <rect x="483" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="515.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">Y</text>
+  <text x="515.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌃⌥</text>
+  <rect x="552" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="584.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">U</text>
+  <text x="584.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌃</text>
+  <rect x="621" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="653.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">I</text>
+  <text x="653.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⇧</text>
+  <rect x="690" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="722.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">O</text>
+  <text x="722.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌘</text>
+  <rect x="759" y="75" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="791.0" y="101.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">P</text>
+  <text x="791.0" y="124.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌥</text>
+  <rect x="37" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="69.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">A</text>
+  <rect x="106" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="138.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">S</text>
+  <rect x="175" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="207.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">D</text>
+  <rect x="244" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="276.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">F</text>
+  <rect x="313" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="345.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">G</text>
+  <rect x="483" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="515.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">H</text>
+  <rect x="552" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="584.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">J</text>
+  <rect x="621" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="653.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">K</text>
+  <rect x="690" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="722.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">L</text>
+  <rect x="759" y="144" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="791.0" y="176.5" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">;</text>
+  <rect x="37" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="69.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">Z</text>
+  <text x="69.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L6</text>
+  <rect x="106" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="138.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">X</text>
+  <text x="138.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L5</text>
+  <rect x="175" y="213" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="207.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">C</text>
+  <text x="207.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌃⇧⌘</text>
+  <rect x="244" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="276.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">V</text>
+  <text x="276.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L3</text>
+  <rect x="313" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="345.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">B</text>
+  <text x="345.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L1</text>
+  <rect x="382" y="213" width="96" height="64" rx="5" fill="#141519" stroke="#434752" stroke-width="1.0" />
+  <rect x="386" y="217" width="88" height="56" rx="4" fill="none" stroke="#434752" stroke-opacity="0.35" stroke-width="0.7" />
+  <text x="430.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="600" class="mono" fill="#EEEEEE">mo L8</text>
+  <text x="430.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#9A9EA8">Sys</text>
+  <rect x="483" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="515.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">N</text>
+  <text x="515.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L2</text>
+  <rect x="552" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="584.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">M</text>
+  <text x="584.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L4</text>
+  <rect x="621" y="213" width="64" height="64" rx="5" fill="#282A2F" stroke="#3D4048" stroke-width="0.9" />
+  <text x="653.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">,</text>
+  <text x="653.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="500" fill="#9C9FA8">⌃⇧⌘</text>
+  <rect x="690" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="722.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">.</text>
+  <text x="722.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L5</text>
+  <rect x="759" y="213" width="64" height="64" rx="5" fill="#212328" stroke="#454852" stroke-width="0.95" />
+  <text x="791.0" y="239.2" text-anchor="middle" dominant-baseline="middle" font-size="14.5" font-weight="600" class="mono" fill="#EEEEEE">/</text>
+  <text x="791.0" y="262.3" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" class="mono" fill="#EEEEEE">L7</text>
+  <line x1="30" y1="306" x2="830" y2="306" stroke="#282828" stroke-width="1" />
+  <text x="30" y="332" font-size="13.5" font-weight="700" fill="#EEEEEE">Symmetric Combos · 11 Pairs (L0 only)</text>
+  <text x="830" y="332" text-anchor="end" font-size="11.5" fill="#9E9E9E">Press mirror-symmetric keys within 50ms</text>
+  <rect x="30.0" y="350.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="34.0" y="354.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="62.0" y="366.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">B + N</text>
+  <text x="99.0" y="366.5" dominant-baseline="middle" font-size="11.5" font-weight="500" class="mono" fill="#EEEEEE">Space</text>
+  <rect x="232.0" y="350.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="236.0" y="354.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="264.0" y="366.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">T + Y</text>
+  <text x="301.0" y="366.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">( ) Auto-Center</text>
+  <text x="417.0" y="366.5" text-anchor="end" dominant-baseline="middle" font-size="10" font-weight="600" class="mono" fill="#6B6B6B">↔</text>
+  <rect x="434.0" y="350.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="438.0" y="354.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="466.0" y="366.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">R + U</text>
+  <text x="503.0" y="366.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">⌘ ;</text>
+  <rect x="636.0" y="350.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="640.0" y="354.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="668.0" y="366.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">E + I</text>
+  <text x="705.0" y="366.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">⌃ Space</text>
+  <rect x="30.0" y="390.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="34.0" y="394.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="62.0" y="406.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">W + O</text>
+  <text x="99.0" y="406.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">⌘ Space</text>
+  <rect x="232.0" y="390.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="236.0" y="394.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="264.0" y="406.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">Q + P</text>
+  <text x="301.0" y="406.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">Macro m10</text>
+  <rect x="434.0" y="390.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="438.0" y="394.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="466.0" y="406.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">G + H</text>
+  <text x="503.0" y="406.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">&quot;&quot; Auto-Center</text>
+  <text x="619.0" y="406.5" text-anchor="end" dominant-baseline="middle" font-size="10" font-weight="600" class="mono" fill="#6B6B6B">↔</text>
+  <rect x="636.0" y="390.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="640.0" y="394.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="668.0" y="406.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">F + J</text>
+  <text x="705.0" y="406.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">Region Shot</text>
+  <rect x="30.0" y="430.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="34.0" y="434.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="62.0" y="446.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">D + K</text>
+  <text x="99.0" y="446.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">Window Shot</text>
+  <rect x="232.0" y="430.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="236.0" y="434.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="264.0" y="446.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">S + L</text>
+  <text x="301.0" y="446.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">Capture Bar</text>
+  <rect x="434.0" y="430.0" width="194.0" height="32" rx="8" fill="#262626" stroke="#2F2F2F" stroke-width="0.9" />
+  <rect x="438.0" y="434.0" width="56" height="24" rx="4" fill="#EEEEEE" />
+  <text x="466.0" y="446.5" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" class="mono" fill="#171717">A + ;</text>
+  <text x="503.0" y="446.5" dominant-baseline="middle" font-size="11.5" font-weight="500" fill="#EEEEEE">Mission Ctrl</text>
+  <rect x="636.0" y="430.0" width="194.0" height="32" rx="8" fill="#191919" stroke="#2F2F2F" stroke-width="0.85" stroke-dasharray="3 2.5" />
+  <text x="733.0" y="446.5" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="600" class="mono" fill="#6B6B6B">11 PAIRS · 50ms</text>
+</svg>
